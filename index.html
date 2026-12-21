@@ -3,39 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Telugu Vaibhavam | తెలుగు వైభవం — Heritage Palaces, History, Regions, Food, Muggus & Learning Portal</title>
-  <meta name="description" content="Explore iconic palaces and places across Telangana, Coastal Andhra, Rayalaseema & Uttarandhra, Telugu history & dynasties, regional cuisine, festivals, classical arts, traditional muggus with an interactive studio, and full Telugu language learning." />
+  <title>Telugu Vaibhavam | తెలుగు వైభవం — Heritage, Palaces, Culture &amp; Language</title>
+  <meta name="description" content="A curated digital archive of Telugu royal palaces, heritage places across Telangana and Andhra Pradesh, four cultural regions, 2,200 years of history, regional cuisine, festivals, traditional muggus, and interactive Telugu language learning." />
 
-  <!-- Google Fonts: Cinzel + Plus Jakarta Sans + Noto Sans Telugu -->
+  <!-- Editorial Typography: Cormorant Garamond + Inter + Noto Serif/Sans Telugu -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/extensions.css" />
 </head>
 <body>
 
-  <!-- Top Navigation -->
+  <!-- Header Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <div class="brand-mark" aria-hidden="true">తె</div>
-        <div class="brand-text">
+      <a href="#top" class="brand" aria-label="Telugu Vaibhavam home">
+        <div class="brand-monogram" aria-hidden="true">తె</div>
+        <div class="brand-wordmark">
           <strong>Telugu Vaibhavam</strong>
-          <span>తెలుగు వైభవం • వారసత్వం &amp; అభ్యాసం</span>
+          <span>తెలుగు వైభవం &middot; Heritage Archive</span>
         </div>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
 
-      <nav>
+      <nav aria-label="Primary navigation">
         <ul class="nav-links" id="nav-links">
           <li><a href="#palaces">Palaces</a></li>
           <li><a href="#regions">Regions</a></li>
           <li><a href="#history">History</a></li>
-          <li><a href="#food">Food</a></li>
-          <li><a href="#events">Events &amp; Arts</a></li>
+          <li><a href="#food">Cuisine</a></li>
+          <li><a href="#events">Culture</a></li>
           <li><a href="#muggus">Muggus</a></li>
           <li><a href="#learn" class="nav-cta">Learn Telugu</a></li>
         </ul>
@@ -43,134 +44,144 @@
     </div>
   </header>
 
-  <!-- Hero Landing Section -->
+  <!-- Full-Bleed Editorial Hero -->
   <section class="hero" id="top">
-    <img src="assets/images/hero-heritage.jpg" alt="Grand Telugu palace courtyard decorated with marigolds, warm lanterns, and traditional rice-flour muggu" class="hero-bg" />
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <div class="hero-badge">✦ Complete Andhra Pradesh &amp; Telangana Heritage Portal</div>
-      <p class="hero-telugu-welcome">స్వాగతం! మన తెలుగు రాజభవనాలు, చరిత్ర, సంస్కృతి, వంటకాలు &amp; భాష</p>
-      <h1>Royal Palaces, Regions, History, Food &amp; Telugu</h1>
+    <img src="assets/images/hero-heritage.jpg" alt="Deccan palace courtyard adorned with lanterns, marigold drapes, and traditional rice-flour muggu" class="hero-bg" />
+    <div class="hero-scrim"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-kicker">Andhra Pradesh &amp; Telangana &middot; Est. 230 BCE</div>
+      <h1>Living Heritage of the Telugu Land</h1>
+      <p class="hero-telugu-sub">రాజభవనాలు, చరిత్ర, సంస్కృతి, వంటకాలు, ముగ్గులు మరియు భాషా వైభవం</p>
       <p class="hero-desc">
-        Begin with the grand royal palaces and forts of <strong>Andhra Pradesh</strong> &amp; <strong>Telangana</strong>—then journey across all <strong>4 Telugu regions</strong>, 2,200+ years of dynasties, festivals, classical arts, regional cuisine, traditional <strong>Muggus</strong>, and interactive <strong>Telugu language</strong> lessons.
+        Begin with the royal palaces and stone citadels of Andhra Pradesh and Telangana, then explore four distinct cultural regions, two millennia of dynasties, regional gastronomy, classical arts, geometric muggu plates, and an interactive Telugu language academy.
       </p>
       <div class="hero-actions">
-        <a href="#palaces" class="btn btn-gold">🏰 Explore Palaces &amp; Places</a>
-        <a href="#food" class="btn btn-outline-light">🍛 Regional Food</a>
-        <a href="#history" class="btn btn-outline-light">📜 History &amp; Regions</a>
-        <a href="#muggus" class="btn btn-outline-light">✿ All Muggus</a>
+        <a href="#palaces" class="btn btn-light">Explore Palaces &amp; Places</a>
+        <a href="#learn" class="btn btn-outline-light">Begin Telugu Study</a>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
+    </div>
+
+    <div class="hero-meta-bar">
+      <div class="container hero-meta-inner">
+        <div class="hero-meta-item">
           <strong id="stat-palaces">15</strong>
           <span>Palaces &amp; Heritage Sites</span>
         </div>
-        <div class="hero-stat">
-          <strong>4</strong>
-          <span>Telugu Regions &amp; Dialects</span>
+        <div class="hero-meta-item">
+          <strong>04</strong>
+          <span>Regions &amp; Dialects</span>
         </div>
-        <div class="hero-stat">
-          <strong>9</strong>
-          <span>Regional Dishes</span>
+        <div class="hero-meta-item">
+          <strong>07</strong>
+          <span>Traditional Muggu Plates</span>
         </div>
-        <div class="hero-stat">
+        <div class="hero-meta-item">
           <strong id="stat-score">0</strong>
-          <span>Your Quiz Points</span>
+          <span>Study Score</span>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="muggu-divider" aria-hidden="true"></div>
-
-  <!-- Greeting Ribbon -->
-  <div class="welcome-ribbon">
-    <div class="container ribbon-inner">
-      <div class="ribbon-word">
-        <span class="ribbon-tag">Classical Quote</span>
-        <span class="ribbon-telugu">“దేశ భాషలందు తెలుగు లెస్స”</span>
-        <span style="color: var(--muted); font-size: 0.9rem;">Among all languages of the land, Telugu is the finest — Sri Krishnadevaraya</span>
+  <!-- Classical Epigraph Strip -->
+  <div class="epigraph-bar">
+    <div class="container epigraph-inner">
+      <div class="epigraph-copy">
+        <span class="epigraph-telugu">“దేశ భాషలందు తెలుగు లెస్స”</span>
+        <span class="epigraph-en">Among all the languages of the nation, Telugu is the finest — Sri Krishnadevaraya</span>
       </div>
-      <button class="audio-pill" data-speak="దేశ భాషలందు తెలుగు లెస్స! తెలుగు వైభవం పోర్టల్‌కు స్వాగతం.">
-        🔊 Listen in Telugu
+      <button class="audio-btn" data-speak="దేశ భాషలందు తెలుగు లెస్స">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+        Listen
       </button>
     </div>
   </div>
 
-  <!-- ==================== 1. Palaces & Places (AP & Telangana) ==================== -->
+  <!-- ==================== 1. Palaces & Places ==================== -->
   <section class="section" id="palaces">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">🏰 ఆంధ్రప్రదేశ్ &amp; తెలంగాణ రాజభవనాలు మరియు ప్రదేశాలు</div>
-        <h2>Palaces &amp; Iconic Heritage Places</h2>
-        <p>Start your Telugu heritage exploration across royal palaces, historic forts, rock-cut caves, UNESCO temples, riverfront stupas, and scenic Eastern Ghats valleys.</p>
-      </div>
-
-      <div class="controls-bar">
-        <div class="pill-group" role="tablist" aria-label="Filter by state">
-          <button class="filter-pill active" data-state="All">All Places (AP &amp; TS)</button>
-          <button class="filter-pill teal-active" data-state="Telangana">Telangana (తెలంగాణ)</button>
-          <button class="filter-pill teal-active" data-state="Andhra Pradesh">Andhra Pradesh (ఆంధ్రప్రదేశ్)</button>
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">01 &middot; Architecture &amp; Destinations</div>
+          <h2>Palaces &amp; Iconic Places</h2>
+          <p class="section-head-telugu">ఆంధ్రప్రదేశ్ మరియు తెలంగాణ రాజభవనాలు &amp; వారసత్వ ప్రదేశాలు</p>
         </div>
-        <input type="search" id="palace-search" class="search-input" placeholder="Search palaces, forts, cities..." aria-label="Search palaces and heritage places" />
+        <p class="section-head-desc">From Asaf Jahi and Vijayanagara royal courts to granite hill forts, rock-cut caves, and UNESCO temples.</p>
       </div>
 
-      <div class="sub-filter-row" id="category-filters">
-        <button class="filter-pill active" data-cat="All">All Categories</button>
-        <button class="filter-pill" data-cat="Palace">👑 Royal Palaces</button>
-        <button class="filter-pill" data-cat="Fort">🛡️ Historic Forts</button>
-        <button class="filter-pill" data-cat="Temple">🛕 Sacred Temples</button>
-        <button class="filter-pill" data-cat="Heritage">🏛️ Heritage &amp; Caves</button>
-        <button class="filter-pill" data-cat="Nature">🌿 Nature &amp; Valleys</button>
+      <div class="filter-toolbar reveal">
+        <div class="tab-row" role="tablist" aria-label="Filter by state">
+          <button class="tab-btn active" data-state="All">All Places</button>
+          <button class="tab-btn" data-state="Telangana">Telangana</button>
+          <button class="tab-btn" data-state="Andhra Pradesh">Andhra Pradesh</button>
+        </div>
+        <input type="search" id="palace-search" class="search-field" placeholder="Search palaces, forts, cities..." aria-label="Search palaces and heritage places" />
+      </div>
+
+      <div class="chip-row reveal" id="category-filters">
+        <button class="chip-btn active" data-cat="All">All</button>
+        <button class="chip-btn" data-cat="Palace">Palaces</button>
+        <button class="chip-btn" data-cat="Fort">Forts</button>
+        <button class="chip-btn" data-cat="Temple">Temples</button>
+        <button class="chip-btn" data-cat="Heritage">Monuments &amp; Caves</button>
+        <button class="chip-btn" data-cat="Nature">Valleys &amp; Nature</button>
       </div>
 
       <div class="palaces-grid" id="palaces-grid"></div>
     </div>
   </section>
 
-  <div class="muggu-divider" aria-hidden="true"></div>
-
-  <!-- ==================== 2. All Four Regions of Telugu Land ==================== -->
+  <!-- ==================== 2. Regions ==================== -->
   <section class="section section-alt" id="regions">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">🗺️ తెలుగు నేల నాలుగు ప్రాంతాలు &amp; మాండలికాలు</div>
-        <h2>Regions of Telugu Heritage</h2>
-        <p>Explore the distinct landscapes, spoken Telugu dialects, royal landmarks, festivals, and culinary identities of Telangana, Coastal Andhra, Rayalaseema, and Uttarandhra.</p>
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">02 &middot; Geography &amp; Identity</div>
+          <h2>The Four Regions</h2>
+          <p class="section-head-telugu">తెలంగాణ &middot; కోస్తా ఆంధ్ర &middot; రాయలసీమ &middot; ఉత్తరాంధ్ర</p>
+        </div>
+        <p class="section-head-desc">Distinct landscapes, living Telugu dialects, regional flavors, and festival calendars spanning river deltas to the Deccan plateau.</p>
       </div>
+
       <div class="regions-grid" id="regions-grid"></div>
     </div>
   </section>
 
-  <!-- ==================== 3. History & Dynasties Timeline ==================== -->
+  <!-- ==================== 3. History Timeline ==================== -->
   <section class="section" id="history">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">📜 తెలుగు చరిత్ర &amp; రాజవంశాలు</div>
-        <h2>History, Empires &amp; Classical Legacy</h2>
-        <p>Trace 2,200+ years of Telugu brilliance—from the Satavahana stupas and Vishnukundina caves to Kakatiya stone arches, Vijayanagara poetry, Deccan palaces, and Classical Language status.</p>
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">03 &middot; Chronicle</div>
+          <h2>History &amp; Dynasties</h2>
+          <p class="section-head-telugu">తెలుగు చరిత్ర, సామ్రాజ్యాలు మరియు భాషా పరిణామం</p>
+        </div>
+        <p class="section-head-desc">Two thousand years of statecraft, engineering, sculpture, literature, and Classical Language recognition.</p>
       </div>
-      <div class="timeline-grid" id="history-grid"></div>
+
+      <div class="timeline" id="history-grid"></div>
     </div>
   </section>
 
-  <div class="muggu-divider" aria-hidden="true"></div>
-
-  <!-- ==================== 4. Regional Telugu Food & Cuisine ==================== -->
+  <!-- ==================== 4. Regional Cuisine ==================== -->
   <section class="section section-alt" id="food">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">🍛 తెలుగు ప్రాంతీయ వంటకాలు &amp; విందు భోజనం</div>
-        <h2>Food &amp; Culinary Heritage Across All Regions</h2>
-        <p>Taste the iconic dishes of Telangana, Coastal Andhra, Rayalaseema, and Uttarandhra—from royal Hyderabadi Dum Biryani and tangy Gongura Pachadi to Ragi Sangati, Pootharekulu, and sacred Ugadi Pachadi.</p>
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">04 &middot; Gastronomy</div>
+          <h2>Regional Culinary Heritage</h2>
+          <p class="section-head-telugu">తెలుగు ప్రాంతీయ వంటకాలు &amp; సాంప్రదాయ విందు</p>
+        </div>
+        <p class="section-head-desc">Signature dishes shaped by royal Deccan kitchens, coastal rice deltas, millet heartlands, and festive temple traditions.</p>
       </div>
 
-      <div class="sub-filter-row" id="food-region-filters">
-        <button class="filter-pill active" data-food-region="All">All Regions</button>
-        <button class="filter-pill" data-food-region="Telangana">Telangana</button>
-        <button class="filter-pill" data-food-region="Coastal Andhra">Coastal Andhra</button>
-        <button class="filter-pill" data-food-region="Rayalaseema">Rayalaseema</button>
-        <button class="filter-pill" data-food-region="All Regions">Pan-Telugu Festive</button>
+      <div class="tab-row reveal" id="food-region-filters" style="margin-bottom:2.2rem;">
+        <button class="tab-btn active" data-food-region="All">All Regions</button>
+        <button class="tab-btn" data-food-region="Telangana">Telangana</button>
+        <button class="tab-btn" data-food-region="Coastal Andhra">Coastal Andhra</button>
+        <button class="tab-btn" data-food-region="Rayalaseema">Rayalaseema</button>
+        <button class="tab-btn" data-food-region="All Regions">Pan-Telugu Festive</button>
       </div>
 
       <div class="food-grid" id="food-grid"></div>
@@ -180,67 +191,71 @@
   <!-- ==================== 5. Festivals, Events & Classical Arts ==================== -->
   <section class="section" id="events">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">🎉 తెలుగు పండుగలు, జాతరలు &amp; కళలు</div>
-        <h2>Festivals, Events &amp; Cultural Arts</h2>
-        <p>Experience vibrant gatherings from Makara Sankranti, Bathukamma, Bonalu, Ugadi, and Tirumala Brahmotsavam to Kuchipudi dance, Kalamkari, Pochampally Ikat, Kondapalli toys, and Saraswati Veena.</p>
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">05 &middot; Living Traditions</div>
+          <h2>Festivals, Events &amp; Classical Arts</h2>
+          <p class="section-head-telugu">పండుగలు, జాతరలు, శాస్త్రీయ కళలు మరియు హస్తకళలు</p>
+        </div>
+        <p class="section-head-desc">Seasonal gatherings, floral architecture, classical dance, hand-painted textiles, wooden crafts, and Carnatic music.</p>
       </div>
 
-      <div class="akshara-subheader" style="margin-top:0;">
-        <h3>Major Telugu Festivals &amp; Events (పండుగలు)</h3>
+      <div class="subhead reveal" style="margin-top:0;">
+        <h3>Annual Festivals &amp; Gatherings</h3>
+        <span>Celebrated across Telangana &amp; Andhra Pradesh</span>
       </div>
-      <div class="events-grid" id="events-grid" style="margin-bottom:2.8rem;"></div>
+      <div class="events-featured" id="events-grid"></div>
 
-      <div class="akshara-subheader">
-        <h3>Classical Arts, Handlooms &amp; Crafts (కళలు &amp; హస్తకళలు)</h3>
+      <div class="subhead reveal">
+        <h3>Classical Arts, Handlooms &amp; Crafts</h3>
+        <span>GI-tagged &amp; classical traditions</span>
       </div>
-      <div class="culture-grid" id="culture-grid"></div>
+      <div class="arts-grid" id="culture-grid"></div>
     </div>
   </section>
 
-  <div class="muggu-divider" aria-hidden="true"></div>
-
-  <!-- ==================== 6. All Muggus Gallery & Interactive Studio ==================== -->
+  <!-- ==================== 6. Dark Museum Print Room — Muggus ==================== -->
   <section class="section section-dark" id="muggus">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">✿ తెలుగు సాంప్రదాయ ముగ్గుల కళ</div>
-        <h2>All Traditional Muggus &amp; Studio</h2>
-        <p>From Sankranti Ratham chariots and Melikala dot-loops to blooming Padmam lotuses, Gobbemma circles, and unbroken temple Sikku knots—explore every traditional muggu and draw your own below.</p>
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">06 &middot; Monograph &amp; Studio</div>
+          <h2>Traditional Muggus</h2>
+          <p class="section-head-telugu">తెలుగు సాంప్రదాయ ముగ్గుల కళా ప్రదర్శన</p>
+        </div>
+        <p class="section-head-desc">Seven archival plates documenting classical rice-flour doorstep geometry, followed by an interactive dot-grid study studio.</p>
       </div>
 
-      <div class="muggu-gallery-grid" id="muggu-gallery-grid"></div>
+      <div class="muggu-plates" id="muggu-gallery-grid"></div>
 
-      <div class="muggu-studio" id="muggu-studio">
+      <div class="muggu-studio reveal" id="muggu-studio">
         <div class="studio-grid">
           <div class="studio-board">
             <svg id="muggu-svg-preview" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Muggu Pattern Preview"></svg>
             <canvas id="muggu-draw-canvas" width="400" height="400"></canvas>
           </div>
-          <div>
-            <div class="eyebrow" style="color: var(--terracotta);">Interactive Chukkala Studio • చుక్కల ముగ్గు</div>
-            <h3 style="font-family: var(--font-display); font-size: 1.7rem; margin: 0 0 0.45rem; color: var(--maroon-dark);">
-              Draw &amp; Animate Traditional Muggus
-            </h3>
-            <p style="font-size: 0.92rem; color: var(--muted); margin: 0 0 0.9rem;">
-              Pick a classic pattern to reveal its dot-grid lines step by step, or draw your own freehand rice-flour muggu directly on the terracotta board!
-            </p>
-            <div class="muggu-guide-box" id="muggu-guide-box">Choose a Muggu template below to begin tracing!</div>
-            <div class="studio-pattern-btns" id="studio-pattern-btns"></div>
-            <div style="font-size: 0.82rem; font-weight: 700; color: var(--maroon-dark);">Choose Powder Color (రంగులు):</div>
+          <div class="studio-copy">
+            <div class="eyebrow" style="color: var(--brass-soft);">Interactive Chukkala Studio</div>
+            <h3>Trace &amp; Compose</h3>
+            <p>Select a classical dot-grid template to animate its construction step by step, or draw freehand in rice-flour pigments directly on the terracotta board.</p>
+            <div class="studio-guide" id="muggu-guide-box">Select a pattern to view construction notes.</div>
+            <div class="studio-patterns" id="studio-pattern-btns"></div>
+
+            <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; color:rgba(248,245,239,0.58);">Pigment Palette</div>
             <div class="swatch-row" id="swatch-row">
-              <button class="swatch-btn active" data-color="#fbf7ee" title="Biyyam Pindi (Rice Flour White)" style="background:#fbf7ee;"></button>
-              <button class="swatch-btn" data-color="#f2c12e" title="Pasupu (Turmeric Yellow)" style="background:#f2c12e;"></button>
-              <button class="swatch-btn" data-color="#d63b2f" title="Kumkuma (Vermilion Red)" style="background:#d63b2f;"></button>
-              <button class="swatch-btn" data-color="#1ca3a3" title="Nemali (Peacock Teal)" style="background:#1ca3a3;"></button>
-              <button class="swatch-btn" data-color="#f27a21" title="Banthi (Marigold Orange)" style="background:#f27a21;"></button>
-              <button class="swatch-btn" data-color="#e37ba9" title="Gulabi (Lotus Pink)" style="background:#e37ba9;"></button>
+              <button class="swatch-btn active" data-color="#fbf7ee" title="Rice Flour White" style="background:#fbf7ee;"></button>
+              <button class="swatch-btn" data-color="#f2c12e" title="Turmeric Yellow" style="background:#f2c12e;"></button>
+              <button class="swatch-btn" data-color="#d63b2f" title="Vermilion Red" style="background:#d63b2f;"></button>
+              <button class="swatch-btn" data-color="#1ca3a3" title="Peacock Teal" style="background:#1ca3a3;"></button>
+              <button class="swatch-btn" data-color="#f27a21" title="Marigold" style="background:#f27a21;"></button>
+              <button class="swatch-btn" data-color="#e37ba9" title="Lotus Pink" style="background:#e37ba9;"></button>
             </div>
+
             <div class="studio-actions">
-              <button class="btn btn-maroon" id="btn-animate-muggu">▶ Animate Pattern</button>
-              <button class="btn btn-teal" id="btn-toggle-dots">● Toggle Dots</button>
-              <button class="btn btn-subtle" id="btn-clear-muggu">↺ Clear Canvas</button>
-              <button class="btn btn-gold" id="btn-download-muggu">⬇ Download PNG</button>
+              <button class="btn btn-light" id="btn-animate-muggu">Animate Steps</button>
+              <button class="btn btn-outline-light" id="btn-toggle-dots">Toggle Dots</button>
+              <button class="btn btn-outline-light" id="btn-clear-muggu">Clear</button>
+              <button class="btn btn-primary" id="btn-download-muggu">Export PNG</button>
             </div>
           </div>
         </div>
@@ -248,69 +263,75 @@
     </div>
   </section>
 
-  <!-- ==================== 7. Complete Telugu Language Learning Portal ==================== -->
+  <!-- ==================== 7. Language Academy ==================== -->
   <section class="section" id="learn">
     <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">📚 తెలుగు భాషా అభ్యాస కేంద్రం &amp; మాండలికాలు</div>
-        <h2>Interactive Telugu Learning Portal</h2>
-        <p>Master the musical Telugu script, hear native pronunciation, compare spoken dialects across all 4 regions, explore classic literary gems, test yourself with flashcards &amp; quizzes, and trace letters by hand.</p>
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">07 &middot; Language Academy</div>
+          <h2>Learn Telugu</h2>
+          <p class="section-head-telugu">అక్షరమాల, నిత్య వ్యవహార పదాలు, మాండలికాలు &amp; అభ్యాసం</p>
+        </div>
+        <p class="section-head-desc">Interactive script study with browser-based pronunciation, regional dialect matrix, classic literature, assessment quiz, and handwriting pad.</p>
       </div>
 
-      <div class="learning-tabs" role="tablist">
-        <button class="learn-tab active" data-tab="aksharamala">అ Aksharamala</button>
-        <button class="learn-tab" data-tab="vocabulary">🗣️ Daily Words</button>
-        <button class="learn-tab" data-tab="dialects">🗺️ Regional Dialects</button>
-        <button class="learn-tab" data-tab="numbers">౧ Numbers</button>
-        <button class="learn-tab" data-tab="practice">🏆 Quiz &amp; Flashcards</button>
-        <button class="learn-tab" data-tab="tracing">✍️ Tracing Pad</button>
+      <div class="academy-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="aksharamala">Aksharamala</button>
+        <button class="tab-btn" data-tab="vocabulary">Vocabulary</button>
+        <button class="tab-btn" data-tab="dialects">Dialects &amp; Literature</button>
+        <button class="tab-btn" data-tab="numbers">Numbers</button>
+        <button class="tab-btn" data-tab="practice">Flashcards &amp; Quiz</button>
+        <button class="tab-btn" data-tab="tracing">Calligraphy Pad</button>
       </div>
 
       <!-- Tab 1: Aksharamala -->
       <div class="learn-panel active" id="panel-aksharamala">
-        <div class="akshara-subheader">
-          <h3>Achulu — Vowels (అచ్చులు)</h3>
-          <span style="font-size: 0.85rem; color: var(--muted);">Click any letter card to hear its pronunciation</span>
+        <div class="subhead" style="margin-top:0;">
+          <h3>Achulu — Vowels</h3>
+          <span>15 vowels &middot; click any glyph to listen</span>
         </div>
         <div class="akshara-grid" id="vowels-grid"></div>
-        <div class="akshara-subheader">
-          <h3>Hallulu — Consonants (హల్లులు)</h3>
-          <span style="font-size: 0.85rem; color: var(--muted);">Each paired with a cultural Telugu example word</span>
+
+        <div class="subhead">
+          <h3>Hallulu — Consonants</h3>
+          <span>34 consonants paired with cultural vocabulary</span>
         </div>
         <div class="akshara-grid" id="consonants-grid"></div>
       </div>
 
       <!-- Tab 2: Vocabulary -->
       <div class="learn-panel" id="panel-vocabulary">
-        <div class="controls-bar">
-          <div class="pill-group" id="vocab-cat-pills"></div>
-          <input type="search" id="vocab-search" class="search-input" placeholder="Search Telugu or English..." />
+        <div class="filter-toolbar" style="margin-bottom:1.5rem;">
+          <div class="chip-row" id="vocab-cat-pills" style="margin-bottom:0;"></div>
+          <input type="search" id="vocab-search" class="search-field" placeholder="Search Telugu or English..." />
         </div>
         <div class="vocab-grid" id="vocab-grid"></div>
       </div>
 
-      <!-- Tab 3: Regional Dialects & Literary Gems -->
+      <!-- Tab 3: Dialects & Literary Gems -->
       <div class="learn-panel" id="panel-dialects">
-        <div class="akshara-subheader" style="margin-top:0;">
-          <h3>Spoken Telugu Dialects Across 4 Regions (మాండలికాలు)</h3>
+        <div class="subhead" style="margin-top:0;">
+          <h3>Spoken Dialects Across Four Regions</h3>
+          <span>Compare everyday expressions with audio</span>
         </div>
-        <div class="dialect-table-wrap">
+        <div class="table-wrap">
           <table class="dialect-table">
             <thead>
               <tr>
-                <th>English Meaning</th>
-                <th>Telangana (తెలంగాణ)</th>
-                <th>Coastal Andhra (కోస్తా)</th>
-                <th>Rayalaseema (రాయలసీమ)</th>
-                <th>Uttarandhra (ఉత్తరాంధ్ర)</th>
+                <th>Meaning</th>
+                <th>Telangana</th>
+                <th>Coastal Andhra</th>
+                <th>Rayalaseema</th>
+                <th>Uttarandhra</th>
               </tr>
             </thead>
             <tbody id="dialects-tbody"></tbody>
           </table>
         </div>
 
-        <div class="akshara-subheader">
-          <h3>Timeless Literary Gems (సాహిత్య రత్నాలు)</h3>
+        <div class="subhead">
+          <h3>Classical Literary Gems</h3>
+          <span>Enduring lines from Telugu poets and monarchs</span>
         </div>
         <div class="gems-grid" id="gems-grid"></div>
       </div>
@@ -323,122 +344,136 @@
       <!-- Tab 5: Flashcards & Quiz -->
       <div class="learn-panel" id="panel-practice">
         <div class="practice-split">
-          <div class="card-box">
-            <h3>Heritage Flashcards</h3>
+          <div class="panel-box">
+            <h3>Study Flashcards</h3>
             <div class="flashcard-scene" id="flashcard-scene" title="Click to flip card">
               <div class="flashcard-inner">
                 <div class="flashcard-face flashcard-front">
-                  <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; margin-bottom: 0.5rem;">Tap to reveal meaning</div>
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.16em; opacity:0.62; margin-bottom:0.6rem;">Click to flip</div>
                   <div class="fc-telugu" id="fc-telugu">నమస్కారం</div>
-                  <div style="font-size: 0.95rem; opacity: 0.92;" id="fc-roman">Namaskāram</div>
+                  <div style="font-size:0.9rem; opacity:0.86;" id="fc-roman">Namaskāram</div>
                 </div>
                 <div class="flashcard-face flashcard-back">
-                  <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; margin-bottom: 0.5rem;">Meaning &amp; Example</div>
-                  <div style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;" id="fc-english">Hello / Respectful greeting</div>
-                  <div class="telugu" style="font-size: 0.95rem; color: var(--gold-soft);" id="fc-example"></div>
+                  <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.16em; color:var(--muted); margin-bottom:0.6rem;">Translation</div>
+                  <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:600; margin-bottom:0.5rem;" id="fc-english">Hello / Respectful greeting</div>
+                  <div class="telugu" style="font-size:0.9rem; color:var(--ink-soft);" id="fc-example"></div>
                 </div>
               </div>
             </div>
             <div class="fc-controls">
-              <button class="btn btn-subtle" id="fc-prev">← Prev</button>
-              <button class="audio-pill" id="fc-speak">🔊 Speak</button>
-              <button class="btn btn-maroon" id="fc-next">Next →</button>
+              <button class="btn btn-outline" id="fc-prev">Previous</button>
+              <button class="audio-btn" id="fc-speak">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+                Speak
+              </button>
+              <button class="btn btn-dark" id="fc-next">Next</button>
             </div>
           </div>
-          <div class="card-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
-              <h3 style="margin:0;">Telugu &amp; Heritage Quiz</h3>
-              <span class="tag-chip" id="quiz-score-badge">Score: 0 / 0</span>
+
+          <div class="panel-box">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.75rem;">
+              <h3 style="margin:0;">Knowledge Check</h3>
+              <span style="font-size:0.76rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted);" id="quiz-score-badge">Score: 0 / 0</span>
             </div>
             <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
             <div class="quiz-prompt" id="quiz-prompt"></div>
             <div class="quiz-options" id="quiz-options"></div>
             <div class="quiz-note" id="quiz-note"></div>
-            <div class="quiz-footer">
-              <span style="font-size:0.84rem; color:var(--muted);" id="quiz-counter">Question 1 of 10</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+              <span style="font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;" id="quiz-counter">Question 1 of 10</span>
               <div style="display:flex; gap:0.5rem;">
-                <button class="btn btn-subtle" id="quiz-restart">↺ Restart</button>
-                <button class="btn btn-maroon" id="quiz-next" disabled>Next Question →</button>
+                <button class="btn btn-outline" id="quiz-restart">Restart</button>
+                <button class="btn btn-dark" id="quiz-next" disabled>Next Question</button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 6: Script Tracing Pad -->
+      <!-- Tab 6: Calligraphy Tracing Pad -->
       <div class="learn-panel" id="panel-tracing">
         <div class="tracing-wrap">
-          <div class="card-box">
-            <h3>Select a Telugu Letter</h3>
-            <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">Choose a character to display as a faint calligraphy guide, then trace it on the pad using your mouse or finger.</p>
+          <div class="panel-box">
+            <h3>Select Glyph</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin:0 0 1rem;">Choose a character to render a light tracing guide on the calligraphy sheet.</p>
             <div class="trace-letter-list" id="trace-letter-list"></div>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="audio-pill" id="trace-speak-btn">🔊 Hear Letter</button>
-              <button class="btn btn-subtle" id="trace-clear-btn">↺ Clear Pad</button>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button class="audio-btn" id="trace-speak-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+                Hear Glyph
+              </button>
+              <button class="btn btn-outline" id="trace-clear-btn">Clear Sheet</button>
             </div>
           </div>
           <div>
             <div class="canvas-frame">
               <canvas id="tracing-canvas" width="760" height="360"></canvas>
             </div>
-            <p style="font-size:0.84rem; color:var(--muted); margin-top:0.55rem;" id="trace-label-display">Currently practicing: అ — a (అమ్మ - Mother)</p>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:0.65rem;" id="trace-label-display">Practicing: అ — a (అమ్మ, Mother)</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Detail Lightbox Modal -->
+  <!-- Lightbox Modal -->
   <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" aria-label="Close modal">×</button>
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
       <img id="modal-img" class="modal-hero-img" src="" alt="" />
       <div class="modal-content" id="modal-body"></div>
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Minimal Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="muggu-divider" aria-hidden="true"></div>
+  <!-- Editorial Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>Telugu Vaibhavam • తెలుగు వైభవం</h4>
-          <p style="font-size:0.9rem; max-width:380px; margin:0 0 0.7rem;">
-            Celebrating the royal palaces, Kakatiya &amp; Vijayanagara history, all four regions, culinary heritage, sacred muggus, classical arts, and melodic language of Andhra Pradesh and Telangana.
+          <h4 style="color:#fff; font-family:var(--font-display); font-size:1.35rem; text-transform:none; letter-spacing:0.01em;">Telugu Vaibhavam</h4>
+          <p style="font-size:0.88rem; max-width:340px; margin:0 0 0.8rem; line-height:1.65;">
+            A curated digital archive dedicated to the architecture, history, regions, culinary heritage, classical arts, muggu traditions, and language of Andhra Pradesh and Telangana.
           </p>
-          <p class="telugu" style="color:var(--gold-soft); font-size:0.95rem; margin:0;">
-            “దేశ భాషలందు తెలుగు లెస్స” — శ్రీకృష్ణదేవరాయలు
+          <p style="font-family:var(--font-telugu); color:var(--brass-soft); font-size:0.95rem; margin:0;">
+            “దేశ భాషలందు తెలుగు లెస్స”
           </p>
         </div>
         <div>
-          <h4>Explore Heritage</h4>
+          <h4>Heritage</h4>
           <ul>
-            <li><a href="#palaces">Palaces &amp; Heritage Places</a></li>
-            <li><a href="#regions">4 Telugu Regions &amp; Dialects</a></li>
-            <li><a href="#history">History &amp; Dynasties Timeline</a></li>
-            <li><a href="#food">Regional Food &amp; Cuisine</a></li>
+            <li><a href="#palaces">Palaces &amp; Places</a></li>
+            <li><a href="#regions">Four Regions</a></li>
+            <li><a href="#history">History &amp; Dynasties</a></li>
           </ul>
         </div>
         <div>
-          <h4>Events, Muggus &amp; Language</h4>
+          <h4>Culture</h4>
           <ul>
-            <li><a href="#events">Festivals, Dance &amp; Crafts</a></li>
-            <li><a href="#muggus">Traditional Muggus &amp; Studio</a></li>
-            <li><a href="#learn">Aksharamala, Words &amp; Dialects</a></li>
-            <li><a href="#learn">Quiz &amp; Script Tracing Pad</a></li>
+            <li><a href="#food">Regional Cuisine</a></li>
+            <li><a href="#events">Festivals &amp; Events</a></li>
+            <li><a href="#muggus">Muggu Monograph</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Academy</h4>
+          <ul>
+            <li><a href="#learn">Aksharamala</a></li>
+            <li><a href="#learn">Vocabulary &amp; Dialects</a></li>
+            <li><a href="#learn">Quiz &amp; Calligraphy Pad</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        Crafted for Telugu heritage across Andhra Pradesh &amp; Telangana &bull; Heritage photography sourced from generated originals &amp; Wikimedia Commons / Wikipedia (CC licenses). Audio via browser Web Speech API (<code>te-IN</code>).
+        <span>Telugu Vaibhavam &middot; Andhra Pradesh &amp; Telangana Heritage Archive</span>
+        <span>Photography: Original renders &amp; Wikimedia Commons (CC) &middot; Speech via browser <code>te-IN</code></span>
       </div>
     </div>
   </footer>
 
-  <!-- Data & Application Scripts -->
+  <!-- Data & Application -->
   <script src="data/palaces.js"></script>
   <script src="data/regions.js"></script>
   <script src="data/history.js"></script>
