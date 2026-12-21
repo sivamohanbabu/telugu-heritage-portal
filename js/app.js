@@ -1,0 +1,763 @@
+/* ============================================================
+   Telugu Vaibhavam — Interactive Portal Application
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  // State
+  let selectedState = "All";
+  let selectedCategory = "All";
+  let palaceSearchQuery = "";
+  let selectedVocabCat = "all";
+  let vocabSearchQuery = "";
+  let currentMugguPattern = MUGGU_STUDIO_PATTERNS[0];
+  let currentDrawColor = "#fbf7ee";
+  let showDots = true;
+  let flashcardIdx = 0;
+  let quizIdx = 0;
+  let quizScore = 0;
+  let quizAnswered = 0;
+  let quizLocked = false;
+  let currentTraceIdx = 0;
+  let savedWords = new Set(JSON.parse(localStorage.getItem("telugu_saved_words") || "[]"));
+
+  // Helper: Toast Notification
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  // Helper: Text-to-Speech (Web Speech API, prefers te-IN)
+  function speakTelugu(text, triggerBtn) {
+    if (!("speechSynthesis" in window)) {
+      showToast("Speech audio not supported in this browser.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "te-IN";
+    utter.rate = 0.88;
+    const voices = window.speechSynthesis.getVoices();
+    const teVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("te"));
+    if (teVoice) utter.voice = teVoice;
+
+    if (triggerBtn) {
+      triggerBtn.classList.add("speaking");
+      utter.onend = () => triggerBtn.classList.remove("speaking");
+      utter.onerror = () => triggerBtn.classList.remove("speaking");
+    }
+    window.speechSynthesis.speak(utter);
+    showToast("Speaking: " + text.slice(0, 32) + (text.length > 32 ? "…" : ""));
+  }
+
+  // Safe global click delegation for data-speak buttons
+  document.addEventListener("click", (e) => {
+    const speakBtn = e.target.closest("[data-speak]");
+    if (speakBtn) {
+      e.stopPropagation();
+      speakTelugu(speakBtn.getAttribute("data-speak"), speakBtn);
+    }
+  });
+
+  // Navbar mobile menu & sticky shadow
+  const navbar = document.getElementById("navbar");
+  const navToggle = document.getElementById("nav-toggle");
+  const navLinks = document.getElementById("nav-links");
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 20);
+  });
+  navToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => navLinks.classList.remove("open"))
+  );
+
+  // ==================== 1. Palaces & Heritage Places ====================
+  const palacesGrid = document.getElementById("palaces-grid");
+  const palaceSearchInput = document.getElementById("palace-search");
+
+  function renderPalaces() {
+    const q = palaceSearchQuery.trim().toLowerCase();
+    const filtered = PALACES_DATA.filter((p) => {
+      const matchState = selectedState === "All" || p.state === selectedState;
+      const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+      const matchSearch =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.city.toLowerCase().includes(q) ||
+        p.state.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.teluguName.includes(q);
+      return matchState && matchCat && matchSearch;
+    });
+
+    document.getElementById("stat-palaces").textContent = PALACES_DATA.length;
+
+    if (!filtered.length) {
+      palacesGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--muted);">No places matched your search. Try resetting filters!</div>`;
+      return;
+    }
+
+    palacesGrid.innerHTML = filtered
+      .map(
+        (p) => `
+      <article class="palace-card" data-palace-id="${p.id}">
+        <div class="palace-media" style="cursor:pointer;" data-open-palace="${p.id}">
+          <img src="${p.image}" alt="${p.name} in ${p.city}, ${p.state}" loading="lazy" />
+          <div class="palace-badges">
+            <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
+            <span class="badge badge-cat">${p.category}</span>
+          </div>
+        </div>
+        <div class="palace-body">
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${p.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${p.teluguName}" title="Hear Telugu name" aria-label="Pronounce ${p.name} in Telugu">🔊</button>
+          </div>
+          <h3>${p.name}</h3>
+          <div class="palace-meta">📍 ${p.city} &bull; ${p.roman}</div>
+          <p class="palace-summary">${p.summary}</p>
+          <div class="palace-footer">
+            <span class="palace-era">⏳ ${p.era}</span>
+            <button class="btn btn-subtle" style="padding:0.4rem 0.9rem; font-size:0.8rem;" data-open-palace="${p.id}">Explore →</button>
+          </div>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  document.querySelectorAll("[data-state]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-state]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedState = btn.getAttribute("data-state");
+      renderPalaces();
+    });
+  });
+
+  document.querySelectorAll("[data-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-cat]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.getAttribute("data-cat");
+      renderPalaces();
+    });
+  });
+
+  palaceSearchInput.addEventListener("input", (e) => {
+    palaceSearchQuery = e.target.value;
+    renderPalaces();
+  });
+
+  // Modal Lightbox for Palaces & Muggus
+  const modal = document.getElementById("detail-modal");
+  const modalImg = document.getElementById("modal-img");
+  const modalBody = document.getElementById("modal-body");
+  const modalClose = document.getElementById("modal-close");
+
+  function openPalaceModal(id) {
+    const p = PALACES_DATA.find((item) => item.id === id);
+    if (!p) return;
+    modalImg.src = p.image;
+    modalImg.alt = p.name;
+    modalBody.innerHTML = `
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+        <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
+        <span class="badge badge-cat">${p.category}</span>
+        <span class="tag-chip">Best time: ${p.bestTime}</span>
+      </div>
+      <div class="palace-telugu" style="font-size:1.22rem;">${p.teluguName}</div>
+      <h2 id="modal-title">${p.name}</h2>
+      <div class="palace-meta">📍 ${p.city} &bull; ${p.era}</div>
+      <p style="font-size:0.96rem; color:#3d2f28;">${p.summary}</p>
+      <h4 style="font-family:var(--font-display); color:var(--maroon-dark); margin:1rem 0 0.4rem;">Key Highlights</h4>
+      <div class="highlights-grid">
+        ${p.highlights.map((h) => `<div class="highlight-item">✦ ${h}</div>`).join("")}
+      </div>
+      <div class="phrase-callout">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--terracotta);">Practice Telugu Phrase</div>
+          <div class="telugu" style="font-size:1.15rem; font-weight:700; color:var(--maroon-dark);">${p.teluguPhrase}</div>
+          <div style="font-size:0.86rem; color:var(--muted);">${p.teluguPhraseEn}</div>
+        </div>
+        <button class="audio-pill" data-speak="${p.teluguPhrase}">🔊 Listen Phrase</button>
+      </div>
+    `;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function openMugguModal(id) {
+    const m = MUGGUS_DATA.find((item) => item.id === id);
+    if (!m) return;
+    modalImg.src = m.image;
+    modalImg.alt = m.name;
+    modalBody.innerHTML = `
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+        <span class="badge badge-state-ts">${m.difficulty}</span>
+        <span class="badge badge-cat">${m.dots}</span>
+      </div>
+      <div class="palace-telugu" style="font-size:1.22rem;">${m.teluguName}</div>
+      <h2 id="modal-title">${m.name}</h2>
+      <div class="palace-meta">Occasion: ${m.occasion} &bull; ${m.roman}</div>
+      <p style="font-size:0.96rem; color:#3d2f28;">${m.description}</p>
+      <h4 style="font-family:var(--font-display); color:var(--maroon-dark); margin:1rem 0 0.4rem;">Traditional Materials</h4>
+      <div class="highlights-grid">
+        ${m.materials.map((mat) => `<div class="highlight-item">✿ ${mat}</div>`).join("")}
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.8rem;">
+        <button class="audio-pill" data-speak="${m.teluguName}">🔊 Pronounce Muggu Name</button>
+        <a href="#muggu-studio" class="btn btn-teal" id="jump-to-studio" style="padding:0.5rem 1rem; font-size:0.84rem;">Open Muggu Studio →</a>
+      </div>
+    `;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    const jump = document.getElementById("jump-to-studio");
+    if (jump) jump.addEventListener("click", closeModal);
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  document.addEventListener("click", (e) => {
+    const openPal = e.target.closest("[data-open-palace]");
+    if (openPal) openPalaceModal(openPal.getAttribute("data-open-palace"));
+    const openMug = e.target.closest("[data-open-muggu]");
+    if (openMug) openMugguModal(openMug.getAttribute("data-open-muggu"));
+  });
+
+  // ==================== 2. All Muggus Gallery & Studio ====================
+  const mugguGalleryGrid = document.getElementById("muggu-gallery-grid");
+  mugguGalleryGrid.innerHTML = MUGGUS_DATA.map(
+    (m) => `
+    <article class="muggu-card">
+      <div class="muggu-media" style="cursor:pointer;" data-open-muggu="${m.id}">
+        <img src="${m.image}" alt="${m.name} (${m.teluguName})" loading="lazy" />
+      </div>
+      <div class="muggu-body">
+        <div class="palace-telugu-row">
+          <span class="muggu-telugu">${m.teluguName}</span>
+          <button class="speak-icon-btn" data-speak="${m.teluguName}" title="Pronounce muggu name">🔊</button>
+        </div>
+        <h3>${m.name}</h3>
+        <div class="muggu-chips">
+          <span class="muggu-chip">${m.occasion}</span>
+          <span class="muggu-chip">${m.dots}</span>
+        </div>
+        <p class="muggu-desc">${m.description}</p>
+        <button class="btn btn-gold" style="padding:0.46rem 0.95rem; font-size:0.82rem; align-self:flex-start;" data-open-muggu="${m.id}">View Details →</button>
+      </div>
+    </article>`
+  ).join("");
+
+  // Interactive Muggu Studio
+  const svgPreview = document.getElementById("muggu-svg-preview");
+  const drawCanvas = document.getElementById("muggu-draw-canvas");
+  const drawCtx = drawCanvas.getContext("2d");
+  const studioBtns = document.getElementById("studio-pattern-btns");
+  const guideBox = document.getElementById("muggu-guide-box");
+
+  studioBtns.innerHTML = MUGGU_STUDIO_PATTERNS.map(
+    (pt, idx) => `
+    <button class="filter-pill ${idx === 0 ? "active" : ""}" data-muggu-pat="${pt.id}">
+      ${pt.name} <span class="telugu" style="opacity:0.85;">(${pt.telugu})</span>
+    </button>`
+  ).join("");
+
+  function renderMugguSVG(animate = false) {
+    const pt = currentMugguPattern;
+    guideBox.innerHTML = `<strong>${pt.name} (${pt.telugu}):</strong> ${pt.guide}`;
+    const n = pt.gridSize;
+    const margin = 58;
+    const step = (400 - margin * 2) / (n - 1);
+    let dotsSvg = "";
+    if (showDots) {
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const cx = margin + c * step;
+          const cy = margin + r * step;
+          dotsSvg += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#fbf7ee" opacity="0.65"/>`;
+        }
+      }
+    }
+    const pathsSvg = pt.svgPaths
+      .map(
+        (d, idx) =>
+          `<path class="muggu-stroke" d="${d}" fill="none" stroke="${idx % 2 === 0 ? currentDrawColor : "#f2c12e"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="opacity:${animate ? 0.12 : 0.92}; transition: stroke-dashoffset 0.9s ease, opacity 0.4s ease;"/>`
+      )
+      .join("");
+
+    svgPreview.innerHTML = `
+      <rect width="400" height="400" fill="#5b221a"/>
+      <rect x="14" y="14" width="372" height="372" rx="14" fill="none" stroke="#eab83d" stroke-width="2" stroke-dasharray="8 6" opacity="0.48"/>
+      ${dotsSvg}
+      ${pathsSvg}
+    `;
+
+    if (animate) {
+      const paths = svgPreview.querySelectorAll(".muggu-stroke");
+      paths.forEach((p, idx) => {
+        const len = p.getTotalLength ? p.getTotalLength() : 400;
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = `${len}`;
+        setTimeout(() => {
+          p.style.opacity = "0.95";
+          p.style.strokeDashoffset = "0";
+        }, idx * 280);
+      });
+    }
+  }
+
+  studioBtns.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-muggu-pat]");
+    if (!btn) return;
+    studioBtns.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMugguPattern = MUGGU_STUDIO_PATTERNS.find((p) => p.id === btn.getAttribute("data-muggu-pat"));
+    renderMugguSVG(true);
+  });
+
+  document.getElementById("swatch-row").addEventListener("click", (e) => {
+    const sw = e.target.closest(".swatch-btn");
+    if (!sw) return;
+    document.querySelectorAll(".swatch-btn").forEach((s) => s.classList.remove("active"));
+    sw.classList.add("active");
+    currentDrawColor = sw.getAttribute("data-color");
+    renderMugguSVG(false);
+  });
+
+  document.getElementById("btn-animate-muggu").addEventListener("click", () => renderMugguSVG(true));
+  document.getElementById("btn-toggle-dots").addEventListener("click", () => {
+    showDots = !showDots;
+    renderMugguSVG(false);
+  });
+  document.getElementById("btn-clear-muggu").addEventListener("click", () => {
+    drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    showToast("Canvas cleared — ready for your new muggu!");
+  });
+
+  // Freehand rice-flour drawing on Muggu canvas
+  let isDrawingMuggu = false;
+  function getCanvasPos(canvas, e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: ((clientX - rect.left) / rect.width) * canvas.width,
+      y: ((clientY - rect.top) / rect.height) * canvas.height
+    };
+  }
+
+  function startMugguDraw(e) {
+    isDrawingMuggu = true;
+    const pos = getCanvasPos(drawCanvas, e);
+    drawCtx.beginPath();
+    drawCtx.moveTo(pos.x, pos.y);
+    drawCtx.strokeStyle = currentDrawColor;
+    drawCtx.lineWidth = 4.5;
+    drawCtx.lineCap = "round";
+    drawCtx.lineJoin = "round";
+  }
+  function moveMugguDraw(e) {
+    if (!isDrawingMuggu) return;
+    e.preventDefault();
+    const pos = getCanvasPos(drawCanvas, e);
+    drawCtx.lineTo(pos.x, pos.y);
+    drawCtx.stroke();
+  }
+  function stopMugguDraw() {
+    isDrawingMuggu = false;
+  }
+  drawCanvas.addEventListener("mousedown", startMugguDraw);
+  drawCanvas.addEventListener("mousemove", moveMugguDraw);
+  window.addEventListener("mouseup", stopMugguDraw);
+  drawCanvas.addEventListener("touchstart", startMugguDraw, { passive: true });
+  drawCanvas.addEventListener("touchmove", moveMugguDraw, { passive: false });
+  drawCanvas.addEventListener("touchend", stopMugguDraw);
+
+  document.getElementById("btn-download-muggu").addEventListener("click", () => {
+    const exportCanvas = document.createElement("canvas");
+    exportCanvas.width = 400;
+    exportCanvas.height = 400;
+    const ectx = exportCanvas.getContext("2d");
+    const svgData = new XMLSerializer().serializeToString(svgPreview);
+    const img = new Image();
+    const blob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    img.onload = () => {
+      ectx.drawImage(img, 0, 0);
+      ectx.drawImage(drawCanvas, 0, 0);
+      URL.revokeObjectURL(url);
+      const a = document.createElement("a");
+      a.download = `telugu-muggu-${currentMugguPattern.id}.png`;
+      a.href = exportCanvas.toDataURL("image/png");
+      a.click();
+      showToast("Muggu PNG downloaded!");
+    };
+    img.src = url;
+  });
+
+  renderMugguSVG(false);
+
+  // ==================== 3. Culture & Heritage ====================
+  document.getElementById("culture-grid").innerHTML = CULTURE_DATA.map(
+    (c) => `
+    <article class="culture-card">
+      <div class="culture-media">
+        <img src="${c.image}" alt="${c.title}" loading="lazy" />
+      </div>
+      <div class="culture-body">
+        <div class="culture-cat">${c.category}</div>
+        <h3>${c.title}</h3>
+        <div class="culture-telugu">${c.teluguTitle}</div>
+        <p>${c.description}</p>
+        <div class="tag-row">
+          ${c.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
+        </div>
+      </div>
+    </article>`
+  ).join("");
+
+  // ==================== 4. Telugu Learning Portal ====================
+  // Learning Tabs
+  document.querySelectorAll(".learn-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".learn-tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".learn-panel").forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(`panel-${tab.getAttribute("data-tab")}`).classList.add("active");
+    });
+  });
+
+  // Render Aksharamala
+  document.getElementById("vowels-grid").innerHTML = TELUGU_DATA.vowels
+    .map(
+      (v) => `
+    <div class="akshara-card" data-speak="${v.letter}, ${v.word}" title="Click to hear ${v.roman}">
+      <span class="akshara-char">${v.letter}</span>
+      <span class="akshara-roman">${v.roman}</span>
+      <span class="akshara-word">${v.word}</span>
+      <span class="akshara-mean">${v.meaning}</span>
+    </div>`
+    )
+    .join("");
+
+  document.getElementById("consonants-grid").innerHTML = TELUGU_DATA.consonants
+    .map(
+      (c) => `
+    <div class="akshara-card" data-speak="${c.letter}, ${c.word}" title="Click to hear ${c.roman}">
+      <span class="akshara-char">${c.letter}</span>
+      <span class="akshara-roman">${c.roman}</span>
+      <span class="akshara-word">${c.word}</span>
+      <span class="akshara-mean">${c.meaning}</span>
+    </div>`
+    )
+    .join("");
+
+  // Render Vocabulary
+  const vocabCatPills = document.getElementById("vocab-cat-pills");
+  vocabCatPills.innerHTML = TELUGU_DATA.vocabularyCategories
+    .map(
+      (cat) => `
+    <button class="filter-pill ${cat.id === "all" ? "active" : ""}" data-vocab-cat="${cat.id}">
+      ${cat.label}
+    </button>`
+    )
+    .join("");
+
+  function renderVocabulary() {
+    const q = vocabSearchQuery.trim().toLowerCase();
+    const list = TELUGU_DATA.vocabulary.filter((w) => {
+      const matchCat = selectedVocabCat === "all" || w.category === selectedVocabCat;
+      const matchQ =
+        !q ||
+        w.telugu.includes(q) ||
+        w.roman.toLowerCase().includes(q) ||
+        w.english.toLowerCase().includes(q) ||
+        w.exampleEn.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    const grid = document.getElementById("vocab-grid");
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">No words found.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list
+      .map((w) => {
+        const isSaved = savedWords.has(w.telugu);
+        return `
+      <div class="vocab-card">
+        <div class="vocab-top">
+          <div>
+            <div class="vocab-telugu">${w.telugu}</div>
+            <div class="vocab-roman">${w.roman}</div>
+          </div>
+          <div class="vocab-actions">
+            <button class="speak-icon-btn" data-speak="${w.telugu}" title="Hear word">🔊</button>
+            <button class="speak-icon-btn" data-save-word="${w.telugu}" title="Bookmark word">${isSaved ? "★" : "☆"}</button>
+          </div>
+        </div>
+        <div class="vocab-english">${w.english}</div>
+        <div class="vocab-example">
+          <strong>${w.example} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${w.example}">🔊</button></strong>
+          <span>${w.exampleEn}</span>
+        </div>
+      </div>`;
+      })
+      .join("");
+  }
+
+  vocabCatPills.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-vocab-cat]");
+    if (!btn) return;
+    vocabCatPills.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedVocabCat = btn.getAttribute("data-vocab-cat");
+    renderVocabulary();
+  });
+
+  document.getElementById("vocab-search").addEventListener("input", (e) => {
+    vocabSearchQuery = e.target.value;
+    renderVocabulary();
+  });
+
+  document.addEventListener("click", (e) => {
+    const saveBtn = e.target.closest("[data-save-word]");
+    if (!saveBtn) return;
+    const word = saveBtn.getAttribute("data-save-word");
+    if (savedWords.has(word)) {
+      savedWords.delete(word);
+      saveBtn.textContent = "☆";
+      showToast("Removed from saved words");
+    } else {
+      savedWords.add(word);
+      saveBtn.textContent = "★";
+      showToast("Saved to your Telugu wordbook!");
+    }
+    localStorage.setItem("telugu_saved_words", JSON.stringify([...savedWords]));
+  });
+
+  renderVocabulary();
+
+  // Render Numbers
+  document.getElementById("numbers-grid").innerHTML = TELUGU_DATA.numbers
+    .map(
+      (n) => `
+    <div class="number-card" data-speak="${n.word}">
+      <div class="number-digits">
+        <span class="num-en">${n.digit}</span>
+        <span class="num-te">${n.teluguDigit}</span>
+      </div>
+      <div class="num-word">${n.word}</div>
+      <div class="num-roman">${n.roman}</div>
+    </div>`
+    )
+    .join("");
+
+  // Flashcards
+  const fcScene = document.getElementById("flashcard-scene");
+  function renderFlashcard() {
+    const w = TELUGU_DATA.vocabulary[flashcardIdx];
+    fcScene.classList.remove("flipped");
+    document.getElementById("fc-telugu").textContent = w.telugu;
+    document.getElementById("fc-roman").textContent = w.roman;
+    document.getElementById("fc-english").textContent = w.english;
+    document.getElementById("fc-example").textContent = `${w.example} — ${w.exampleEn}`;
+  }
+  fcScene.addEventListener("click", () => fcScene.classList.toggle("flipped"));
+  document.getElementById("fc-prev").addEventListener("click", () => {
+    flashcardIdx = (flashcardIdx - 1 + TELUGU_DATA.vocabulary.length) % TELUGU_DATA.vocabulary.length;
+    renderFlashcard();
+  });
+  document.getElementById("fc-next").addEventListener("click", () => {
+    flashcardIdx = (flashcardIdx + 1) % TELUGU_DATA.vocabulary.length;
+    renderFlashcard();
+  });
+  document.getElementById("fc-speak").addEventListener("click", (e) => {
+    e.stopPropagation();
+    speakTelugu(TELUGU_DATA.vocabulary[flashcardIdx].telugu, e.currentTarget);
+  });
+  renderFlashcard();
+
+  // Quiz
+  const quizPrompt = document.getElementById("quiz-prompt");
+  const quizOptions = document.getElementById("quiz-options");
+  const quizNote = document.getElementById("quiz-note");
+  const quizNext = document.getElementById("quiz-next");
+  const quizCounter = document.getElementById("quiz-counter");
+  const quizScoreBadge = document.getElementById("quiz-score-badge");
+  const quizProgressFill = document.getElementById("quiz-progress-fill");
+
+  function updateQuizScoreStat() {
+    quizScoreBadge.textContent = `Score: ${quizScore} / ${quizAnswered}`;
+    document.getElementById("stat-score").textContent = quizScore * 10;
+  }
+
+  function renderQuizQuestion() {
+    quizLocked = false;
+    quizNext.disabled = true;
+    quizNote.style.display = "none";
+    const total = TELUGU_DATA.quizQuestions.length;
+    quizProgressFill.style.width = `${(quizIdx / total) * 100}%`;
+
+    if (quizIdx >= total) {
+      quizPrompt.textContent = `🎉 శభాష్! Quiz Complete — You scored ${quizScore} out of ${total}!`;
+      quizOptions.innerHTML = `<div style="padding:1rem; background:var(--cream); border-radius:12px; text-align:center;">
+        Great job exploring Telugu palaces, muggus, and vocabulary! Click <strong>Restart</strong> to play again.
+      </div>`;
+      quizCounter.textContent = "Completed!";
+      quizProgressFill.style.width = "100%";
+      return;
+    }
+
+    const q = TELUGU_DATA.quizQuestions[quizIdx];
+    quizCounter.textContent = `Question ${quizIdx + 1} of ${total}`;
+    quizPrompt.textContent = q.prompt;
+    quizOptions.innerHTML = q.options
+      .map((opt, idx) => `<button class="quiz-option" data-opt-idx="${idx}">${opt}</button>`)
+      .join("");
+  }
+
+  quizOptions.addEventListener("click", (e) => {
+    const btn = e.target.closest(".quiz-option");
+    if (!btn || quizLocked) return;
+    quizLocked = true;
+    const picked = Number(btn.getAttribute("data-opt-idx"));
+    const q = TELUGU_DATA.quizQuestions[quizIdx];
+    quizAnswered++;
+    quizOptions.querySelectorAll(".quiz-option").forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.answer) b.classList.add("correct");
+      else if (i === picked) b.classList.add("wrong");
+    });
+    if (picked === q.answer) {
+      quizScore++;
+      quizNote.textContent = "✅ Correct! " + q.note;
+    } else {
+      quizNote.textContent = "💡 " + q.note;
+    }
+    quizNote.style.display = "block";
+    quizNext.disabled = false;
+    updateQuizScoreStat();
+  });
+
+  quizNext.addEventListener("click", () => {
+    quizIdx++;
+    renderQuizQuestion();
+  });
+
+  document.getElementById("quiz-restart").addEventListener("click", () => {
+    quizIdx = 0;
+    quizScore = 0;
+    quizAnswered = 0;
+    updateQuizScoreStat();
+    renderQuizQuestion();
+  });
+
+  updateQuizScoreStat();
+  renderQuizQuestion();
+
+  // ==================== 5. Script Tracing Pad ====================
+  const traceCanvas = document.getElementById("tracing-canvas");
+  const traceCtx = traceCanvas.getContext("2d");
+  const traceList = document.getElementById("trace-letter-list");
+  const traceLabel = document.getElementById("trace-label-display");
+
+  traceList.innerHTML = TELUGU_DATA.tracingLetters
+    .map(
+      (item, idx) =>
+        `<button class="trace-letter-btn ${idx === 0 ? "active" : ""}" data-trace-idx="${idx}">${item.letter}</button>`
+    )
+    .join("");
+
+  function drawTraceGuide() {
+    const item = TELUGU_DATA.tracingLetters[currentTraceIdx];
+    traceCtx.clearRect(0, 0, traceCanvas.width, traceCanvas.height);
+    // Faint ruled lines
+    traceCtx.strokeStyle = "rgba(106,27,26,0.12)";
+    traceCtx.lineWidth = 1.5;
+    traceCtx.setLineDash([8, 8]);
+    [90, 180, 270].forEach((y) => {
+      traceCtx.beginPath();
+      traceCtx.moveTo(0, y);
+      traceCtx.lineTo(traceCanvas.width, y);
+      traceCtx.stroke();
+    });
+    traceCtx.setLineDash([]);
+    // Guide letter
+    traceCtx.fillStyle = "rgba(106,27,26,0.13)";
+    traceCtx.font = "bold 230px 'Noto Sans Telugu', 'Nirmala UI', sans-serif";
+    traceCtx.textAlign = "center";
+    traceCtx.textBaseline = "middle";
+    traceCtx.fillText(item.letter, traceCanvas.width / 2, traceCanvas.height / 2 + 12);
+    traceLabel.textContent = `Currently practicing: ${item.letter} — ${item.label}`;
+  }
+
+  traceList.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-trace-idx]");
+    if (!btn) return;
+    traceList.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTraceIdx = Number(btn.getAttribute("data-trace-idx"));
+    drawTraceGuide();
+  });
+
+  document.getElementById("trace-clear-btn").addEventListener("click", drawTraceGuide);
+  document.getElementById("trace-speak-btn").addEventListener("click", (e) => {
+    speakTelugu(TELUGU_DATA.tracingLetters[currentTraceIdx].letter, e.currentTarget);
+  });
+
+  let isTracing = false;
+  function startTrace(e) {
+    isTracing = true;
+    const p = getCanvasPos(traceCanvas, e);
+    traceCtx.beginPath();
+    traceCtx.moveTo(p.x, p.y);
+    traceCtx.strokeStyle = "#6a1b1a";
+    traceCtx.lineWidth = 12;
+    traceCtx.lineCap = "round";
+    traceCtx.lineJoin = "round";
+  }
+  function moveTrace(e) {
+    if (!isTracing) return;
+    e.preventDefault();
+    const p = getCanvasPos(traceCanvas, e);
+    traceCtx.lineTo(p.x, p.y);
+    traceCtx.stroke();
+  }
+  function stopTrace() {
+    isTracing = false;
+  }
+
+  traceCanvas.addEventListener("mousedown", startTrace);
+  traceCanvas.addEventListener("mousemove", moveTrace);
+  window.addEventListener("mouseup", stopTrace);
+  traceCanvas.addEventListener("touchstart", startTrace, { passive: true });
+  traceCanvas.addEventListener("touchmove", moveTrace, { passive: false });
+  traceCanvas.addEventListener("touchend", stopTrace);
+
+  drawTraceGuide();
+})();
