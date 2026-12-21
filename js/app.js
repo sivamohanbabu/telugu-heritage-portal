@@ -1,20 +1,14 @@
-/* ==========================================================================
-   Telugu Vaibhavam — Editorial Portal Interactions
-   ========================================================================== */
+/* ============================================================
+   Telugu Vaibhavam — Interactive Portal Application
+   ============================================================ */
 
 (function () {
   "use strict";
-
-  const ICON_AUDIO = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>`;
-  const ICON_ARROW = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-  const ICON_BOOKMARK = (filled) =>
-    `<svg class="icon" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>`;
 
   // State
   let selectedState = "All";
   let selectedCategory = "All";
   let palaceSearchQuery = "";
-  let selectedFoodRegion = "All";
   let selectedVocabCat = "all";
   let vocabSearchQuery = "";
   let currentMugguPattern = MUGGU_STUDIO_PATTERNS[0];
@@ -26,22 +20,22 @@
   let quizAnswered = 0;
   let quizLocked = false;
   let currentTraceIdx = 0;
-  const savedWords = new Set(JSON.parse(localStorage.getItem("telugu_saved_words") || "[]"));
+  let savedWords = new Set(JSON.parse(localStorage.getItem("telugu_saved_words") || "[]"));
 
-  // Toast
+  // Helper: Toast Notification
   const toastEl = document.getElementById("toast");
   let toastTimer;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  // Web Speech API (prefers te-IN)
+  // Helper: Text-to-Speech (Web Speech API, prefers te-IN)
   function speakTelugu(text, triggerBtn) {
     if (!("speechSynthesis" in window)) {
-      showToast("Speech audio is not supported in this browser.");
+      showToast("Speech audio not supported in this browser.");
       return;
     }
     window.speechSynthesis.cancel();
@@ -51,15 +45,17 @@
     const voices = window.speechSynthesis.getVoices();
     const teVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("te"));
     if (teVoice) utter.voice = teVoice;
+
     if (triggerBtn) {
       triggerBtn.classList.add("speaking");
       utter.onend = () => triggerBtn.classList.remove("speaking");
       utter.onerror = () => triggerBtn.classList.remove("speaking");
     }
     window.speechSynthesis.speak(utter);
-    showToast("Pronouncing: " + text.slice(0, 32) + (text.length > 32 ? "..." : ""));
+    showToast("Speaking: " + text.slice(0, 32) + (text.length > 32 ? "…" : ""));
   }
 
+  // Safe global click delegation for data-speak buttons
   document.addEventListener("click", (e) => {
     const speakBtn = e.target.closest("[data-speak]");
     if (speakBtn) {
@@ -68,12 +64,12 @@
     }
   });
 
-  // Navbar
+  // Navbar mobile menu & sticky shadow
   const navbar = document.getElementById("navbar");
   const navToggle = document.getElementById("nav-toggle");
   const navLinks = document.getElementById("nav-links");
   window.addEventListener("scroll", () => {
-    navbar.classList.toggle("scrolled", window.scrollY > 18);
+    navbar.classList.toggle("scrolled", window.scrollY > 20);
   });
   navToggle.addEventListener("click", () => {
     const open = navLinks.classList.toggle("open");
@@ -83,21 +79,7 @@
     a.addEventListener("click", () => navLinks.classList.remove("open"))
   );
 
-  // Scroll Reveal Observer
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-  // ==================== 1. Palaces & Places ====================
+  // ==================== 1. Palaces & Heritage Places ====================
   const palacesGrid = document.getElementById("palaces-grid");
   const palaceSearchInput = document.getElementById("palace-search");
 
@@ -106,42 +88,53 @@
     const filtered = PALACES_DATA.filter((p) => {
       const matchState = selectedState === "All" || p.state === selectedState;
       const matchCat = selectedCategory === "All" || p.category === selectedCategory;
-      const matchQ =
+      const matchSearch =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.city.toLowerCase().includes(q) ||
         p.state.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.teluguName.includes(q);
-      return matchState && matchCat && matchQ;
+      return matchState && matchCat && matchSearch;
     });
 
-    document.getElementById("stat-palaces").textContent = String(PALACES_DATA.length).padStart(2, "0");
+    document.getElementById("stat-palaces").textContent = PALACES_DATA.length;
 
     if (!filtered.length) {
-      palacesGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--muted);">No places match the current filter.</div>`;
+      palacesGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--muted);">No places matched your search. Try resetting filters!</div>`;
       return;
     }
 
     palacesGrid.innerHTML = filtered
       .map(
-        (p, idx) => `
-      <article class="palace-card ${idx === 0 && filtered.length > 1 ? "is-lead" : ""}" data-open-palace="${p.id}">
-        <div class="palace-media">
+        (p) => `
+      <article class="palace-card ${p.image ? "" : "palace-card--text-only"}" data-palace-id="${p.id}">
+        ${
+          p.image
+            ? `<div class="palace-media" style="cursor:pointer;" data-open-palace="${p.id}">
           <img src="${p.image}" alt="${p.name} in ${p.city}, ${p.state}" loading="lazy" />
-        </div>
+          <div class="palace-badges">
+            <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
+            <span class="badge badge-cat">${p.category}</span>
+          </div>
+        </div>`
+            : `<div class="palace-text-header">
+          <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
+          <span class="badge badge-cat">${p.category}</span>
+        </div>`
+        }
         <div class="palace-body">
-          <div class="meta-line">
-            <span>${p.state} &middot; ${p.category}</span>
-            <span class="era-text">${p.city}</span>
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${p.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${p.teluguName}" title="Hear Telugu name" aria-label="Pronounce ${p.name} in Telugu">🔊</button>
           </div>
-          <div class="title-row">
-            <h3>${p.name}</h3>
-            <button class="icon-btn" data-speak="${p.teluguName}" title="Pronounce in Telugu" aria-label="Pronounce ${p.name}">${ICON_AUDIO}</button>
-          </div>
-          <div class="telugu-label">${p.teluguName} &middot; ${p.era}</div>
+          <h3>${p.name}</h3>
+          <div class="palace-meta">📍 ${p.city} &bull; ${p.roman}</div>
           <p class="palace-summary">${p.summary}</p>
-          <button class="card-link" type="button" data-open-palace="${p.id}">Read Dossier ${ICON_ARROW}</button>
+          <div class="palace-footer">
+            <span class="palace-era">⏳ ${p.era}</span>
+            <button class="btn btn-subtle" style="padding:0.4rem 0.9rem; font-size:0.8rem;" data-open-palace="${p.id}">Explore →</button>
+          </div>
         </div>
       </article>`
       )
@@ -171,147 +164,123 @@
     renderPalaces();
   });
 
-  renderPalaces();
+  // Modal Lightbox for Palaces & Muggus
+  const modal = document.getElementById("detail-modal");
+  const modalImg = document.getElementById("modal-img");
+  const modalBody = document.getElementById("modal-body");
+  const modalClose = document.getElementById("modal-close");
 
-  // ==================== 2. Regions ====================
-  document.getElementById("regions-grid").innerHTML = REGIONS_DATA.map(
-    (r) => `
-    <article class="region-card reveal">
-      <div class="region-media">
-        <img src="${r.image}" alt="${r.name}" loading="lazy" />
+  function openPalaceModal(id) {
+    const p = PALACES_DATA.find((item) => item.id === id);
+    if (!p) return;
+    if (p.image) {
+      modalImg.src = p.image;
+      modalImg.alt = p.name;
+      modalImg.style.display = "block";
+    } else {
+      modalImg.removeAttribute("src");
+      modalImg.style.display = "none";
+    }
+    modalBody.innerHTML = `
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+        <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
+        <span class="badge badge-cat">${p.category}</span>
+        <span class="tag-chip">Best time: ${p.bestTime}</span>
       </div>
-      <div class="region-body">
-        <div class="meta-line"><span>${r.teluguName}</span></div>
-        <div class="title-row">
-          <h3>${r.name}</h3>
-          <button class="icon-btn" data-speak="${r.teluguName}" title="Pronounce region">${ICON_AUDIO}</button>
-        </div>
-        <p>${r.summary}</p>
-        <div class="dialect-quote">
-          <span class="telugu">${r.dialectSample}</span>
-          <small>${r.dialect} &mdash; ${r.dialectMeaning}</small>
-        </div>
-        <div class="fact-list">
-          <div><strong>Signature Cuisine</strong><span>${r.foods.join(" &middot; ")}</span></div>
-          <div><strong>Key Festivals</strong><span>${r.festivals.join(" &middot; ")}</span></div>
-        </div>
+      <div class="palace-telugu" style="font-size:1.22rem;">${p.teluguName}</div>
+      <h2 id="modal-title">${p.name}</h2>
+      <div class="palace-meta">📍 ${p.city} &bull; ${p.era}</div>
+      <p style="font-size:0.96rem; color:#3d2f28;">${p.summary}</p>
+      <h4 style="font-family:var(--font-display); color:var(--maroon-dark); margin:1rem 0 0.4rem;">Key Highlights</h4>
+      <div class="highlights-grid">
+        ${p.highlights.map((h) => `<div class="highlight-item">✦ ${h}</div>`).join("")}
       </div>
-    </article>`
-  ).join("");
-
-  // ==================== 3. History Timeline ====================
-  document.getElementById("history-grid").innerHTML = HISTORY_DATA.map(
-    (h) => `
-    <article class="timeline-item reveal">
-      <div class="timeline-media">
-        <img src="${h.image}" alt="${h.dynasty}" loading="lazy" />
+      <div class="phrase-callout">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--terracotta);">Practice Telugu Phrase</div>
+          <div class="telugu" style="font-size:1.15rem; font-weight:700; color:var(--maroon-dark);">${p.teluguPhrase}</div>
+          <div style="font-size:0.86rem; color:var(--muted);">${p.teluguPhraseEn}</div>
+        </div>
+        <button class="audio-pill" data-speak="${p.teluguPhrase}">🔊 Listen Phrase</button>
       </div>
-      <div class="timeline-body">
-        <div class="timeline-period">${h.period}</div>
-        <div class="title-row">
-          <h3>${h.dynasty}</h3>
-          <button class="icon-btn" data-speak="${h.teluguName}" title="Pronounce era">${ICON_AUDIO}</button>
-        </div>
-        <div class="timeline-capital">${h.teluguName} &middot; ${h.capital}</div>
-        <p>${h.summary}</p>
-        <div class="inline-tags">
-          ${h.highlights.map((x) => `<span>${x}</span>`).join("")}
-        </div>
-      </div>
-    </article>`
-  ).join("");
-
-  // ==================== 4. Culinary Heritage ====================
-  const foodGrid = document.getElementById("food-grid");
-  function renderFood() {
-    const list = FOOD_DATA.filter((f) => selectedFoodRegion === "All" || f.region === selectedFoodRegion);
-    foodGrid.innerHTML = list
-      .map(
-        (f) => `
-      <article class="food-card">
-        <div class="food-media">
-          <img src="${f.image}" alt="${f.name}" loading="lazy" />
-        </div>
-        <div class="food-body">
-          <div class="meta-line">
-            <span>${f.region}</span>
-            <span class="era-text">${f.category}</span>
-          </div>
-          <div class="title-row">
-            <h3>${f.name}</h3>
-            <button class="icon-btn" data-speak="${f.teluguName}" title="Pronounce dish">${ICON_AUDIO}</button>
-          </div>
-          <div class="telugu-label">${f.teluguName}</div>
-          <p>${f.description}</p>
-          <div class="inline-tags">${f.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-        </div>
-      </article>`
-      )
-      .join("");
+    `;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
   }
 
-  document.querySelectorAll("[data-food-region]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-food-region]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedFoodRegion = btn.getAttribute("data-food-region");
-      renderFood();
-    });
+  function openMugguModal(id) {
+    const m = MUGGUS_DATA.find((item) => item.id === id);
+    if (!m) return;
+    modalImg.src = m.image;
+    modalImg.alt = m.name;
+    modalImg.style.display = "block";
+    modalBody.innerHTML = `
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+        <span class="badge badge-state-ts">${m.difficulty}</span>
+        <span class="badge badge-cat">${m.dots}</span>
+      </div>
+      <div class="palace-telugu" style="font-size:1.22rem;">${m.teluguName}</div>
+      <h2 id="modal-title">${m.name}</h2>
+      <div class="palace-meta">Occasion: ${m.occasion} &bull; ${m.roman}</div>
+      <p style="font-size:0.96rem; color:#3d2f28;">${m.description}</p>
+      <h4 style="font-family:var(--font-display); color:var(--maroon-dark); margin:1rem 0 0.4rem;">Traditional Materials</h4>
+      <div class="highlights-grid">
+        ${m.materials.map((mat) => `<div class="highlight-item">✿ ${mat}</div>`).join("")}
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.8rem;">
+        <button class="audio-pill" data-speak="${m.teluguName}">🔊 Pronounce Muggu Name</button>
+        <a href="#muggu-studio" class="btn btn-teal" id="jump-to-studio" style="padding:0.5rem 1rem; font-size:0.84rem;">Open Muggu Studio →</a>
+      </div>
+    `;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    const jump = document.getElementById("jump-to-studio");
+    if (jump) jump.addEventListener("click", closeModal);
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
   });
-  renderFood();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
 
-  // ==================== 5. Events & Classical Arts ====================
-  document.getElementById("events-grid").innerHTML = EVENTS_DATA.map(
-    (ev) => `
-    <article class="event-card">
-      <div class="event-media">
-        <img src="${ev.image}" alt="${ev.name}" loading="lazy" />
-      </div>
-      <div class="event-body">
-        <div class="meta-line">
-          <span>${ev.region}</span>
-          <span class="era-text">${ev.when}</span>
-        </div>
-        <div class="title-row">
-          <h3>${ev.name}</h3>
-          <button class="icon-btn" data-speak="${ev.teluguName}" title="Pronounce festival">${ICON_AUDIO}</button>
-        </div>
-        <div class="telugu-label">${ev.teluguName}</div>
-        <p>${ev.description}</p>
-        <div class="inline-tags">${ev.highlights.map((h) => `<span>${h}</span>`).join("")}</div>
-      </div>
-    </article>`
-  ).join("");
+  document.addEventListener("click", (e) => {
+    const openPal = e.target.closest("[data-open-palace]");
+    if (openPal) openPalaceModal(openPal.getAttribute("data-open-palace"));
+    const openMug = e.target.closest("[data-open-muggu]");
+    if (openMug) openMugguModal(openMug.getAttribute("data-open-muggu"));
+  });
 
-  document.getElementById("culture-grid").innerHTML = CULTURAL_HIGHLIGHTS.map(
-    (c) => `
-    <article class="art-card">
-      <div class="art-media">
-        <img src="${c.image}" alt="${c.title}" loading="lazy" />
+  // ==================== 2. All Muggus Gallery & Studio ====================
+  const mugguGalleryGrid = document.getElementById("muggu-gallery-grid");
+  mugguGalleryGrid.innerHTML = MUGGUS_DATA.map(
+    (m) => `
+    <article class="muggu-card">
+      <div class="muggu-media" style="cursor:pointer;" data-open-muggu="${m.id}">
+        <img src="${m.image}" alt="${m.name} (${m.teluguName})" loading="lazy" />
       </div>
-      <div class="art-body">
-        <div class="meta-line" style="margin-bottom:0.2rem;"><span>${c.category}</span></div>
-        <h3>${c.title}</h3>
-        <div class="telugu-label" style="margin-bottom:0.35rem;">${c.teluguTitle}</div>
-        <p>${c.description}</p>
-      </div>
-    </article>`
-  ).join("");
-
-  // ==================== 6. Dark Print Room — Muggus ====================
-  document.getElementById("muggu-gallery-grid").innerHTML = MUGGUS_DATA.map(
-    (m, i) => `
-    <article class="plate-card" data-open-muggu="${m.id}">
-      <div class="plate-frame">
-        <img src="${m.image}" alt="${m.name}" loading="lazy" />
-      </div>
-      <div class="plate-caption">
-        <div class="plate-num">Plate ${String(i + 1).padStart(2, "0")} &middot; ${m.dots}</div>
-        <div class="title-row">
-          <h3>${m.name}</h3>
-          <button class="icon-btn" data-speak="${m.teluguName}" title="Pronounce muggu">${ICON_AUDIO}</button>
+      <div class="muggu-body">
+        <div class="palace-telugu-row">
+          <span class="muggu-telugu">${m.teluguName}</span>
+          <button class="speak-icon-btn" data-speak="${m.teluguName}" title="Pronounce muggu name">🔊</button>
         </div>
-        <p>${m.occasion}</p>
+        <h3>${m.name}</h3>
+        <div class="muggu-chips">
+          <span class="muggu-chip">${m.occasion}</span>
+          <span class="muggu-chip">${m.dots}</span>
+        </div>
+        <p class="muggu-desc">${m.description}</p>
+        <button class="btn btn-gold" style="padding:0.46rem 0.95rem; font-size:0.82rem; align-self:flex-start;" data-open-muggu="${m.id}">View Details →</button>
       </div>
     </article>`
   ).join("");
@@ -325,8 +294,8 @@
 
   studioBtns.innerHTML = MUGGU_STUDIO_PATTERNS.map(
     (pt, idx) => `
-    <button class="studio-pat-btn ${idx === 0 ? "active" : ""}" data-muggu-pat="${pt.id}">
-      ${pt.name}
+    <button class="filter-pill ${idx === 0 ? "active" : ""}" data-muggu-pat="${pt.id}">
+      ${pt.name} <span class="telugu" style="opacity:0.85;">(${pt.telugu})</span>
     </button>`
   ).join("");
 
@@ -340,33 +309,36 @@
     if (showDots) {
       for (let r = 0; r < n; r++) {
         for (let c = 0; c < n; c++) {
-          dotsSvg += `<circle cx="${margin + c * step}" cy="${margin + r * step}" r="3.2" fill="#f8f5ef" opacity="0.6"/>`;
+          const cx = margin + c * step;
+          const cy = margin + r * step;
+          dotsSvg += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#fbf7ee" opacity="0.65"/>`;
         }
       }
     }
     const pathsSvg = pt.svgPaths
       .map(
         (d, idx) =>
-          `<path class="muggu-stroke" d="${d}" fill="none" stroke="${idx % 2 === 0 ? currentDrawColor : "#e6c57a"}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:${animate ? 0.12 : 0.94}; transition: stroke-dashoffset 0.9s ease, opacity 0.35s ease;"/>`
+          `<path class="muggu-stroke" d="${d}" fill="none" stroke="${idx % 2 === 0 ? currentDrawColor : "#f2c12e"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="opacity:${animate ? 0.12 : 0.92}; transition: stroke-dashoffset 0.9s ease, opacity 0.4s ease;"/>`
       )
       .join("");
 
     svgPreview.innerHTML = `
-      <rect width="400" height="400" fill="#4e1f18"/>
-      <rect x="14" y="14" width="372" height="372" fill="none" stroke="#d9c396" stroke-width="1" opacity="0.45"/>
+      <rect width="400" height="400" fill="#5b221a"/>
+      <rect x="14" y="14" width="372" height="372" rx="14" fill="none" stroke="#eab83d" stroke-width="2" stroke-dasharray="8 6" opacity="0.48"/>
       ${dotsSvg}
       ${pathsSvg}
     `;
 
     if (animate) {
-      svgPreview.querySelectorAll(".muggu-stroke").forEach((p, idx) => {
+      const paths = svgPreview.querySelectorAll(".muggu-stroke");
+      paths.forEach((p, idx) => {
         const len = p.getTotalLength ? p.getTotalLength() : 400;
         p.style.strokeDasharray = `${len}`;
         p.style.strokeDashoffset = `${len}`;
         setTimeout(() => {
           p.style.opacity = "0.95";
           p.style.strokeDashoffset = "0";
-        }, idx * 240);
+        }, idx * 280);
       });
     }
   }
@@ -396,9 +368,11 @@
   });
   document.getElementById("btn-clear-muggu").addEventListener("click", () => {
     drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-    showToast("Canvas cleared.");
+    showToast("Canvas cleared — ready for your new muggu!");
   });
 
+  // Freehand rice-flour drawing on Muggu canvas
+  let isDrawingMuggu = false;
   function getCanvasPos(canvas, e) {
     const rect = canvas.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -409,14 +383,13 @@
     };
   }
 
-  let isDrawingMuggu = false;
   function startMugguDraw(e) {
     isDrawingMuggu = true;
     const pos = getCanvasPos(drawCanvas, e);
     drawCtx.beginPath();
     drawCtx.moveTo(pos.x, pos.y);
     drawCtx.strokeStyle = currentDrawColor;
-    drawCtx.lineWidth = 4;
+    drawCtx.lineWidth = 4.5;
     drawCtx.lineCap = "round";
     drawCtx.lineJoin = "round";
   }
@@ -427,130 +400,241 @@
     drawCtx.lineTo(pos.x, pos.y);
     drawCtx.stroke();
   }
+  function stopMugguDraw() {
+    isDrawingMuggu = false;
+  }
   drawCanvas.addEventListener("mousedown", startMugguDraw);
   drawCanvas.addEventListener("mousemove", moveMugguDraw);
-  window.addEventListener("mouseup", () => (isDrawingMuggu = false));
+  window.addEventListener("mouseup", stopMugguDraw);
   drawCanvas.addEventListener("touchstart", startMugguDraw, { passive: true });
   drawCanvas.addEventListener("touchmove", moveMugguDraw, { passive: false });
-  drawCanvas.addEventListener("touchend", () => (isDrawingMuggu = false));
+  drawCanvas.addEventListener("touchend", stopMugguDraw);
 
   document.getElementById("btn-download-muggu").addEventListener("click", () => {
-    const out = document.createElement("canvas");
-    out.width = 400;
-    out.height = 400;
-    const ctx = out.getContext("2d");
+    const exportCanvas = document.createElement("canvas");
+    exportCanvas.width = 400;
+    exportCanvas.height = 400;
+    const ectx = exportCanvas.getContext("2d");
     const svgData = new XMLSerializer().serializeToString(svgPreview);
     const img = new Image();
     const blob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     img.onload = () => {
-      ctx.drawImage(img, 0, 0);
-      ctx.drawImage(drawCanvas, 0, 0);
+      ectx.drawImage(img, 0, 0);
+      ectx.drawImage(drawCanvas, 0, 0);
       URL.revokeObjectURL(url);
       const a = document.createElement("a");
       a.download = `telugu-muggu-${currentMugguPattern.id}.png`;
-      a.href = out.toDataURL("image/png");
+      a.href = exportCanvas.toDataURL("image/png");
       a.click();
-      showToast("Exported Muggu PNG.");
+      showToast("Muggu PNG downloaded!");
     };
     img.src = url;
   });
 
   renderMugguSVG(false);
 
-  // ==================== Modal Lightbox ====================
-  const modal = document.getElementById("detail-modal");
-  const modalImg = document.getElementById("modal-img");
-  const modalBody = document.getElementById("modal-body");
-
-  function openPalaceModal(id) {
-    const p = PALACES_DATA.find((x) => x.id === id);
-    if (!p) return;
-    modalImg.src = p.image;
-    modalImg.alt = p.name;
-    modalImg.style.display = "block";
-    modalBody.innerHTML = `
-      <div class="meta-line"><span>${p.state} &middot; ${p.category}</span><span class="era-text">Best time: ${p.bestTime}</span></div>
-      <h2 id="modal-title">${p.name}</h2>
-      <div class="telugu-label" style="font-size:1rem;">${p.teluguName} &middot; ${p.city} &middot; ${p.era}</div>
-      <p style="color:var(--ink-soft); font-size:0.95rem;">${p.summary}</p>
-      <div class="highlights-grid">
-        ${p.highlights.map((h) => `<div class="highlight-item">&mdash; ${h}</div>`).join("")}
-      </div>
-      <div class="phrase-callout">
-        <div>
-          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--muted);">Useful Telugu Phrase</div>
-          <div class="telugu" style="font-size:1.1rem; font-weight:600; color:var(--ink);">${p.teluguPhrase}</div>
-          <div style="font-size:0.84rem; color:var(--muted);">${p.teluguPhraseEn}</div>
+  // ==================== 3. Regions, History, Food, Events & Culture ====================
+  // Regions
+  const regionsGrid = document.getElementById("regions-grid");
+  if (regionsGrid && typeof REGIONS_DATA !== "undefined") {
+    regionsGrid.innerHTML = REGIONS_DATA.map(
+      (r) => `
+      <article class="region-card">
+        <div class="region-media">
+          <img src="${r.image}" alt="${r.name} region" loading="lazy" />
         </div>
-        <button class="audio-btn" data-speak="${p.teluguPhrase}">${ICON_AUDIO} Listen</button>
-      </div>
-    `;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+        <div class="region-body">
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${r.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${r.teluguName}" title="Hear region name">🔊</button>
+          </div>
+          <h3 style="font-family:var(--font-display); margin:0 0 0.35rem; color:var(--maroon-dark);">${r.name}</h3>
+          <p style="font-size:0.89rem; color:#463730; margin:0;">${r.summary}</p>
+          <div class="region-dialect-box">
+            <strong style="color:var(--teal);">${r.dialect}</strong><br/>
+            <span class="telugu" style="font-weight:700; color:var(--maroon-dark);">${r.dialectSample}</span><br/>
+            <span style="color:var(--muted);">${r.dialectMeaning}</span>
+          </div>
+          <div class="region-list-title">Famous Dishes</div>
+          <div class="tag-row" style="margin-bottom:0.4rem;">
+            ${r.foods.map((f) => `<span class="tag-chip">${f}</span>`).join("")}
+          </div>
+          <div class="region-list-title">Major Festivals</div>
+          <div class="tag-row">
+            ${r.festivals.map((ev) => `<span class="tag-chip">${ev}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+    ).join("");
   }
 
-  function openMugguModal(id) {
-    const m = MUGGUS_DATA.find((x) => x.id === id);
-    if (!m) return;
-    modalImg.src = m.image;
-    modalImg.alt = m.name;
-    modalImg.style.display = "block";
-    modalBody.innerHTML = `
-      <div class="meta-line"><span>${m.difficulty}</span><span class="era-text">${m.dots}</span></div>
-      <h2 id="modal-title">${m.name}</h2>
-      <div class="telugu-label" style="font-size:1rem;">${m.teluguName} &middot; ${m.occasion}</div>
-      <p style="color:var(--ink-soft); font-size:0.95rem;">${m.description}</p>
-      <div class="highlights-grid">
-        ${m.materials.map((mat) => `<div class="highlight-item">&mdash; ${mat}</div>`).join("")}
-      </div>
-      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-        <button class="audio-btn" data-speak="${m.teluguName}">${ICON_AUDIO} Pronounce</button>
-        <a href="#muggu-studio" class="btn btn-dark" id="jump-to-studio">Open in Studio</a>
-      </div>
-    `;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    const jump = document.getElementById("jump-to-studio");
-    if (jump) jump.addEventListener("click", closeModal);
+  // History Timeline
+  const historyGrid = document.getElementById("history-grid");
+  if (historyGrid && typeof HISTORY_DATA !== "undefined") {
+    historyGrid.innerHTML = HISTORY_DATA.map(
+      (h) => `
+      <article class="history-card">
+        <div class="history-media">
+          <img src="${h.image}" alt="${h.dynasty}" loading="lazy" />
+          <span class="history-era-badge">${h.period}</span>
+        </div>
+        <div class="history-body">
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${h.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${h.teluguName}" title="Hear dynasty name">🔊</button>
+          </div>
+          <h3 style="font-family:var(--font-display); margin:0 0 0.25rem; color:var(--maroon-dark);">${h.dynasty}</h3>
+          <div class="palace-meta">📍 ${h.capital}</div>
+          <p style="font-size:0.89rem; color:#463730; margin:0 0 0.85rem; flex:1;">${h.summary}</p>
+          <div class="tag-row">
+            ${h.highlights.map((item) => `<span class="tag-chip">✦ ${item}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+    ).join("");
   }
 
-  function closeModal() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+  // Regional Food with filter
+  let selectedFoodRegion = "All";
+  const foodGrid = document.getElementById("food-grid");
+  function renderFood() {
+    if (!foodGrid || typeof FOOD_DATA === "undefined") return;
+    const list = FOOD_DATA.filter((f) => selectedFoodRegion === "All" || f.region === selectedFoodRegion);
+    foodGrid.innerHTML = list
+      .map(
+        (f) => `
+      <article class="food-card">
+        <div class="food-media">
+          <img src="${f.image}" alt="${f.name}" loading="lazy" />
+          <div class="palace-badges">
+            <span class="badge ${f.region === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${f.region}</span>
+            <span class="badge badge-cat">${f.category}</span>
+          </div>
+        </div>
+        <div class="food-body">
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${f.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${f.teluguName}" title="Hear dish name">🔊</button>
+          </div>
+          <h3 style="font-family:var(--font-display); margin:0 0 0.45rem; color:var(--maroon-dark); font-size:1.15rem;">${f.name}</h3>
+          <p style="font-size:0.88rem; color:#463730; margin:0 0 0.85rem; flex:1;">${f.description}</p>
+          <div class="tag-row">
+            ${f.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+      )
+      .join("");
   }
-  document.getElementById("modal-close").addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
+  document.querySelectorAll("[data-food-region]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-food-region]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedFoodRegion = btn.getAttribute("data-food-region");
+      renderFood();
+    });
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
-  });
+  renderFood();
 
-  document.addEventListener("click", (e) => {
-    const pal = e.target.closest("[data-open-palace]");
-    if (pal && !e.target.closest("[data-speak]")) openPalaceModal(pal.getAttribute("data-open-palace"));
-    const mug = e.target.closest("[data-open-muggu]");
-    if (mug && !e.target.closest("[data-speak]")) openMugguModal(mug.getAttribute("data-open-muggu"));
-  });
+  // Festivals & Events
+  const eventsGrid = document.getElementById("events-grid");
+  if (eventsGrid && typeof EVENTS_DATA !== "undefined") {
+    eventsGrid.innerHTML = EVENTS_DATA.map(
+      (ev) => `
+      <article class="culture-card">
+        <div class="culture-media">
+          <img src="${ev.image}" alt="${ev.name}" loading="lazy" />
+        </div>
+        <div class="culture-body">
+          <div class="culture-cat">${ev.region} &bull; ${ev.when}</div>
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${ev.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${ev.teluguName}" title="Hear festival name">🔊</button>
+          </div>
+          <h3>${ev.name}</h3>
+          <p>${ev.description}</p>
+          <div class="tag-row">
+            ${ev.highlights.map((h) => `<span class="tag-chip">${h}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+    ).join("");
+  }
 
-  // ==================== 7. Language Academy ====================
-  document.querySelectorAll("[data-tab]").forEach((tab) => {
+  // Classical Arts & Handlooms
+  document.getElementById("culture-grid").innerHTML = CULTURAL_HIGHLIGHTS.map(
+    (c) => `
+    <article class="culture-card">
+      <div class="culture-media">
+        <img src="${c.image}" alt="${c.title}" loading="lazy" />
+      </div>
+      <div class="culture-body">
+        <div class="culture-cat">${c.category}</div>
+        <div class="palace-telugu-row">
+          <span class="palace-telugu">${c.teluguTitle}</span>
+          <button class="speak-icon-btn" data-speak="${c.teluguTitle}" title="Hear name">🔊</button>
+        </div>
+        <h3>${c.title}</h3>
+        <p>${c.description}</p>
+        <div class="tag-row">
+          ${c.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
+        </div>
+      </div>
+    </article>`
+  ).join("");
+
+  // Regional Dialects Table & Literary Gems
+  const dialectsTbody = document.getElementById("dialects-tbody");
+  if (dialectsTbody && TELUGU_DATA.dialects) {
+    dialectsTbody.innerHTML = TELUGU_DATA.dialects
+      .map(
+        (d) => `
+      <tr>
+        <td><strong>${d.meaning}</strong></td>
+        <td class="telugu">${d.telangana} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.telangana}">🔊</button></td>
+        <td class="telugu">${d.coastal} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.coastal}">🔊</button></td>
+        <td class="telugu">${d.rayalaseema} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.rayalaseema}">🔊</button></td>
+        <td class="telugu">${d.uttarandhra} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.uttarandhra}">🔊</button></td>
+      </tr>`
+      )
+      .join("");
+  }
+
+  const gemsGrid = document.getElementById("gems-grid");
+  if (gemsGrid && TELUGU_DATA.literaryGems) {
+    gemsGrid.innerHTML = TELUGU_DATA.literaryGems
+      .map(
+        (g) => `
+      <div class="gem-card">
+        <div class="palace-telugu-row">
+          <div class="gem-quote">“${g.quote}”</div>
+          <button class="speak-icon-btn" data-speak="${g.quote}" title="Hear quote">🔊</button>
+        </div>
+        <div style="font-size:0.84rem; color:var(--teal); font-weight:700; margin-bottom:0.3rem;">${g.roman}</div>
+        <div style="font-size:0.9rem; color:var(--ink); margin-bottom:0.5rem;">${g.meaning}</div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">— ${g.author} &bull; ${g.era}</div>
+      </div>`
+      )
+      .join("");
+  }
+
+  // ==================== 4. Telugu Learning Portal ====================
+  // Learning Tabs
+  document.querySelectorAll(".learn-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      document.querySelectorAll("[data-tab]").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".learn-tab").forEach((t) => t.classList.remove("active"));
       document.querySelectorAll(".learn-panel").forEach((p) => p.classList.remove("active"));
       tab.classList.add("active");
       document.getElementById(`panel-${tab.getAttribute("data-tab")}`).classList.add("active");
     });
   });
 
+  // Render Aksharamala
   document.getElementById("vowels-grid").innerHTML = TELUGU_DATA.vowels
     .map(
       (v) => `
-    <div class="akshara-card" data-speak="${v.letter}, ${v.word}" title="Hear ${v.roman}">
+    <div class="akshara-card" data-speak="${v.letter}, ${v.word}" title="Click to hear ${v.roman}">
       <span class="akshara-char">${v.letter}</span>
       <span class="akshara-roman">${v.roman}</span>
       <span class="akshara-word">${v.word}</span>
@@ -562,7 +646,7 @@
   document.getElementById("consonants-grid").innerHTML = TELUGU_DATA.consonants
     .map(
       (c) => `
-    <div class="akshara-card" data-speak="${c.letter}, ${c.word}" title="Hear ${c.roman}">
+    <div class="akshara-card" data-speak="${c.letter}, ${c.word}" title="Click to hear ${c.roman}">
       <span class="akshara-char">${c.letter}</span>
       <span class="akshara-roman">${c.roman}</span>
       <span class="akshara-word">${c.word}</span>
@@ -571,10 +655,15 @@
     )
     .join("");
 
-  // Vocabulary
+  // Render Vocabulary
   const vocabCatPills = document.getElementById("vocab-cat-pills");
   vocabCatPills.innerHTML = TELUGU_DATA.vocabularyCategories
-    .map((cat) => `<button class="chip-btn ${cat.id === "all" ? "active" : ""}" data-vocab-cat="${cat.id}">${cat.label}</button>`)
+    .map(
+      (cat) => `
+    <button class="filter-pill ${cat.id === "all" ? "active" : ""}" data-vocab-cat="${cat.id}">
+      ${cat.label}
+    </button>`
+    )
     .join("");
 
   function renderVocabulary() {
@@ -589,29 +678,31 @@
         w.exampleEn.toLowerCase().includes(q);
       return matchCat && matchQ;
     });
+
     const grid = document.getElementById("vocab-grid");
     if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">No matching entries.</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">No words found.</div>`;
       return;
     }
+
     grid.innerHTML = list
       .map((w) => {
         const isSaved = savedWords.has(w.telugu);
         return `
       <div class="vocab-card">
-        <div class="title-row">
+        <div class="vocab-top">
           <div>
             <div class="vocab-telugu">${w.telugu}</div>
             <div class="vocab-roman">${w.roman}</div>
           </div>
-          <div style="display:flex; gap:0.35rem;">
-            <button class="icon-btn" data-speak="${w.telugu}" title="Pronounce">${ICON_AUDIO}</button>
-            <button class="icon-btn ${isSaved ? "saved" : ""}" data-save-word="${w.telugu}" title="Bookmark">${ICON_BOOKMARK(isSaved)}</button>
+          <div class="vocab-actions">
+            <button class="speak-icon-btn" data-speak="${w.telugu}" title="Hear word">🔊</button>
+            <button class="speak-icon-btn" data-save-word="${w.telugu}" title="Bookmark word">${isSaved ? "★" : "☆"}</button>
           </div>
         </div>
         <div class="vocab-english">${w.english}</div>
         <div class="vocab-example">
-          <strong>${w.example} <button class="icon-btn" style="width:24px; height:24px;" data-speak="${w.example}" title="Pronounce sentence">${ICON_AUDIO}</button></strong>
+          <strong>${w.example} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${w.example}">🔊</button></strong>
           <span>${w.exampleEn}</span>
         </div>
       </div>`;
@@ -627,59 +718,39 @@
     selectedVocabCat = btn.getAttribute("data-vocab-cat");
     renderVocabulary();
   });
+
   document.getElementById("vocab-search").addEventListener("input", (e) => {
     vocabSearchQuery = e.target.value;
     renderVocabulary();
   });
+
   document.addEventListener("click", (e) => {
     const saveBtn = e.target.closest("[data-save-word]");
     if (!saveBtn) return;
-    const w = saveBtn.getAttribute("data-save-word");
-    const adding = !savedWords.has(w);
-    if (adding) savedWords.add(w);
-    else savedWords.delete(w);
-    saveBtn.classList.toggle("saved", adding);
-    saveBtn.innerHTML = ICON_BOOKMARK(adding);
+    const word = saveBtn.getAttribute("data-save-word");
+    if (savedWords.has(word)) {
+      savedWords.delete(word);
+      saveBtn.textContent = "☆";
+      showToast("Removed from saved words");
+    } else {
+      savedWords.add(word);
+      saveBtn.textContent = "★";
+      showToast("Saved to your Telugu wordbook!");
+    }
     localStorage.setItem("telugu_saved_words", JSON.stringify([...savedWords]));
-    showToast(adding ? "Saved to wordbook." : "Removed from wordbook.");
   });
+
   renderVocabulary();
 
-  // Dialects & Literary Gems
-  document.getElementById("dialects-tbody").innerHTML = TELUGU_DATA.dialects
-    .map(
-      (d) => `
-    <tr>
-      <td><strong>${d.meaning}</strong></td>
-      <td class="telugu">${d.telangana}</td>
-      <td class="telugu">${d.coastal}</td>
-      <td class="telugu">${d.rayalaseema}</td>
-      <td class="telugu">${d.uttarandhra}</td>
-    </tr>`
-    )
-    .join("");
-
-  document.getElementById("gems-grid").innerHTML = TELUGU_DATA.literaryGems
-    .map(
-      (g) => `
-    <div class="gem-card">
-      <div class="title-row">
-        <div class="gem-quote">“${g.quote}”</div>
-        <button class="icon-btn" data-speak="${g.quote}" title="Pronounce quote">${ICON_AUDIO}</button>
-      </div>
-      <div class="gem-roman">${g.roman}</div>
-      <div style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:0.45rem;">${g.meaning}</div>
-      <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);">${g.author} &middot; ${g.era}</div>
-    </div>`
-    )
-    .join("");
-
-  // Numbers
+  // Render Numbers
   document.getElementById("numbers-grid").innerHTML = TELUGU_DATA.numbers
     .map(
       (n) => `
     <div class="number-card" data-speak="${n.word}">
-      <div><span class="num-te">${n.teluguDigit}</span><span class="num-en">${n.digit}</span></div>
+      <div class="number-digits">
+        <span class="num-en">${n.digit}</span>
+        <span class="num-te">${n.teluguDigit}</span>
+      </div>
       <div class="num-word">${n.word}</div>
       <div class="num-roman">${n.roman}</div>
     </div>`
@@ -720,7 +791,7 @@
   const quizScoreBadge = document.getElementById("quiz-score-badge");
   const quizProgressFill = document.getElementById("quiz-progress-fill");
 
-  function updateQuizScore() {
+  function updateQuizScoreStat() {
     quizScoreBadge.textContent = `Score: ${quizScore} / ${quizAnswered}`;
     document.getElementById("stat-score").textContent = quizScore * 10;
   }
@@ -731,17 +802,23 @@
     quizNote.style.display = "none";
     const total = TELUGU_DATA.quizQuestions.length;
     quizProgressFill.style.width = `${(quizIdx / total) * 100}%`;
+
     if (quizIdx >= total) {
-      quizPrompt.textContent = `Assessment complete — ${quizScore} of ${total} correct.`;
-      quizOptions.innerHTML = `<div style="padding:1.2rem; background:var(--bg-subtle); border:1px solid var(--line); font-size:0.9rem;">Select Restart to repeat the assessment.</div>`;
-      quizCounter.textContent = "Complete";
+      quizPrompt.textContent = `🎉 శభాష్! Quiz Complete — You scored ${quizScore} out of ${total}!`;
+      quizOptions.innerHTML = `<div style="padding:1rem; background:var(--cream); border-radius:12px; text-align:center;">
+        Great job exploring Telugu palaces, muggus, and vocabulary! Click <strong>Restart</strong> to play again.
+      </div>`;
+      quizCounter.textContent = "Completed!";
       quizProgressFill.style.width = "100%";
       return;
     }
+
     const q = TELUGU_DATA.quizQuestions[quizIdx];
     quizCounter.textContent = `Question ${quizIdx + 1} of ${total}`;
     quizPrompt.textContent = q.prompt;
-    quizOptions.innerHTML = q.options.map((opt, idx) => `<button class="quiz-option" data-opt-idx="${idx}">${opt}</button>`).join("");
+    quizOptions.innerHTML = q.options
+      .map((opt, idx) => `<button class="quiz-option" data-opt-idx="${idx}">${opt}</button>`)
+      .join("");
   }
 
   quizOptions.addEventListener("click", (e) => {
@@ -758,44 +835,51 @@
     });
     if (picked === q.answer) {
       quizScore++;
-      quizNote.textContent = "Correct — " + q.note;
+      quizNote.textContent = "✅ Correct! " + q.note;
     } else {
-      quizNote.textContent = q.note;
+      quizNote.textContent = "💡 " + q.note;
     }
     quizNote.style.display = "block";
     quizNext.disabled = false;
-    updateQuizScore();
+    updateQuizScoreStat();
   });
+
   quizNext.addEventListener("click", () => {
     quizIdx++;
     renderQuizQuestion();
   });
+
   document.getElementById("quiz-restart").addEventListener("click", () => {
     quizIdx = 0;
     quizScore = 0;
     quizAnswered = 0;
-    updateQuizScore();
+    updateQuizScoreStat();
     renderQuizQuestion();
   });
-  updateQuizScore();
+
+  updateQuizScoreStat();
   renderQuizQuestion();
 
-  // Calligraphy Tracing Pad
+  // ==================== 5. Script Tracing Pad ====================
   const traceCanvas = document.getElementById("tracing-canvas");
   const traceCtx = traceCanvas.getContext("2d");
   const traceList = document.getElementById("trace-letter-list");
   const traceLabel = document.getElementById("trace-label-display");
 
   traceList.innerHTML = TELUGU_DATA.tracingLetters
-    .map((item, idx) => `<button class="trace-letter-btn ${idx === 0 ? "active" : ""}" data-trace-idx="${idx}">${item.letter}</button>`)
+    .map(
+      (item, idx) =>
+        `<button class="trace-letter-btn ${idx === 0 ? "active" : ""}" data-trace-idx="${idx}">${item.letter}</button>`
+    )
     .join("");
 
   function drawTraceGuide() {
     const item = TELUGU_DATA.tracingLetters[currentTraceIdx];
     traceCtx.clearRect(0, 0, traceCanvas.width, traceCanvas.height);
-    traceCtx.strokeStyle = "rgba(26,21,18,0.1)";
-    traceCtx.lineWidth = 1;
-    traceCtx.setLineDash([6, 6]);
+    // Faint ruled lines
+    traceCtx.strokeStyle = "rgba(106,27,26,0.12)";
+    traceCtx.lineWidth = 1.5;
+    traceCtx.setLineDash([8, 8]);
     [90, 180, 270].forEach((y) => {
       traceCtx.beginPath();
       traceCtx.moveTo(0, y);
@@ -803,12 +887,13 @@
       traceCtx.stroke();
     });
     traceCtx.setLineDash([]);
-    traceCtx.fillStyle = "rgba(123,30,25,0.12)";
-    traceCtx.font = "500 230px 'Noto Serif Telugu', 'Nirmala UI', serif";
+    // Guide letter
+    traceCtx.fillStyle = "rgba(106,27,26,0.13)";
+    traceCtx.font = "bold 230px 'Noto Sans Telugu', 'Nirmala UI', sans-serif";
     traceCtx.textAlign = "center";
     traceCtx.textBaseline = "middle";
-    traceCtx.fillText(item.letter, traceCanvas.width / 2, traceCanvas.height / 2 + 10);
-    traceLabel.textContent = `Practicing: ${item.letter} — ${item.label}`;
+    traceCtx.fillText(item.letter, traceCanvas.width / 2, traceCanvas.height / 2 + 12);
+    traceLabel.textContent = `Currently practicing: ${item.letter} — ${item.label}`;
   }
 
   traceList.addEventListener("click", (e) => {
@@ -819,6 +904,7 @@
     currentTraceIdx = Number(btn.getAttribute("data-trace-idx"));
     drawTraceGuide();
   });
+
   document.getElementById("trace-clear-btn").addEventListener("click", drawTraceGuide);
   document.getElementById("trace-speak-btn").addEventListener("click", (e) => {
     speakTelugu(TELUGU_DATA.tracingLetters[currentTraceIdx].letter, e.currentTarget);
@@ -830,8 +916,8 @@
     const p = getCanvasPos(traceCanvas, e);
     traceCtx.beginPath();
     traceCtx.moveTo(p.x, p.y);
-    traceCtx.strokeStyle = "#7b1e19";
-    traceCtx.lineWidth = 10;
+    traceCtx.strokeStyle = "#6a1b1a";
+    traceCtx.lineWidth = 12;
     traceCtx.lineCap = "round";
     traceCtx.lineJoin = "round";
   }
@@ -842,14 +928,16 @@
     traceCtx.lineTo(p.x, p.y);
     traceCtx.stroke();
   }
+  function stopTrace() {
+    isTracing = false;
+  }
+
   traceCanvas.addEventListener("mousedown", startTrace);
   traceCanvas.addEventListener("mousemove", moveTrace);
-  window.addEventListener("mouseup", () => (isTracing = false));
+  window.addEventListener("mouseup", stopTrace);
   traceCanvas.addEventListener("touchstart", startTrace, { passive: true });
   traceCanvas.addEventListener("touchmove", moveTrace, { passive: false });
-  traceCanvas.addEventListener("touchend", () => (isTracing = false));
-  drawTraceGuide();
+  traceCanvas.addEventListener("touchend", stopTrace);
 
-  // Re-observe dynamically injected reveal cards
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+  drawTraceGuide();
 })();
