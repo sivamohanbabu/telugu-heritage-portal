@@ -601,6 +601,27 @@ button, input, select {
   transform: scale(1.06);
 }
 
+.palace-card--text-only {
+  border-top: 4px solid var(--gold);
+  background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+}
+
+.palace-text-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1.15rem 1.25rem 0;
+}
+
+.culture-card--editorial {
+  border-top: 4px solid var(--maroon);
+  background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+}
+
+.culture-card--editorial .culture-body {
+  padding: 1.5rem 1.4rem 1.4rem;
+}
+
 .palace-badges {
   position: absolute;
   top: 0.8rem;

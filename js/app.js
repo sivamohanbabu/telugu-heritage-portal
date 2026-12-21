@@ -108,14 +108,21 @@
     palacesGrid.innerHTML = filtered
       .map(
         (p) => `
-      <article class="palace-card" data-palace-id="${p.id}">
-        <div class="palace-media" style="cursor:pointer;" data-open-palace="${p.id}">
+      <article class="palace-card ${p.image ? "" : "palace-card--text-only"}" data-palace-id="${p.id}">
+        ${
+          p.image
+            ? `<div class="palace-media" style="cursor:pointer;" data-open-palace="${p.id}">
           <img src="${p.image}" alt="${p.name} in ${p.city}, ${p.state}" loading="lazy" />
           <div class="palace-badges">
             <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
             <span class="badge badge-cat">${p.category}</span>
           </div>
-        </div>
+        </div>`
+            : `<div class="palace-text-header">
+          <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
+          <span class="badge badge-cat">${p.category}</span>
+        </div>`
+        }
         <div class="palace-body">
           <div class="palace-telugu-row">
             <span class="palace-telugu">${p.teluguName}</span>
@@ -166,8 +173,14 @@
   function openPalaceModal(id) {
     const p = PALACES_DATA.find((item) => item.id === id);
     if (!p) return;
-    modalImg.src = p.image;
-    modalImg.alt = p.name;
+    if (p.image) {
+      modalImg.src = p.image;
+      modalImg.alt = p.name;
+      modalImg.style.display = "block";
+    } else {
+      modalImg.removeAttribute("src");
+      modalImg.style.display = "none";
+    }
     modalBody.innerHTML = `
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
         <span class="badge ${p.state === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${p.state}</span>
@@ -201,6 +214,7 @@
     if (!m) return;
     modalImg.src = m.image;
     modalImg.alt = m.name;
+    modalImg.style.display = "block";
     modalBody.innerHTML = `
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
         <span class="badge badge-state-ts">${m.difficulty}</span>
@@ -423,10 +437,7 @@
   // ==================== 3. Culture & Heritage ====================
   document.getElementById("culture-grid").innerHTML = CULTURE_DATA.map(
     (c) => `
-    <article class="culture-card">
-      <div class="culture-media">
-        <img src="${c.image}" alt="${c.title}" loading="lazy" />
-      </div>
+    <article class="culture-card culture-card--editorial">
       <div class="culture-body">
         <div class="culture-cat">${c.category}</div>
         <h3>${c.title}</h3>
