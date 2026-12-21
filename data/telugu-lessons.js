@@ -188,5 +188,18 @@ const TELUGU_DATA = {
       answer: 2,
       note: "The warm polite way to express gratitude in Telugu."
     }
+  ],
+  dialects: [
+    { meaning: "How are you?", telangana: "ఎట్ల ఉన్నవ్? / మంచిగున్నవా?", coastal: "ఎలా ఉన్నారండీ?", rayalaseema: "సక్కగా ఉన్నావా?", uttarandhra: "ఎలా ఉన్నావు?" },
+    { meaning: "It is really great!", telangana: "మస్తుగుంది!", coastal: "అదిరిపోయింది!", rayalaseema: "బేష్‌గా ఉంది!", uttarandhra: "భలేగా ఉంది!" },
+    { meaning: "Please come here", telangana: "ఇక్కడ రా / రాండ్రి", coastal: "ఇటు రండి", rayalaseema: "ఈడికి రా", uttarandhra: "ఇక్కడికి రా" },
+    { meaning: "What happened?", telangana: "ఏమైంది? / ఏం సంగతి?", coastal: "ఏమిటండి విషయం?", rayalaseema: "ఏమి కథ?", uttarandhra: "ఏటి సంగతి?" },
+    { meaning: "Home / Village", telangana: "ఊరు / ఇల్లు", coastal: "ఊరు / స్వగ్రామం", rayalaseema: "ఊరు / సీమ", uttarandhra: "ఊరు / ఇల్లు" }
+  ],
+  literaryGems: [
+    { author: "Sri Krishnadevaraya", era: "16th Century • Vijayanagara", quote: "దేశ భాషలందు తెలుగు లెస్స", roman: "Dēśa bhāṣalandu Telugu lessa", meaning: "Among all the languages of the nation, Telugu is the finest." },
+    { author: "Vemana (వేమన)", era: "17th Century • Philosopher Poet", quote: "ఉప్పు కప్పురంబు నొక్కపోలిక నుండు", roman: "Uppu kappurambu nokkapōlika nuṇḍu", meaning: "Salt and camphor look alike on the outside, yet taste reveals true worth." },
+    { author: "Bammera Pothana (పోతన)", era: "15th Century • Telangana Poet", quote: "పలికెడిది భాగవతమట...", roman: "Palikeḍidi Bhāgavatamaṭa...", meaning: "That which speaks of devotion is the Bhagavatam itself." },
+    { author: "Annamacharya (అన్నమయ్య)", era: "15th Century • Rayalaseema", quote: "బ్రహ్మమొక్కటే పరబ్రహ్మమొక్కటే", roman: "Brahmamokkaṭē Parabrahmamokkaṭē", meaning: "All beings share one universal divine spirit." }
   ]
 };

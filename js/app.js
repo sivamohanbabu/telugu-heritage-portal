@@ -434,14 +434,148 @@
 
   renderMugguSVG(false);
 
-  // ==================== 3. Culture & Heritage ====================
-  document.getElementById("culture-grid").innerHTML = CULTURE_DATA.map(
+  // ==================== 3. Regions, History, Food, Events & Culture ====================
+  // Regions
+  const regionsGrid = document.getElementById("regions-grid");
+  if (regionsGrid && typeof REGIONS_DATA !== "undefined") {
+    regionsGrid.innerHTML = REGIONS_DATA.map(
+      (r) => `
+      <article class="region-card">
+        <div class="region-media">
+          <img src="${r.image}" alt="${r.name} region" loading="lazy" />
+        </div>
+        <div class="region-body">
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${r.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${r.teluguName}" title="Hear region name">🔊</button>
+          </div>
+          <h3 style="font-family:var(--font-display); margin:0 0 0.35rem; color:var(--maroon-dark);">${r.name}</h3>
+          <p style="font-size:0.89rem; color:#463730; margin:0;">${r.summary}</p>
+          <div class="region-dialect-box">
+            <strong style="color:var(--teal);">${r.dialect}</strong><br/>
+            <span class="telugu" style="font-weight:700; color:var(--maroon-dark);">${r.dialectSample}</span><br/>
+            <span style="color:var(--muted);">${r.dialectMeaning}</span>
+          </div>
+          <div class="region-list-title">Famous Dishes</div>
+          <div class="tag-row" style="margin-bottom:0.4rem;">
+            ${r.foods.map((f) => `<span class="tag-chip">${f}</span>`).join("")}
+          </div>
+          <div class="region-list-title">Major Festivals</div>
+          <div class="tag-row">
+            ${r.festivals.map((ev) => `<span class="tag-chip">${ev}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+    ).join("");
+  }
+
+  // History Timeline
+  const historyGrid = document.getElementById("history-grid");
+  if (historyGrid && typeof HISTORY_DATA !== "undefined") {
+    historyGrid.innerHTML = HISTORY_DATA.map(
+      (h) => `
+      <article class="history-card">
+        <div class="history-media">
+          <img src="${h.image}" alt="${h.dynasty}" loading="lazy" />
+          <span class="history-era-badge">${h.period}</span>
+        </div>
+        <div class="history-body">
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${h.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${h.teluguName}" title="Hear dynasty name">🔊</button>
+          </div>
+          <h3 style="font-family:var(--font-display); margin:0 0 0.25rem; color:var(--maroon-dark);">${h.dynasty}</h3>
+          <div class="palace-meta">📍 ${h.capital}</div>
+          <p style="font-size:0.89rem; color:#463730; margin:0 0 0.85rem; flex:1;">${h.summary}</p>
+          <div class="tag-row">
+            ${h.highlights.map((item) => `<span class="tag-chip">✦ ${item}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+    ).join("");
+  }
+
+  // Regional Food with filter
+  let selectedFoodRegion = "All";
+  const foodGrid = document.getElementById("food-grid");
+  function renderFood() {
+    if (!foodGrid || typeof FOOD_DATA === "undefined") return;
+    const list = FOOD_DATA.filter((f) => selectedFoodRegion === "All" || f.region === selectedFoodRegion);
+    foodGrid.innerHTML = list
+      .map(
+        (f) => `
+      <article class="food-card">
+        <div class="food-media">
+          <img src="${f.image}" alt="${f.name}" loading="lazy" />
+          <div class="palace-badges">
+            <span class="badge ${f.region === "Telangana" ? "badge-state-ts" : "badge-state-ap"}">${f.region}</span>
+            <span class="badge badge-cat">${f.category}</span>
+          </div>
+        </div>
+        <div class="food-body">
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${f.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${f.teluguName}" title="Hear dish name">🔊</button>
+          </div>
+          <h3 style="font-family:var(--font-display); margin:0 0 0.45rem; color:var(--maroon-dark); font-size:1.15rem;">${f.name}</h3>
+          <p style="font-size:0.88rem; color:#463730; margin:0 0 0.85rem; flex:1;">${f.description}</p>
+          <div class="tag-row">
+            ${f.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+  document.querySelectorAll("[data-food-region]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-food-region]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedFoodRegion = btn.getAttribute("data-food-region");
+      renderFood();
+    });
+  });
+  renderFood();
+
+  // Festivals & Events
+  const eventsGrid = document.getElementById("events-grid");
+  if (eventsGrid && typeof EVENTS_DATA !== "undefined") {
+    eventsGrid.innerHTML = EVENTS_DATA.map(
+      (ev) => `
+      <article class="culture-card">
+        <div class="culture-media">
+          <img src="${ev.image}" alt="${ev.name}" loading="lazy" />
+        </div>
+        <div class="culture-body">
+          <div class="culture-cat">${ev.region} &bull; ${ev.when}</div>
+          <div class="palace-telugu-row">
+            <span class="palace-telugu">${ev.teluguName}</span>
+            <button class="speak-icon-btn" data-speak="${ev.teluguName}" title="Hear festival name">🔊</button>
+          </div>
+          <h3>${ev.name}</h3>
+          <p>${ev.description}</p>
+          <div class="tag-row">
+            ${ev.highlights.map((h) => `<span class="tag-chip">${h}</span>`).join("")}
+          </div>
+        </div>
+      </article>`
+    ).join("");
+  }
+
+  // Classical Arts & Handlooms
+  document.getElementById("culture-grid").innerHTML = CULTURAL_HIGHLIGHTS.map(
     (c) => `
-    <article class="culture-card culture-card--editorial">
+    <article class="culture-card">
+      <div class="culture-media">
+        <img src="${c.image}" alt="${c.title}" loading="lazy" />
+      </div>
       <div class="culture-body">
         <div class="culture-cat">${c.category}</div>
+        <div class="palace-telugu-row">
+          <span class="palace-telugu">${c.teluguTitle}</span>
+          <button class="speak-icon-btn" data-speak="${c.teluguTitle}" title="Hear name">🔊</button>
+        </div>
         <h3>${c.title}</h3>
-        <div class="culture-telugu">${c.teluguTitle}</div>
         <p>${c.description}</p>
         <div class="tag-row">
           ${c.tags.map((t) => `<span class="tag-chip">${t}</span>`).join("")}
@@ -449,6 +583,41 @@
       </div>
     </article>`
   ).join("");
+
+  // Regional Dialects Table & Literary Gems
+  const dialectsTbody = document.getElementById("dialects-tbody");
+  if (dialectsTbody && TELUGU_DATA.dialects) {
+    dialectsTbody.innerHTML = TELUGU_DATA.dialects
+      .map(
+        (d) => `
+      <tr>
+        <td><strong>${d.meaning}</strong></td>
+        <td class="telugu">${d.telangana} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.telangana}">🔊</button></td>
+        <td class="telugu">${d.coastal} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.coastal}">🔊</button></td>
+        <td class="telugu">${d.rayalaseema} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.rayalaseema}">🔊</button></td>
+        <td class="telugu">${d.uttarandhra} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.uttarandhra}">🔊</button></td>
+      </tr>`
+      )
+      .join("");
+  }
+
+  const gemsGrid = document.getElementById("gems-grid");
+  if (gemsGrid && TELUGU_DATA.literaryGems) {
+    gemsGrid.innerHTML = TELUGU_DATA.literaryGems
+      .map(
+        (g) => `
+      <div class="gem-card">
+        <div class="palace-telugu-row">
+          <div class="gem-quote">“${g.quote}”</div>
+          <button class="speak-icon-btn" data-speak="${g.quote}" title="Hear quote">🔊</button>
+        </div>
+        <div style="font-size:0.84rem; color:var(--teal); font-weight:700; margin-bottom:0.3rem;">${g.roman}</div>
+        <div style="font-size:0.9rem; color:var(--ink); margin-bottom:0.5rem;">${g.meaning}</div>
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:600;">— ${g.author} &bull; ${g.era}</div>
+      </div>`
+      )
+      .join("");
+  }
 
   // ==================== 4. Telugu Learning Portal ====================
   // Learning Tabs
