@@ -260,7 +260,10 @@
       </div>
 
       <div class="learning-tabs" role="tablist">
-        <button class="learn-tab active" data-tab="aksharamala">Aksharamala</button>
+        <button class="learn-tab active" data-tab="about">About Telugu</button>
+        <button class="learn-tab" data-tab="aksharamala">Aksharamala</button>
+        <button class="learn-tab" data-tab="gunintalu">Gunintalu</button>
+        <button class="learn-tab" data-tab="grammar">Grammar &amp; Dialogues</button>
         <button class="learn-tab" data-tab="vocabulary">Daily Words</button>
         <button class="learn-tab" data-tab="dialects">Regional Dialects</button>
         <button class="learn-tab" data-tab="numbers">Numbers</button>
@@ -268,8 +271,28 @@
         <button class="learn-tab" data-tab="tracing">Tracing Pad</button>
       </div>
 
+      <!-- Tab 0: About Telugu (Global Learners' Guide) -->
+      <div class="learn-panel active" id="panel-about">
+        <div class="guide-stats" id="guide-stats"></div>
+        <div class="guide-grid" id="guide-overview-grid"></div>
+
+        <div class="sov-box" id="guide-sov-box"></div>
+
+        <div class="akshara-subheader">
+          <h3>Pronunciation Tips for Global Learners</h3>
+          <span style="font-size:0.85rem; color:var(--muted);">Click speaker icons to hear clear contrasts</span>
+        </div>
+        <div class="guide-grid" id="guide-pron-grid"></div>
+
+        <div class="akshara-subheader">
+          <h3>Cultural Etiquette &amp; Politeness</h3>
+          <span style="font-size:0.85rem; color:var(--muted);">How to greet and speak warmly in every Telugu setting</span>
+        </div>
+        <div class="etiquette-list" id="guide-etiquette-grid"></div>
+      </div>
+
       <!-- Tab 1: Aksharamala -->
-      <div class="learn-panel active" id="panel-aksharamala">
+      <div class="learn-panel" id="panel-aksharamala">
         <div class="akshara-subheader">
           <h3>Achulu — Vowels (అచ్చులు)</h3>
           <span style="font-size: 0.85rem; color: var(--muted);">Click any letter card to hear its pronunciation</span>
@@ -280,6 +303,64 @@
           <span style="font-size: 0.85rem; color: var(--muted);">Each paired with a cultural Telugu example word</span>
         </div>
         <div class="akshara-grid" id="consonants-grid"></div>
+      </div>
+
+      <!-- Tab: Gunintalu (Interactive Syllable Builder) -->
+      <div class="learn-panel" id="panel-gunintalu">
+        <div class="akshara-subheader" style="margin-top:0;">
+          <h3>Interactive Gunintalu Builder (గుణింతాలు)</h3>
+          <span style="font-size:0.85rem; color:var(--muted);">Select any base consonant to explore its 15 vowel-sign combinations</span>
+        </div>
+        <div class="gunintalu-selector" id="gunintalu-selector"></div>
+        <div class="gunintalu-grid" id="gunintalu-grid"></div>
+      </div>
+
+      <!-- Tab: Grammar, Everyday Sets & Real-World Dialogues -->
+      <div class="learn-panel" id="panel-grammar">
+        <div class="akshara-subheader" style="margin-top:0;">
+          <h3>Personal Pronouns (సర్వనామాలు)</h3>
+          <span style="font-size:0.85rem; color:var(--muted);">Notice informal vs respectful 'you' and inclusive vs exclusive 'we'</span>
+        </div>
+        <div class="guide-grid" id="grammar-pronouns"></div>
+
+        <div class="akshara-subheader">
+          <h3>Question Words (ప్రశ్నార్థక పదాలు)</h3>
+        </div>
+        <div class="akshara-grid" id="grammar-questions"></div>
+
+        <div class="akshara-subheader">
+          <h3>Simple Tenses (కాలాలు — Past, Present &amp; Future)</h3>
+        </div>
+        <div class="dialect-table-wrap">
+          <table class="dialect-table">
+            <thead>
+              <tr>
+                <th>Verb</th>
+                <th>Past (భూతకాలం)</th>
+                <th>Present (వర్తమానకాలం)</th>
+                <th>Future (భవిష్యత్కాలం)</th>
+                <th>Listen</th>
+              </tr>
+            </thead>
+            <tbody id="grammar-tenses-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="akshara-subheader">
+          <h3>Postpositions (విభక్తులు — attached to the end of words)</h3>
+        </div>
+        <div class="guide-grid" id="grammar-postpositions"></div>
+
+        <div class="akshara-subheader">
+          <h3>Everyday Word Sets (Family, Colors, Days, Time &amp; Verbs)</h3>
+        </div>
+        <div class="everyday-grid" id="grammar-everyday"></div>
+
+        <div class="akshara-subheader">
+          <h3>Real-World Telugu Conversations (సంభాషణలు)</h3>
+          <span style="font-size:0.85rem; color:var(--muted);">Hear natural spoken phrases for travel, dining, and friendship</span>
+        </div>
+        <div class="convo-grid" id="grammar-conversations"></div>
       </div>
 
       <!-- Tab 2: Vocabulary -->
@@ -448,6 +529,7 @@
   <script src="data/events.js"></script>
   <script src="data/muggus.js"></script>
   <script src="data/telugu-lessons.js"></script>
+  <script src="data/telugu-guide.js"></script>
   <script src="data/audio-map.js"></script>
   <script src="js/app.js"></script>
 </body>

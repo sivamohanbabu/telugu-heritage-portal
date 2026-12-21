@@ -996,4 +996,212 @@
   traceCanvas.addEventListener("touchend", stopTrace);
 
   drawTraceGuide();
+
+  // ==================== 6. Comprehensive Global Telugu Guide (About, Gunintalu, Grammar & Dialogues) ====================
+  if (typeof TELUGU_GUIDE !== "undefined") {
+    const speakerSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>';
+
+    // About Telugu: Stats & Overview
+    document.getElementById("guide-stats").innerHTML = TELUGU_GUIDE.globalStats
+      .map((s) => `<div class="guide-stat"><strong>${s.value}</strong><span>${s.label}</span></div>`)
+      .join("");
+
+    document.getElementById("guide-overview-grid").innerHTML = TELUGU_GUIDE.overviewCards
+      .map(
+        (c) => `
+      <div class="guide-card">
+        <h4>${c.title}</h4>
+        <span class="telugu">${c.telugu}</span>
+        <p>${c.body}</p>
+      </div>`
+      )
+      .join("");
+
+    // SOV Visual Sentence Structure
+    const sov = TELUGU_GUIDE.sovExample;
+    document.getElementById("guide-sov-box").innerHTML = `
+      <div class="palace-telugu-row">
+        <div>
+          <strong style="font-family:var(--font-display); color:var(--maroon-dark); font-size:1.1rem;">Word Order: English (SVO) vs Telugu (SOV)</strong>
+          <div style="font-size:0.86rem; color:var(--muted);">In Telugu, the action verb always comes at the end of the sentence.</div>
+        </div>
+        <button class="audio-pill" data-speak="${sov.telugu}">${speakerSvg} Hear Sentence</button>
+      </div>
+      <div class="sov-tokens">
+        ${sov.parts
+          .map(
+            (pt) => `
+          <div class="sov-token">
+            <small>${pt.role}</small>
+            <span class="telugu">${pt.te}</span>
+            <span>${pt.roman} &mdash; &ldquo;${pt.en}&rdquo;</span>
+          </div>`
+          )
+          .join("")}
+      </div>
+      <div style="font-size:0.9rem;"><strong>Natural Telugu:</strong> <span class="telugu" style="color:var(--maroon); font-weight:700;">${sov.telugu}</span> &nbsp;(${sov.roman}) &mdash; &ldquo;${sov.english}&rdquo;</div>
+    `;
+
+    // Pronunciation Tips
+    document.getElementById("guide-pron-grid").innerHTML = TELUGU_GUIDE.pronunciationTips
+      .map(
+        (p) => `
+      <div class="guide-card">
+        <div class="palace-telugu-row">
+          <h4>${p.title}</h4>
+          <button class="speak-icon-btn" data-speak="${p.speak}" title="Hear contrast">${speakerSvg}</button>
+        </div>
+        <span class="telugu">${p.example}</span>
+        <p>${p.tip}</p>
+      </div>`
+      )
+      .join("");
+
+    // Cultural Etiquette
+    document.getElementById("guide-etiquette-grid").innerHTML = TELUGU_GUIDE.etiquette
+      .map((e) => `<div class="etiquette-item"><strong>${e.term}</strong><span>${e.note}</span></div>`)
+      .join("");
+
+    // Interactive Gunintalu Builder
+    let activeBase = TELUGU_GUIDE.gunintaluBases[0];
+    const gSelector = document.getElementById("gunintalu-selector");
+    const gGrid = document.getElementById("gunintalu-grid");
+
+    function renderGunintalu() {
+      gGrid.innerHTML = TELUGU_GUIDE.gunintaluMarks
+        .map((m) => {
+          const syllable = activeBase.c + m.suffix;
+          return `
+        <div class="gunintalu-cell" data-speak="${syllable}" title="Click to hear ${activeBase.base}${m.vowel}">
+          <span class="gunintalu-syllable">${syllable}</span>
+          <span class="gunintalu-sound">${activeBase.base}${m.vowel}</span>
+          <span class="gunintalu-mark">${m.teluguName} (${m.markName})</span>
+        </div>`;
+        })
+        .join("");
+    }
+
+    gSelector.innerHTML = TELUGU_GUIDE.gunintaluBases
+      .map(
+        (b, i) =>
+          `<button class="gunintalu-base-btn ${i === 0 ? "active" : ""}" data-gbase="${i}">${b.c}</button>`
+      )
+      .join("");
+
+    gSelector.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-gbase]");
+      if (!btn) return;
+      gSelector.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeBase = TELUGU_GUIDE.gunintaluBases[Number(btn.getAttribute("data-gbase"))];
+      renderGunintalu();
+    });
+    renderGunintalu();
+
+    // Grammar: Pronouns
+    document.getElementById("grammar-pronouns").innerHTML = TELUGU_GUIDE.pronouns
+      .map(
+        (pr) => `
+      <div class="guide-card">
+        <div class="palace-telugu-row">
+          <span class="telugu" style="font-size:1.35rem; margin:0;">${pr.te}</span>
+          <button class="speak-icon-btn" data-speak="${pr.te}" title="Hear pronoun">${speakerSvg}</button>
+        </div>
+        <h4>${pr.en}</h4>
+        <div style="font-size:0.84rem; color:var(--teal); font-weight:700; margin-bottom:0.2rem;">${pr.roman}</div>
+        <p>${pr.usage}</p>
+      </div>`
+      )
+      .join("");
+
+    // Grammar: Question Words
+    document.getElementById("grammar-questions").innerHTML = TELUGU_GUIDE.questionWords
+      .map(
+        (q) => `
+      <div class="akshara-card" data-speak="${q.te}">
+        <span class="akshara-word" style="font-size:1.25rem; color:var(--maroon); margin-bottom:0.25rem;">${q.te}</span>
+        <span class="akshara-roman">${q.roman}</span>
+        <span class="akshara-mean">${q.en}</span>
+      </div>`
+      )
+      .join("");
+
+    // Grammar: Tenses Table
+    document.getElementById("grammar-tenses-tbody").innerHTML = TELUGU_GUIDE.tenses
+      .map(
+        (t) => `
+      <tr>
+        <td><strong>${t.verb}</strong></td>
+        <td class="telugu">${t.past}</td>
+        <td class="telugu">${t.present}</td>
+        <td class="telugu">${t.future}</td>
+        <td><button class="speak-icon-btn" data-speak="${t.speak}" title="Hear all three tenses">${speakerSvg}</button></td>
+      </tr>`
+      )
+      .join("");
+
+    // Grammar: Postpositions
+    document.getElementById("grammar-postpositions").innerHTML = TELUGU_GUIDE.postpositions
+      .map(
+        (pp) => `
+      <div class="guide-card">
+        <span class="telugu" style="font-size:1.25rem;">${pp.te}</span>
+        <h4>${pp.en}</h4>
+        <p>${pp.example}</p>
+      </div>`
+      )
+      .join("");
+
+    // Everyday Sets (Family, Colors, Days, Time & Verbs)
+    document.getElementById("grammar-everyday").innerHTML = TELUGU_GUIDE.everydaySets
+      .map(
+        (set) => `
+      <div class="everyday-card">
+        <h4>${set.title}</h4>
+        ${set.items
+          .map(
+            (it) => `
+          <div class="everyday-row">
+            <div>
+              <strong class="telugu" style="color:var(--maroon);">${it.te}</strong>
+              <span style="color:var(--muted); font-size:0.78rem;"> (${it.roman})</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.45rem;">
+              <span>${it.en}</span>
+              <button class="speak-icon-btn" style="width:26px; height:26px;" data-speak="${it.te}" title="Listen">${speakerSvg}</button>
+            </div>
+          </div>`
+          )
+          .join("")}
+      </div>`
+      )
+      .join("");
+
+    // Real-World Conversations
+    document.getElementById("grammar-conversations").innerHTML = TELUGU_GUIDE.conversations
+      .map(
+        (cv) => `
+      <div class="convo-card">
+        <h4>${cv.title}</h4>
+        <div style="font-size:0.82rem; color:var(--muted);">${cv.situation}</div>
+        ${cv.lines
+          .map(
+            (ln) => `
+          <div class="convo-line">
+            <div class="convo-line-top">
+              <div>
+                <div class="convo-speaker">${ln.speaker}</div>
+                <div class="telugu">${ln.te}</div>
+              </div>
+              <button class="speak-icon-btn" style="width:28px; height:28px;" data-speak="${ln.te}" title="Listen line">${speakerSvg}</button>
+            </div>
+            <div style="font-size:0.8rem; color:var(--teal); font-weight:600;">${ln.roman}</div>
+            <div style="font-size:0.82rem; color:#463730;">${ln.en}</div>
+          </div>`
+          )
+          .join("")}
+      </div>`
+      )
+      .join("");
+  }
 })();
