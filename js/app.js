@@ -32,27 +32,83 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  // Helper: Text-to-Speech (Web Speech API, prefers te-IN)
-  function speakTelugu(text, triggerBtn) {
-    if (!("speechSynthesis" in window)) {
-      showToast("Speech audio not supported in this browser.");
-      return;
+  // Helper: Native Telugu Audio Playback (Bundled MP3s first, Web Speech API fallback)
+  let currentAudio = null;
+  let activeSpeakBtn = null;
+
+  function clearSpeakingState() {
+    if (activeSpeakBtn) {
+      activeSpeakBtn.classList.remove("speaking");
+      activeSpeakBtn = null;
     }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "te-IN";
-    utter.rate = 0.88;
-    const voices = window.speechSynthesis.getVoices();
-    const teVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("te"));
-    if (teVoice) utter.voice = teVoice;
+  }
+
+  function speakTelugu(text, triggerBtn) {
+    const cleanText = (text || "").trim();
+    if (!cleanText) return;
+
+    // Stop any currently playing audio or speech
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearSpeakingState();
 
     if (triggerBtn) {
+      activeSpeakBtn = triggerBtn;
       triggerBtn.classList.add("speaking");
-      utter.onend = () => triggerBtn.classList.remove("speaking");
-      utter.onerror = () => triggerBtn.classList.remove("speaking");
     }
+
+    // 1. Play real pre-generated native Telugu MP3 if available (works on all browsers/OS)
+    const audioPath = typeof AUDIO_MAP !== "undefined" ? AUDIO_MAP[cleanText] : null;
+    if (audioPath) {
+      const audio = new Audio(audioPath);
+      currentAudio = audio;
+      audio.onended = () => {
+        if (currentAudio === audio) currentAudio = null;
+        clearSpeakingState();
+      };
+      audio.onerror = () => {
+        if (currentAudio === audio) currentAudio = null;
+        fallbackSpeech(cleanText);
+      };
+      audio.play().catch((err) => {
+        console.warn("Audio playback failed, falling back:", err);
+        fallbackSpeech(cleanText);
+      });
+      showToast("Playing: " + cleanText.slice(0, 34) + (cleanText.length > 34 ? "…" : ""));
+      return;
+    }
+
+    // 2. Fallback to browser Web Speech API
+    fallbackSpeech(cleanText);
+  }
+
+  function fallbackSpeech(text) {
+    if (!("speechSynthesis" in window)) {
+      clearSpeakingState();
+      showToast("Audio not available on this device.");
+      return;
+    }
+    const voices = window.speechSynthesis.getVoices();
+    const teVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("te"));
+    if (!teVoice) {
+      clearSpeakingState();
+      showToast("Telugu voice pack not installed on this device.");
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "te-IN";
+    utter.voice = teVoice;
+    utter.rate = 0.88;
+    utter.onend = clearSpeakingState;
+    utter.onerror = clearSpeakingState;
     window.speechSynthesis.speak(utter);
-    showToast("Speaking: " + text.slice(0, 32) + (text.length > 32 ? "…" : ""));
+    showToast("Speaking: " + text.slice(0, 34) + (text.length > 34 ? "…" : ""));
   }
 
   // Safe global click delegation for data-speak buttons
