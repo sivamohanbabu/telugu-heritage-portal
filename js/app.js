@@ -126,13 +126,13 @@
         <div class="palace-body">
           <div class="palace-telugu-row">
             <span class="palace-telugu">${p.teluguName}</span>
-            <button class="speak-icon-btn" data-speak="${p.teluguName}" title="Hear Telugu name" aria-label="Pronounce ${p.name} in Telugu">🔊</button>
+            <button class="speak-icon-btn" data-speak="${p.teluguName}" title="Hear Telugu name" aria-label="Pronounce ${p.name} in Telugu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
           </div>
           <h3>${p.name}</h3>
-          <div class="palace-meta">📍 ${p.city} &bull; ${p.roman}</div>
+          <div class="palace-meta">${p.city} &bull; ${p.roman}</div>
           <p class="palace-summary">${p.summary}</p>
           <div class="palace-footer">
-            <span class="palace-era">⏳ ${p.era}</span>
+            <span class="palace-era">${p.era}</span>
             <button class="btn btn-subtle" style="padding:0.4rem 0.9rem; font-size:0.8rem;" data-open-palace="${p.id}">Explore →</button>
           </div>
         </div>
@@ -189,11 +189,11 @@
       </div>
       <div class="palace-telugu" style="font-size:1.22rem;">${p.teluguName}</div>
       <h2 id="modal-title">${p.name}</h2>
-      <div class="palace-meta">📍 ${p.city} &bull; ${p.era}</div>
+      <div class="palace-meta">${p.city} &bull; ${p.era}</div>
       <p style="font-size:0.96rem; color:#3d2f28;">${p.summary}</p>
       <h4 style="font-family:var(--font-display); color:var(--maroon-dark); margin:1rem 0 0.4rem;">Key Highlights</h4>
       <div class="highlights-grid">
-        ${p.highlights.map((h) => `<div class="highlight-item">✦ ${h}</div>`).join("")}
+        ${p.highlights.map((h) => `<div class="highlight-item">${h}</div>`).join("")}
       </div>
       <div class="phrase-callout">
         <div>
@@ -201,7 +201,7 @@
           <div class="telugu" style="font-size:1.15rem; font-weight:700; color:var(--maroon-dark);">${p.teluguPhrase}</div>
           <div style="font-size:0.86rem; color:var(--muted);">${p.teluguPhraseEn}</div>
         </div>
-        <button class="audio-pill" data-speak="${p.teluguPhrase}">🔊 Listen Phrase</button>
+        <button class="audio-pill" data-speak="${p.teluguPhrase}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg> Listen Phrase</button>
       </div>
     `;
     modal.classList.add("open");
@@ -226,10 +226,10 @@
       <p style="font-size:0.96rem; color:#3d2f28;">${m.description}</p>
       <h4 style="font-family:var(--font-display); color:var(--maroon-dark); margin:1rem 0 0.4rem;">Traditional Materials</h4>
       <div class="highlights-grid">
-        ${m.materials.map((mat) => `<div class="highlight-item">✿ ${mat}</div>`).join("")}
+        ${m.materials.map((mat) => `<div class="highlight-item">${mat}</div>`).join("")}
       </div>
       <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.8rem;">
-        <button class="audio-pill" data-speak="${m.teluguName}">🔊 Pronounce Muggu Name</button>
+        <button class="audio-pill" data-speak="${m.teluguName}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg> Pronounce Muggu Name</button>
         <a href="#muggu-studio" class="btn btn-teal" id="jump-to-studio" style="padding:0.5rem 1rem; font-size:0.84rem;">Open Muggu Studio →</a>
       </div>
     `;
@@ -272,7 +272,7 @@
       <div class="muggu-body">
         <div class="palace-telugu-row">
           <span class="muggu-telugu">${m.teluguName}</span>
-          <button class="speak-icon-btn" data-speak="${m.teluguName}" title="Pronounce muggu name">🔊</button>
+          <button class="speak-icon-btn" data-speak="${m.teluguName}" title="Pronounce muggu name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
         </div>
         <h3>${m.name}</h3>
         <div class="muggu-chips">
@@ -447,7 +447,7 @@
         <div class="region-body">
           <div class="palace-telugu-row">
             <span class="palace-telugu">${r.teluguName}</span>
-            <button class="speak-icon-btn" data-speak="${r.teluguName}" title="Hear region name">🔊</button>
+            <button class="speak-icon-btn" data-speak="${r.teluguName}" title="Hear region name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
           </div>
           <h3 style="font-family:var(--font-display); margin:0 0 0.35rem; color:var(--maroon-dark);">${r.name}</h3>
           <p style="font-size:0.89rem; color:#463730; margin:0;">${r.summary}</p>
@@ -482,13 +482,13 @@
         <div class="history-body">
           <div class="palace-telugu-row">
             <span class="palace-telugu">${h.teluguName}</span>
-            <button class="speak-icon-btn" data-speak="${h.teluguName}" title="Hear dynasty name">🔊</button>
+            <button class="speak-icon-btn" data-speak="${h.teluguName}" title="Hear dynasty name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
           </div>
           <h3 style="font-family:var(--font-display); margin:0 0 0.25rem; color:var(--maroon-dark);">${h.dynasty}</h3>
-          <div class="palace-meta">📍 ${h.capital}</div>
+          <div class="palace-meta">${h.capital}</div>
           <p style="font-size:0.89rem; color:#463730; margin:0 0 0.85rem; flex:1;">${h.summary}</p>
           <div class="tag-row">
-            ${h.highlights.map((item) => `<span class="tag-chip">✦ ${item}</span>`).join("")}
+            ${h.highlights.map((item) => `<span class="tag-chip">${item}</span>`).join("")}
           </div>
         </div>
       </article>`
@@ -515,7 +515,7 @@
         <div class="food-body">
           <div class="palace-telugu-row">
             <span class="palace-telugu">${f.teluguName}</span>
-            <button class="speak-icon-btn" data-speak="${f.teluguName}" title="Hear dish name">🔊</button>
+            <button class="speak-icon-btn" data-speak="${f.teluguName}" title="Hear dish name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
           </div>
           <h3 style="font-family:var(--font-display); margin:0 0 0.45rem; color:var(--maroon-dark); font-size:1.15rem;">${f.name}</h3>
           <p style="font-size:0.88rem; color:#463730; margin:0 0 0.85rem; flex:1;">${f.description}</p>
@@ -550,7 +550,7 @@
           <div class="culture-cat">${ev.region} &bull; ${ev.when}</div>
           <div class="palace-telugu-row">
             <span class="palace-telugu">${ev.teluguName}</span>
-            <button class="speak-icon-btn" data-speak="${ev.teluguName}" title="Hear festival name">🔊</button>
+            <button class="speak-icon-btn" data-speak="${ev.teluguName}" title="Hear festival name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
           </div>
           <h3>${ev.name}</h3>
           <p>${ev.description}</p>
@@ -573,7 +573,7 @@
         <div class="culture-cat">${c.category}</div>
         <div class="palace-telugu-row">
           <span class="palace-telugu">${c.teluguTitle}</span>
-          <button class="speak-icon-btn" data-speak="${c.teluguTitle}" title="Hear name">🔊</button>
+          <button class="speak-icon-btn" data-speak="${c.teluguTitle}" title="Hear name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
         </div>
         <h3>${c.title}</h3>
         <p>${c.description}</p>
@@ -592,10 +592,10 @@
         (d) => `
       <tr>
         <td><strong>${d.meaning}</strong></td>
-        <td class="telugu">${d.telangana} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.telangana}">🔊</button></td>
-        <td class="telugu">${d.coastal} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.coastal}">🔊</button></td>
-        <td class="telugu">${d.rayalaseema} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.rayalaseema}">🔊</button></td>
-        <td class="telugu">${d.uttarandhra} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.uttarandhra}">🔊</button></td>
+        <td class="telugu">${d.telangana} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.telangana}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button></td>
+        <td class="telugu">${d.coastal} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.coastal}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button></td>
+        <td class="telugu">${d.rayalaseema} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.rayalaseema}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button></td>
+        <td class="telugu">${d.uttarandhra} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${d.uttarandhra}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button></td>
       </tr>`
       )
       .join("");
@@ -609,7 +609,7 @@
       <div class="gem-card">
         <div class="palace-telugu-row">
           <div class="gem-quote">“${g.quote}”</div>
-          <button class="speak-icon-btn" data-speak="${g.quote}" title="Hear quote">🔊</button>
+          <button class="speak-icon-btn" data-speak="${g.quote}" title="Hear quote"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
         </div>
         <div style="font-size:0.84rem; color:var(--teal); font-weight:700; margin-bottom:0.3rem;">${g.roman}</div>
         <div style="font-size:0.9rem; color:var(--ink); margin-bottom:0.5rem;">${g.meaning}</div>
@@ -696,13 +696,13 @@
             <div class="vocab-roman">${w.roman}</div>
           </div>
           <div class="vocab-actions">
-            <button class="speak-icon-btn" data-speak="${w.telugu}" title="Hear word">🔊</button>
-            <button class="speak-icon-btn" data-save-word="${w.telugu}" title="Bookmark word">${isSaved ? "★" : "☆"}</button>
+            <button class="speak-icon-btn" data-speak="${w.telugu}" title="Hear word"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button>
+            <button class="speak-icon-btn" data-save-word="${w.telugu}" title="Bookmark word">${isSaved ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>'}</button>
           </div>
         </div>
         <div class="vocab-english">${w.english}</div>
         <div class="vocab-example">
-          <strong>${w.example} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${w.example}">🔊</button></strong>
+          <strong>${w.example} <button class="speak-icon-btn" style="display:inline-grid; width:24px; height:24px; font-size:0.7rem; vertical-align:middle;" data-speak="${w.example}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg></button></strong>
           <span>${w.exampleEn}</span>
         </div>
       </div>`;
@@ -730,11 +730,11 @@
     const word = saveBtn.getAttribute("data-save-word");
     if (savedWords.has(word)) {
       savedWords.delete(word);
-      saveBtn.textContent = "☆";
+      saveBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>';
       showToast("Removed from saved words");
     } else {
       savedWords.add(word);
-      saveBtn.textContent = "★";
+      saveBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>';
       showToast("Saved to your Telugu wordbook!");
     }
     localStorage.setItem("telugu_saved_words", JSON.stringify([...savedWords]));
@@ -804,7 +804,7 @@
     quizProgressFill.style.width = `${(quizIdx / total) * 100}%`;
 
     if (quizIdx >= total) {
-      quizPrompt.textContent = `🎉 శభాష్! Quiz Complete — You scored ${quizScore} out of ${total}!`;
+      quizPrompt.textContent = `శభాష్! Quiz Complete — You scored ${quizScore} out of ${total}!`;
       quizOptions.innerHTML = `<div style="padding:1rem; background:var(--cream); border-radius:12px; text-align:center;">
         Great job exploring Telugu palaces, muggus, and vocabulary! Click <strong>Restart</strong> to play again.
       </div>`;
@@ -835,9 +835,9 @@
     });
     if (picked === q.answer) {
       quizScore++;
-      quizNote.textContent = "✅ Correct! " + q.note;
+      quizNote.textContent = "Correct! " + q.note;
     } else {
-      quizNote.textContent = "💡 " + q.note;
+      quizNote.textContent = "" + q.note;
     }
     quizNote.style.display = "block";
     quizNext.disabled = false;
