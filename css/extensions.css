@@ -1082,3 +1082,387 @@ section[id] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== 15-Day Corporate Spoken Telugu LMS ==================== */
+.lms-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.lms-shortcut-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.lms-shortcut-card h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--maroon-dark);
+  margin: 0 0 0.3rem;
+}
+
+.lms-shortcut-card .hi {
+  font-size: 0.82rem;
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.lms-shortcut-card .te {
+  font-family: var(--font-telugu);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--maroon);
+  margin-bottom: 0.35rem;
+}
+
+.lms-shortcut-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.lms-cohort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.lms-cohort-left,
+.lms-cohort-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lms-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--maroon-dark);
+}
+
+.lms-select,
+.lms-input,
+.lms-textarea {
+  padding: 0.48rem 0.78rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 0.86rem;
+  color: var(--ink);
+  font-family: inherit;
+  outline: none;
+}
+
+.lms-select:focus,
+.lms-input:focus,
+.lms-textarea:focus {
+  border-color: var(--teal);
+}
+
+.lms-textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.lms-roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.lms-module-col {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.lms-module-col h4 {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--maroon-dark);
+  margin: 0 0 0.15rem;
+}
+
+.lms-module-col small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.lms-day-pills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+
+.lms-day-btn {
+  position: relative;
+  padding: 0.5rem 0.25rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--ivory);
+  color: var(--maroon-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.lms-day-btn.done {
+  border-color: var(--teal);
+  background: #eaf6f5;
+  color: var(--teal-dark);
+}
+
+.lms-day-btn.done::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.lms-day-btn.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--gold-soft);
+}
+
+.lms-workspace {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.lms-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.lms-day-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--maroon-dark);
+  margin: 0.15rem 0 0;
+}
+
+.lms-pacing-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.lms-pace-chip {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--maroon-dark);
+  text-align: center;
+}
+
+/* Interactive PPT Slide Player */
+.lms-ppt-shell {
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fdfaf3;
+}
+
+.lms-ppt-stage {
+  min-height: 290px;
+  padding: 2rem;
+  background: linear-gradient(145deg, #4b1413 0%, #6b1d1c 58%, #0e4a4a 100%);
+  color: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.lms-ppt-shell:fullscreen .lms-ppt-stage {
+  min-height: 82vh;
+  padding: 4rem;
+}
+
+.ppt-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  margin-bottom: 0.5rem;
+}
+
+.ppt-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  margin: 0 0 0.65rem;
+  line-height: 1.18;
+}
+
+.ppt-body {
+  font-size: 1.02rem;
+  color: rgba(251, 247, 238, 0.92);
+  max-width: 780px;
+  line-height: 1.65;
+}
+
+.ppt-phrase-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.ppt-phrase-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(246, 226, 167, 0.28);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+.ppt-phrase-card .te {
+  font-family: var(--font-telugu);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.ppt-quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.ppt-quiz-btn {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 247, 238, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ppt-quiz-btn.ok {
+  background: #177245;
+  border-color: #7ee2ab;
+}
+
+.ppt-quiz-btn.bad {
+  background: #9f221b;
+  border-color: #f39a95;
+}
+
+.lms-ppt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+}
+
+.lms-slide-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.lms-slide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(106, 27, 26, 0.24);
+  cursor: pointer;
+  padding: 0;
+}
+
+.lms-slide-dot.active {
+  background: var(--maroon);
+  width: 24px;
+  border-radius: 999px;
+}
+
+.lms-submit-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.2rem;
+}
+
+.lms-submit-card {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+
+.lms-submit-card h4 {
+  font-family: var(--font-display);
+  color: var(--maroon-dark);
+  margin: 0 0 0.4rem;
+}
+
+.lms-link-row {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (max-width: 960px) {
+  .lms-roadmap,
+  .lms-submit-grid {
+    grid-template-columns: 1fr;
+  }
+  .lms-pacing-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .lms-workspace {
+    padding: 1rem;
+  }
+  .lms-ppt-stage {
+    padding: 1.25rem;
+    min-height: 260px;
+  }
+  .lms-pacing-row {
+    grid-template-columns: 1fr;
+  }
+}

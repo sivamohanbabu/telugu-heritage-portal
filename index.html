@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css?v=20261222" />
-  <link rel="stylesheet" href="css/extensions.css?v=20261222b" />
+  <link rel="stylesheet" href="css/extensions.css?v=20261222c" />
 </head>
 <body>
 
@@ -39,6 +39,7 @@
           <li><a href="#food">Food</a></li>
           <li><a href="#events">Events &amp; Arts</a></li>
           <li><a href="#muggus">Muggus</a></li>
+          <li><a href="#corporate-lms">15-Day LMS</a></li>
           <li><a href="#write-practice">Write Telugu</a></li>
           <li><a href="#share">Scan QR</a></li>
           <li><a href="#learn" class="nav-cta">Learn Telugu</a></li>
@@ -603,6 +604,121 @@
     </div>
   </section>
 
+  <!-- ==================== 7C. 15-Day Corporate Spoken Telugu LMS (English / Hindi / Telugu) ==================== -->
+  <section class="section section-alt" id="corporate-lms">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">15-Day Corporate Spoken Telugu &middot; English &middot; हिन्दी &middot; తెలుగు</div>
+        <h2>Daily 15–20 Min Corporate LMS &amp; Interactive Slides</h2>
+        <p>Built from the South Region Deployment &amp; Client Visit Program for Hindi- and English-speaking teams working across Telangana &amp; Andhra Pradesh—with interactive PPT slide decks, trilingual audio drills, and daily activity submissions for <strong>Sumit</strong> and teammates to <strong>sivamohanbabu@gmail.com</strong>.</p>
+      </div>
+
+      <!-- 4 Shortcuts for Hindi Speakers -->
+      <div class="lms-shortcuts" id="lms-shortcuts"></div>
+
+      <!-- Cohort Bar & Progress -->
+      <div class="lms-cohort-bar">
+        <div class="lms-cohort-left">
+          <label class="lms-label">
+            <span>Teammate:</span>
+            <select id="lms-teammate-select" class="lms-select" aria-label="Select teammate">
+              <option value="Sumit">Sumit</option>
+              <option value="Siva Mohan Babu">Siva Mohan Babu</option>
+              <option value="Custom">Other teammate...</option>
+            </select>
+          </label>
+          <input type="text" id="lms-teammate-custom" class="lms-input" placeholder="Enter teammate name" style="display:none;" />
+        </div>
+        <div class="lms-cohort-right">
+          <span class="writer-progress-pill" id="lms-progress-pill">Completed: 0 / 15 Days</span>
+          <a href="assets/decks/google-forms-15-day-guide.md" download="15-day-telugu-google-forms-guide.md" class="btn btn-subtle" style="padding:0.42rem 0.9rem; font-size:0.8rem;">Forms Setup Guide</a>
+        </div>
+      </div>
+      <div class="writer-progress-bar" style="margin-bottom:1.4rem;"><div class="writer-progress-fill" id="lms-progress-fill"></div></div>
+
+      <!-- 3-Module 15-Day Roadmap -->
+      <div class="lms-roadmap" id="lms-roadmap"></div>
+
+      <!-- Active Day Workspace -->
+      <div class="lms-workspace" id="lms-workspace">
+        <div class="lms-day-head">
+          <div>
+            <span class="culture-cat" id="lms-day-module-label">Module 1 &middot; Day 1</span>
+            <h3 id="lms-day-title">Greetings &amp; Respect Marker "-andi"</h3>
+            <p id="lms-day-focus" style="margin:0.2rem 0 0; color:var(--muted); font-size:0.9rem;"></p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+            <span class="tag-chip" id="lms-day-duration">15 min session</span>
+            <button type="button" class="btn btn-gold" id="lms-fullscreen-btn" style="padding:0.42rem 0.9rem; font-size:0.8rem;">Fullscreen PPT</button>
+          </div>
+        </div>
+
+        <!-- 15-20 min Pacing Strip -->
+        <div class="lms-pacing-row" id="lms-pacing-row"></div>
+
+        <!-- Interactive 6-Slide PPT Player -->
+        <div class="lms-ppt-shell" id="lms-ppt-shell">
+          <div class="lms-ppt-stage" id="lms-ppt-stage"></div>
+          <div class="lms-ppt-controls">
+            <button type="button" class="btn btn-subtle" id="lms-slide-prev" style="padding:0.45rem 0.95rem; font-size:0.82rem;">Prev Slide</button>
+            <div class="lms-slide-dots" id="lms-slide-dots"></div>
+            <span id="lms-slide-counter" style="font-size:0.82rem; font-weight:700; color:var(--muted);">Slide 1 / 6</span>
+            <button type="button" class="btn btn-maroon" id="lms-slide-next" style="padding:0.45rem 0.95rem; font-size:0.82rem;">Next Slide</button>
+          </div>
+        </div>
+
+        <!-- Trilingual Phrase Reference Table -->
+        <div class="akshara-subheader" style="margin-top:1.5rem;">
+          <h3>Trilingual Reference (English &middot; हिन्दी &middot; తెలుగు)</h3>
+          <span style="font-size:0.84rem; color:var(--muted);">Click any audio button for native Telugu pronunciation</span>
+        </div>
+        <div class="dialect-table-wrap" style="margin-bottom:1.5rem;">
+          <table class="dialect-table">
+            <thead>
+              <tr>
+                <th>English</th>
+                <th>Hindi (हिन्दी)</th>
+                <th>Telugu (తెలుగు)</th>
+                <th>Listen</th>
+              </tr>
+            </thead>
+            <tbody id="lms-phrases-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Daily Activity Submission, Google Forms & Drive Panel -->
+        <div class="lms-submit-grid">
+          <div class="lms-submit-card">
+            <h4>Daily Session Submission (Sumit &amp; Team)</h4>
+            <p id="lms-activity-desc" style="font-size:0.88rem; color:#463730; margin:0 0 0.75rem;"></p>
+            <textarea id="lms-reflection-input" class="lms-textarea" rows="3" placeholder="Write your Telugu practice sentence, roleplay note, or question for today..."></textarea>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.75rem;">
+              <button type="button" class="btn btn-teal" id="lms-complete-day-btn">Mark Day Complete</button>
+              <button type="button" class="btn btn-maroon" id="lms-email-submit-btn">Send Daily Report to sivamohanbabu@gmail.com</button>
+            </div>
+          </div>
+
+          <div class="lms-submit-card">
+            <h4>Google Forms &amp; Drive Hub (sivamohanbabu@gmail.com)</h4>
+            <p style="font-size:0.84rem; color:var(--muted); margin:0 0 0.75rem;">
+              Link your daily Google Form and Drive folder below so teammates can submit activities and upload audio recordings directly to your account.
+            </p>
+            <div class="lms-link-row">
+              <input type="url" id="lms-form-url-input" class="lms-input" placeholder="Paste Google Form URL (https://forms.gle/...)" />
+              <input type="url" id="lms-drive-url-input" class="lms-input" placeholder="Paste Google Drive Folder URL (https://drive.google.com/...)" />
+              <button type="button" class="btn btn-subtle" id="lms-save-links-btn" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Save Links</button>
+            </div>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.75rem;">
+              <a href="#" id="lms-open-form-btn" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:0.48rem 0.95rem; font-size:0.82rem;">Open Google Form</a>
+              <a href="#" id="lms-open-drive-btn" target="_blank" rel="noopener noreferrer" class="btn btn-subtle" style="padding:0.48rem 0.95rem; font-size:0.82rem;">Open Google Drive</a>
+            </div>
+            <div id="lms-links-note" style="font-size:0.78rem; color:var(--muted); margin-top:0.5rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 8. Scan & Share (Live Website QR Code Only) ==================== -->
   <section class="section section-alt" id="share">
     <div class="container">
@@ -691,7 +807,8 @@
   <script src="data/muggus.js"></script>
   <script src="data/telugu-lessons.js"></script>
   <script src="data/telugu-guide.js"></script>
+  <script src="data/corporate-lms.js"></script>
   <script src="data/audio-map.js"></script>
-  <script src="js/app.js?v=20261222"></script>
+  <script src="js/app.js?v=20261222c"></script>
 </body>
 </html>

@@ -1526,4 +1526,289 @@
     requestAnimationFrame(() => resizeWriterCanvas(true));
     setTimeout(() => resizeWriterCanvas(true), 300);
   }
+
+  // ==================== 7C. 15-Day Corporate Spoken Telugu LMS & Interactive PPT ====================
+  if (typeof CORPORATE_LMS !== "undefined" && document.getElementById("lms-roadmap")) {
+    const svgSpeaker = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>';
+    const doneDays = new Set(safeLoadArray("telugu_lms_done_days"));
+    let activeDayNum = 1;
+    let activeSlideIdx = 0;
+    let lastQuizResult = "";
+
+    function safeGetStr(k, fallback) {
+      try { return localStorage.getItem(k) || fallback || ""; } catch (_) { return fallback || ""; }
+    }
+    function safeSetStr(k, v) {
+      try { localStorage.setItem(k, v); } catch (_) {}
+    }
+
+    // 4 Shortcuts for Hindi Speakers
+    document.getElementById("lms-shortcuts").innerHTML = CORPORATE_LMS.shortcuts
+      .map(
+        (sc) => `
+      <div class="lms-shortcut-card">
+        <h4>${sc.title}</h4>
+        <div class="hi">${sc.hindi}</div>
+        <div class="te">${sc.telugu}</div>
+        <p>${sc.note}</p>
+      </div>`
+      )
+      .join("");
+
+    // Teammate selector (default: Sumit)
+    const tmSelect = document.getElementById("lms-teammate-select");
+    const tmCustom = document.getElementById("lms-teammate-custom");
+    function getTeammateName() {
+      return tmSelect.value === "Custom" ? (tmCustom.value.trim() || "Teammate") : tmSelect.value;
+    }
+    tmSelect.addEventListener("change", () => {
+      tmCustom.style.display = tmSelect.value === "Custom" ? "inline-block" : "none";
+      renderLmsSlides();
+    });
+    tmCustom.addEventListener("input", () => renderLmsSlides());
+
+    // Google Form & Drive links
+    const formUrlInput = document.getElementById("lms-form-url-input");
+    const driveUrlInput = document.getElementById("lms-drive-url-input");
+    const openFormBtn = document.getElementById("lms-open-form-btn");
+    const openDriveBtn = document.getElementById("lms-open-drive-btn");
+    const linksNote = document.getElementById("lms-links-note");
+
+    function applySavedLinks() {
+      const fUrl = safeGetStr("telugu_lms_form_url", LMS_CONFIG.googleFormUrl);
+      const dUrl = safeGetStr("telugu_lms_drive_url", LMS_CONFIG.driveFolderUrl);
+      formUrlInput.value = fUrl;
+      driveUrlInput.value = dUrl;
+      openFormBtn.href = fUrl || "#corporate-lms";
+      openDriveBtn.href = dUrl || "#corporate-lms";
+      openFormBtn.style.opacity = fUrl ? "1" : "0.65";
+      openDriveBtn.style.opacity = dUrl ? "1" : "0.65";
+      linksNote.textContent = (fUrl || dUrl)
+        ? "Saved links active for " + LMS_CONFIG.ownerEmail
+        : "Paste your Google Form / Drive URLs above and click Save Links.";
+    }
+    document.getElementById("lms-save-links-btn").addEventListener("click", () => {
+      safeSetStr("telugu_lms_form_url", formUrlInput.value.trim());
+      safeSetStr("telugu_lms_drive_url", driveUrlInput.value.trim());
+      applySavedLinks();
+      showToast("Google Form & Drive links saved!");
+    });
+    openFormBtn.addEventListener("click", (e) => {
+      if (!safeGetStr("telugu_lms_form_url", LMS_CONFIG.googleFormUrl)) {
+        e.preventDefault();
+        showToast("Please paste your Google Form URL above first.");
+      }
+    });
+    openDriveBtn.addEventListener("click", (e) => {
+      if (!safeGetStr("telugu_lms_drive_url", LMS_CONFIG.driveFolderUrl)) {
+        e.preventDefault();
+        showToast("Please paste your Google Drive Folder URL above first.");
+      }
+    });
+    applySavedLinks();
+
+    function getActiveDay() {
+      return CORPORATE_LMS.days.find((d) => d.day === activeDayNum) || CORPORATE_LMS.days[0];
+    }
+
+    function renderLmsRoadmap() {
+      const roadmapEl = document.getElementById("lms-roadmap");
+      roadmapEl.innerHTML = CORPORATE_LMS.modules
+        .map((mod) => {
+          const modDays = CORPORATE_LMS.days.filter((d) => d.moduleId === mod.id);
+          return `
+        <div class="lms-module-col">
+          <h4>${mod.name}</h4>
+          <small>${mod.daysRange}</small>
+          <div class="lms-day-pills">
+            ${modDays
+              .map((d) => {
+                const act = d.day === activeDayNum ? "active" : "";
+                const done = doneDays.has(d.day) ? "done" : "";
+                return `<button type="button" class="lms-day-btn ${act} ${done}" data-lms-day="${d.day}">D${d.day}</button>`;
+              })
+              .join("")}
+          </div>
+        </div>`;
+        })
+        .join("");
+
+      const cnt = doneDays.size;
+      document.getElementById("lms-progress-pill").textContent = `Completed: ${cnt} / 15 Days`;
+      document.getElementById("lms-progress-fill").style.width = `${(cnt / 15) * 100}%`;
+    }
+
+    function buildSlides(day) {
+      const mod = CORPORATE_LMS.modules.find((m) => m.id === day.moduleId);
+      const mate = getTeammateName();
+      return [
+        {
+          kicker: `Slide 1 of 6 — ${mod ? mod.name : ""}`,
+          html: `<div class="ppt-kicker">Day ${day.day} &middot; ${day.duration} Daily Session</div>
+            <h3 class="ppt-title">${day.title}</h3>
+            <p class="ppt-body">${day.focus}</p>
+            <p class="ppt-body" style="color:var(--gold-soft); margin-top:0.8rem;">Session Format: 15–20 min interactive PPT &middot; Teammate: <strong>${mate}</strong> &middot; Languages: English &middot; हिन्दी &middot; తెలుగు</p>`
+        },
+        {
+          kicker: "Slide 2 of 6 — Hindi to Telugu Shortcut",
+          html: `<div class="ppt-kicker">Hindi &rarr; Telugu Fast Bridge</div>
+            <h3 class="ppt-title">Quick Mental Shortcut</h3>
+            <p class="ppt-body" style="font-size:1.15rem;">${day.shortcut}</p>
+            <p class="ppt-body" style="color:var(--gold-soft); margin-top:0.9rem;">Remember: Subject &rarr; Object &rarr; Verb (SOV) works just like Hindi!</p>`
+        },
+        {
+          kicker: "Slide 3 of 6 — Core Trilingual Phrases",
+          html: `<div class="ppt-kicker">Speak Aloud &amp; Listen (English &middot; हिन्दी &middot; తెలుగు)</div>
+            <h3 class="ppt-title">Today&rsquo;s 4 Power Phrases</h3>
+            <div class="ppt-phrase-cards">
+              ${day.phrases
+                .map(
+                  (p) => `
+                <div class="ppt-phrase-card">
+                  <div style="display:flex; justify-content:space-between; gap:0.4rem;">
+                    <span class="te">${p.te}</span>
+                    <button type="button" class="speak-icon-btn" style="width:26px; height:26px;" data-speak="${p.te}" title="Listen">${svgSpeaker}</button>
+                  </div>
+                  <div style="font-size:0.82rem; color:var(--gold-soft); font-weight:600;">${p.roman}</div>
+                  <div style="font-size:0.8rem; opacity:0.9;">${p.hi}</div>
+                  <div style="font-size:0.82rem; margin-top:0.2rem;"><strong>${p.en}</strong></div>
+                </div>`
+                )
+                .join("")}
+            </div>`
+        },
+        {
+          kicker: "Slide 4 of 6 — Live Office Roleplay",
+          html: `<div class="ppt-kicker">Practical Scenario Drill</div>
+            <h3 class="ppt-title">Practice With ${mate}</h3>
+            <p class="ppt-body" style="font-size:1.08rem;">${day.roleplay}</p>
+            <p class="ppt-body" style="color:var(--gold-soft); margin-top:0.85rem;">Tip: Swap roles once and repeat aloud with polite &ldquo;-aṇḍi&rdquo; endings.</p>`
+        },
+        {
+          kicker: "Slide 5 of 6 — Mini Check Quiz",
+          html: `<div class="ppt-kicker">Quick Knowledge Check</div>
+            <h3 class="ppt-title">${day.quiz.q}</h3>
+            <div class="ppt-quiz-opts">
+              ${day.quiz.opts
+                .map((opt, idx) => `<button type="button" class="ppt-quiz-btn" data-ppt-opt="${idx}">${opt}</button>`)
+                .join("")}
+            </div>
+            <div id="ppt-quiz-feedback" style="margin-top:0.85rem; font-size:0.92rem; color:var(--gold-soft);">${lastQuizResult}</div>`
+        },
+        {
+          kicker: "Slide 6 of 6 — Daily Activity & Submit",
+          html: `<div class="ppt-kicker">Wrap-Up &amp; Submission</div>
+            <h3 class="ppt-title">Complete Day ${day.day} Activity</h3>
+            <p class="ppt-body">${day.activity}</p>
+            <p class="ppt-body" style="color:var(--gold-soft); margin-top:0.8rem;">Scroll below to mark Day ${day.day} complete, log your reflection, or submit via Google Forms / email to <strong>${LMS_CONFIG.ownerEmail}</strong>.</p>`
+        }
+      ];
+    }
+
+    function renderLmsSlides() {
+      const day = getActiveDay();
+      const slides = buildSlides(day);
+      if (activeSlideIdx >= slides.length) activeSlideIdx = 0;
+      document.getElementById("lms-ppt-stage").innerHTML = slides[activeSlideIdx].html;
+      document.getElementById("lms-slide-counter").textContent = `Slide ${activeSlideIdx + 1} / ${slides.length}`;
+      document.getElementById("lms-slide-dots").innerHTML = slides
+        .map((_, idx) => `<button type="button" class="lms-slide-dot ${idx === activeSlideIdx ? "active" : ""}" data-sdot="${idx}" aria-label="Slide ${idx + 1}"></button>`)
+        .join("");
+    }
+
+    function renderActiveDay() {
+      const day = getActiveDay();
+      const mod = CORPORATE_LMS.modules.find((m) => m.id === day.moduleId);
+      document.getElementById("lms-day-module-label").textContent = `${mod ? mod.name : ""} · Day ${day.day}`;
+      document.getElementById("lms-day-title").textContent = `Day ${day.day}: ${day.title}`;
+      document.getElementById("lms-day-focus").textContent = day.focus;
+      document.getElementById("lms-day-duration").textContent = `${day.duration} session`;
+      document.getElementById("lms-pacing-row").innerHTML = day.pacing
+        .map((p) => `<div class="lms-pace-chip">${p}</div>`)
+        .join("");
+      document.getElementById("lms-phrases-tbody").innerHTML = day.phrases
+        .map(
+          (p) => `
+        <tr>
+          <td><strong>${p.en}</strong></td>
+          <td>${p.hi}</td>
+          <td class="telugu"><strong>${p.te}</strong><br/><small style="color:var(--muted);">${p.roman}</small></td>
+          <td><button type="button" class="speak-icon-btn" data-speak="${p.te}" title="Hear Telugu">${svgSpeaker}</button></td>
+        </tr>`
+        )
+        .join("");
+      document.getElementById("lms-activity-desc").textContent = `Day ${day.day} Task: ${day.activity}`;
+      lastQuizResult = "";
+      activeSlideIdx = 0;
+      renderLmsRoadmap();
+      renderLmsSlides();
+    }
+
+    // Event wiring
+    document.getElementById("lms-roadmap").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lms-day]");
+      if (!b) return;
+      activeDayNum = Number(b.getAttribute("data-lms-day"));
+      renderActiveDay();
+    });
+    document.getElementById("lms-slide-prev").addEventListener("click", () => {
+      activeSlideIdx = (activeSlideIdx - 1 + 6) % 6;
+      renderLmsSlides();
+    });
+    document.getElementById("lms-slide-next").addEventListener("click", () => {
+      activeSlideIdx = (activeSlideIdx + 1) % 6;
+      renderLmsSlides();
+    });
+    document.getElementById("lms-slide-dots").addEventListener("click", (e) => {
+      const d = e.target.closest("[data-sdot]");
+      if (!d) return;
+      activeSlideIdx = Number(d.getAttribute("data-sdot"));
+      renderLmsSlides();
+    });
+    document.getElementById("lms-ppt-stage").addEventListener("click", (e) => {
+      const optBtn = e.target.closest("[data-ppt-opt]");
+      if (!optBtn) return;
+      const day = getActiveDay();
+      const picked = Number(optBtn.getAttribute("data-ppt-opt"));
+      document.querySelectorAll("[data-ppt-opt]").forEach((b, i) => {
+        b.disabled = true;
+        if (i === day.quiz.ans) b.classList.add("ok");
+        else if (i === picked) b.classList.add("bad");
+      });
+      lastQuizResult = (picked === day.quiz.ans ? "Correct! " : "Review: ") + day.quiz.note;
+      const fb = document.getElementById("ppt-quiz-feedback");
+      if (fb) fb.textContent = lastQuizResult;
+    });
+    document.getElementById("lms-fullscreen-btn").addEventListener("click", () => {
+      const shell = document.getElementById("lms-ppt-shell");
+      if (shell.requestFullscreen) {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else shell.requestFullscreen();
+      } else {
+        showToast("Fullscreen is not supported on this browser.");
+      }
+    });
+    document.getElementById("lms-complete-day-btn").addEventListener("click", () => {
+      doneDays.add(activeDayNum);
+      safeSaveArray("telugu_lms_done_days", [...doneDays]);
+      showToast(`Day ${activeDayNum} marked complete for ${getTeammateName()}!`);
+      renderLmsRoadmap();
+    });
+    document.getElementById("lms-email-submit-btn").addEventListener("click", () => {
+      const day = getActiveDay();
+      const mate = getTeammateName();
+      const note = document.getElementById("lms-reflection-input").value.trim() || "(Completed daily spoken drill)";
+      doneDays.add(activeDayNum);
+      safeSaveArray("telugu_lms_done_days", [...doneDays]);
+      renderLmsRoadmap();
+      const subject = encodeURIComponent(`[Telugu 15-Day LMS] Day ${day.day} Complete — ${mate}`);
+      const body = encodeURIComponent(
+        `Teammate: ${mate}\nDay Completed: Day ${day.day} — ${day.title} (${day.duration})\nQuiz Note: ${lastQuizResult || "Reviewed"}\n\nDaily Speaking Reflection:\n${note}\n\nSent from Telugu Vaibhavam 15-Day Corporate LMS`
+      );
+      window.location.href = `mailto:${LMS_CONFIG.ownerEmail}?subject=${subject}&body=${body}`;
+      showToast(`Opening email report to ${LMS_CONFIG.ownerEmail}`);
+    });
+
+    renderActiveDay();
+  }
 })();
