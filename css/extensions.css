@@ -900,3 +900,92 @@ img[src*="region-visakhapatnam"] {
     order: -1;
   }
 }
+
+/* ==================== Global Mobile Hardening (320px - 640px) ==================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+.writer-canvas-wrap {
+  min-height: 290px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+  .section {
+    padding: 3rem 0;
+  }
+  .palaces-grid,
+  .regions-grid,
+  .timeline-grid,
+  .food-grid,
+  .events-grid,
+  .culture-grid,
+  .muggu-gallery-grid,
+  .vocab-grid,
+  .convo-grid,
+  .everyday-grid,
+  .guide-grid,
+  .etiquette-list,
+  .qr-grid,
+  .gems-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .search-input {
+    min-width: 0;
+    width: 100%;
+  }
+  .learning-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.45rem;
+    gap: 0.45rem;
+  }
+  .learn-tab {
+    flex-shrink: 0;
+    padding: 0.56rem 0.95rem;
+    font-size: 0.84rem;
+  }
+  .hero {
+    min-height: 500px;
+  }
+  .hero-content {
+    padding: 3rem 0 2.5rem;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .writer-canvas-wrap {
+    min-height: 280px;
+    aspect-ratio: 1 / 1;
+  }
+  .writer-letter-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+    max-height: 260px;
+  }
+  .w-letter-btn {
+    min-height: 52px;
+    font-size: 1.35rem;
+  }
+  .studio-pattern-btns {
+    grid-template-columns: 1fr;
+  }
+  .modal-content {
+    padding: 1.2rem;
+  }
+  .qr-frame img {
+    width: 185px;
+    height: 185px;
+  }
+}

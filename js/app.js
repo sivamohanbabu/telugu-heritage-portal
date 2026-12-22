@@ -20,7 +20,23 @@
   let quizAnswered = 0;
   let quizLocked = false;
   let currentTraceIdx = 0;
-  let savedWords = new Set(JSON.parse(localStorage.getItem("telugu_saved_words") || "[]"));
+  // Safe localStorage helpers (prevents crashes in private/in-app mobile browsers)
+  function safeLoadArray(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function safeSaveArray(key, arr) {
+    try {
+      localStorage.setItem(key, JSON.stringify(arr));
+    } catch (_) {}
+  }
+
+  let savedWords = new Set(safeLoadArray("telugu_saved_words"));
 
   // Helper: Toast Notification
   const toastEl = document.getElementById("toast");
@@ -808,7 +824,7 @@
       saveBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>';
       showToast("Saved to your Telugu wordbook!");
     }
-    localStorage.setItem("telugu_saved_words", JSON.stringify([...savedWords]));
+    safeSaveArray("telugu_saved_words", [...savedWords]);
   });
 
   renderVocabulary();
@@ -1236,7 +1252,10 @@
     let wShowGuide = true;
     let wStrokes = [];
     let wCurrentStroke = null;
-    const practicedSet = new Set(JSON.parse(localStorage.getItem("telugu_practiced_letters") || "[]"));
+    const practicedSet = new Set(safeLoadArray("telugu_practiced_letters"));
+    let lastCssW = 0;
+    let lastCssH = 0;
+    let usingTouch = false;
 
     const wGrid = document.getElementById("writer-letter-grid");
     const wCharEl = document.getElementById("writer-active-char");
@@ -1248,20 +1267,33 @@
     const wProgressFill = document.getElementById("writer-progress-fill");
     const wToggleGuideBtn = document.getElementById("writer-toggle-guide");
 
-    function resizeWriterCanvas() {
-      const rect = wCanvas.parentElement.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return;
+    function resizeWriterCanvas(force) {
+      const wrap = wCanvas.parentElement;
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const cssW = Math.round(rect.width);
+      const cssH = Math.round(rect.height);
+      if (cssW < 20 || cssH < 20) return;
+      // Skip mobile URL-bar height jitter so strokes never vanish while scrolling
+      if (!force && Math.abs(cssW - lastCssW) < 3 && Math.abs(cssH - lastCssH) < 3) {
+        return;
+      }
+      lastCssW = cssW;
+      lastCssH = cssH;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      wCanvas.width = Math.round(rect.width * dpr);
-      wCanvas.height = Math.round(rect.height * dpr);
+      wCanvas.width = Math.round(cssW * dpr);
+      wCanvas.height = Math.round(cssH * dpr);
       wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       redrawWriter();
     }
 
     function redrawWriter() {
-      const rect = wCanvas.getBoundingClientRect();
-      const W = rect.width || wCanvas.width;
-      const H = rect.height || wCanvas.height;
+      const W = lastCssW || wCanvas.getBoundingClientRect().width || 320;
+      const H = lastCssH || wCanvas.getBoundingClientRect().height || 300;
+      if (!wCanvas.width || !wCanvas.height) {
+        wCanvas.width = Math.round(W);
+        wCanvas.height = Math.round(H);
+      }
       const item = wFiltered[wActiveIdx] || allLetters[0];
 
       wCtx.clearRect(0, 0, W, H);
@@ -1360,32 +1392,59 @@
       redrawWriter();
     }
 
-    function getPointerPos(e) {
+    function getClientPos(clientX, clientY) {
       const rect = wCanvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
-    // Unified Pointer Events for silky touch, stylus & mouse writing
-    wCanvas.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      wCanvas.setPointerCapture(e.pointerId);
-      wCurrentStroke = { color: wColor, size: wSize, pts: [getPointerPos(e)] };
+    function beginStroke(clientX, clientY) {
+      if (!lastCssW || !lastCssH) resizeWriterCanvas(true);
+      wCurrentStroke = { color: wColor, size: wSize, pts: [getClientPos(clientX, clientY)] };
       redrawWriter();
-    });
-    wCanvas.addEventListener("pointermove", (e) => {
+    }
+    function continueStroke(clientX, clientY) {
       if (!wCurrentStroke) return;
-      e.preventDefault();
-      wCurrentStroke.pts.push(getPointerPos(e));
+      wCurrentStroke.pts.push(getClientPos(clientX, clientY));
       redrawWriter();
-    });
-    const endWriterStroke = () => {
+    }
+    function endWriterStroke() {
       if (!wCurrentStroke) return;
       wStrokes.push(wCurrentStroke);
       wCurrentStroke = null;
       redrawWriter();
-    };
-    wCanvas.addEventListener("pointerup", endWriterStroke);
-    wCanvas.addEventListener("pointercancel", endWriterStroke);
+    }
+
+    // Native Touch Events (bulletproof on iOS Safari, Android Chrome & in-app browsers)
+    wCanvas.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      usingTouch = true;
+      e.preventDefault();
+      beginStroke(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    wCanvas.addEventListener("touchmove", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      e.preventDefault();
+      continueStroke(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    wCanvas.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      endWriterStroke();
+    }, { passive: false });
+    wCanvas.addEventListener("touchcancel", endWriterStroke, { passive: true });
+
+    // Mouse / Stylus fallback (skipped when native touch is active)
+    wCanvas.addEventListener("mousedown", (e) => {
+      if (usingTouch) return;
+      e.preventDefault();
+      beginStroke(e.clientX, e.clientY);
+    });
+    wCanvas.addEventListener("mousemove", (e) => {
+      if (usingTouch || !wCurrentStroke) return;
+      continueStroke(e.clientX, e.clientY);
+    });
+    window.addEventListener("mouseup", () => {
+      if (!usingTouch) endWriterStroke();
+    });
 
     // Group filter buttons
     document.querySelectorAll("[data-writer-group]").forEach((btn) => {
@@ -1446,7 +1505,7 @@
     document.getElementById("writer-mark-done").addEventListener("click", () => {
       const item = wFiltered[wActiveIdx];
       practicedSet.add(item.letter);
-      localStorage.setItem("telugu_practiced_letters", JSON.stringify([...practicedSet]));
+      safeSaveArray("telugu_practiced_letters", [...practicedSet]);
       showToast(`Marked "${item.letter}" practiced (${practicedSet.size}/49)`);
       wActiveIdx = (wActiveIdx + 1) % wFiltered.length;
       wStrokes = [];
@@ -1461,8 +1520,10 @@
       showToast(`Saved practice sheet for "${item.letter}"`);
     });
 
-    window.addEventListener("resize", resizeWriterCanvas);
+    window.addEventListener("resize", () => resizeWriterCanvas(false));
+    window.addEventListener("orientationchange", () => setTimeout(() => resizeWriterCanvas(true), 200));
     renderWriterPicker();
-    requestAnimationFrame(resizeWriterCanvas);
+    requestAnimationFrame(() => resizeWriterCanvas(true));
+    setTimeout(() => resizeWriterCanvas(true), 300);
   }
 })();
