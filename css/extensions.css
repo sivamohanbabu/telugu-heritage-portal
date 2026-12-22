@@ -1460,6 +1460,134 @@ section[id] {
   display: block;
 }
 
+/* ==================== All-Indian-Languages Switcher Bar ==================== */
+:root {
+  --active-indic-font: "Noto Sans Telugu", "Nirmala UI", sans-serif;
+}
+
+body:not([data-script="te"]) .telugu,
+body:not([data-script="te"]) .palace-telugu,
+body:not([data-script="te"]) .muggu-telugu,
+body:not([data-script="te"]) .akshara-char,
+body:not([data-script="te"]) .akshara-word,
+body:not([data-script="te"]) .vocab-telugu,
+body:not([data-script="te"]) .num-te,
+body:not([data-script="te"]) .num-word,
+body:not([data-script="te"]) .fc-telugu,
+body:not([data-script="te"]) .gem-quote,
+body:not([data-script="te"]) .gunintalu-syllable,
+body:not([data-script="te"]) .writer-active-char,
+body:not([data-script="te"]) .w-letter-btn {
+  font-family: var(--active-indic-font);
+}
+
+.indic-lang-bar {
+  position: relative;
+  z-index: 95;
+  background: linear-gradient(90deg, #400f0e 0%, #6a1b1a 60%, #0f5c5c 100%);
+  color: #fbf7ee;
+  border-bottom: 2px solid #d49b1a;
+  padding: 0.58rem 0;
+}
+
+.indic-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.indic-bar-left,
+.indic-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.indic-bar-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f6e2a7;
+}
+
+.indic-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.indic-quick-pill {
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 226, 167, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fbf7ee;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.indic-quick-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.indic-quick-pill.active {
+  background: #eab83d;
+  border-color: #eab83d;
+  color: #400f0e;
+}
+
+.indic-select {
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 226, 167, 0.55);
+  background: #fbf7ee;
+  color: #400f0e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.indic-status {
+  font-size: 0.74rem;
+  color: rgba(251, 247, 238, 0.85);
+}
+
+body.rtl-indic .telugu,
+body.rtl-indic .palace-telugu,
+body.rtl-indic .vocab-telugu,
+body.rtl-indic .gem-quote,
+body.rtl-indic h1,
+body.rtl-indic h2 {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 640px) {
+  .indic-bar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .indic-quick-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .indic-quick-pill {
+    flex-shrink: 0;
+  }
+  .indic-status {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .lms-roadmap,
   .lms-submit-grid {
