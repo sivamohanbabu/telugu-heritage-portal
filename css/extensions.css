@@ -1444,6 +1444,22 @@ section[id] {
   gap: 0.5rem;
 }
 
+.lms-video-embed {
+  margin-top: 0.85rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 16 / 9;
+  background: #1a1512;
+}
+
+.lms-video-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 @media (max-width: 960px) {
   .lms-roadmap,
   .lms-submit-grid {

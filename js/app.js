@@ -1567,31 +1567,80 @@
     });
     tmCustom.addEventListener("input", () => renderLmsSlides());
 
-    // Google Form & Drive links
+    // Google Form, Video & Drive links (Video is saved per day!)
     const formUrlInput = document.getElementById("lms-form-url-input");
     const driveUrlInput = document.getElementById("lms-drive-url-input");
+    const videoUrlInput = document.getElementById("lms-video-url-input");
     const openFormBtn = document.getElementById("lms-open-form-btn");
     const openDriveBtn = document.getElementById("lms-open-drive-btn");
+    const openVideoBtn = document.getElementById("lms-open-video-btn");
+    const copyVideoBtn = document.getElementById("lms-copy-video-btn");
+    const videoEmbedWrap = document.getElementById("lms-video-embed-wrap");
     const linksNote = document.getElementById("lms-links-note");
+
+    function getDayVideoKey(dayNum) {
+      return `telugu_lms_video_day_${dayNum}`;
+    }
+
+    function toEmbedUrl(rawUrl) {
+      if (!rawUrl) return "";
+      try {
+        const u = new URL(rawUrl);
+        if (u.hostname.includes("youtu.be")) {
+          const id = u.pathname.replace("/", "").trim();
+          return id ? `https://www.youtube.com/embed/${id}` : "";
+        }
+        if (u.hostname.includes("youtube.com")) {
+          const vid = u.searchParams.get("v");
+          if (vid) return `https://www.youtube.com/embed/${vid}`;
+          if (u.pathname.startsWith("/embed/")) return rawUrl;
+        }
+        if (u.hostname.includes("drive.google.com")) {
+          const m = u.pathname.match(/\/file\/d\/([^/]+)/);
+          if (m && m[1]) return `https://drive.google.com/file/d/${m[1]}/preview`;
+        }
+      } catch (_) {}
+      return "";
+    }
 
     function applySavedLinks() {
       const fUrl = safeGetStr("telugu_lms_form_url", LMS_CONFIG.googleFormUrl);
       const dUrl = safeGetStr("telugu_lms_drive_url", LMS_CONFIG.driveFolderUrl);
+      const vUrl = safeGetStr(getDayVideoKey(activeDayNum), LMS_CONFIG.sessionVideoUrl || "");
       formUrlInput.value = fUrl;
       driveUrlInput.value = dUrl;
+      videoUrlInput.value = vUrl;
       openFormBtn.href = fUrl || "#corporate-lms";
       openDriveBtn.href = dUrl || "#corporate-lms";
+      openVideoBtn.href = vUrl || "#corporate-lms";
       openFormBtn.style.opacity = fUrl ? "1" : "0.65";
       openDriveBtn.style.opacity = dUrl ? "1" : "0.65";
-      linksNote.textContent = (fUrl || dUrl)
-        ? "Saved links active for " + LMS_CONFIG.ownerEmail
-        : "Paste your Google Form / Drive URLs above and click Save Links.";
+      openVideoBtn.style.opacity = vUrl ? "1" : "0.65";
+      copyVideoBtn.style.opacity = vUrl ? "1" : "0.65";
+
+      const embedUrl = toEmbedUrl(vUrl);
+      if (embedUrl) {
+        videoEmbedWrap.innerHTML = `<iframe src="${embedUrl}" title="Day ${activeDayNum} Telugu session video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        videoEmbedWrap.style.display = "block";
+      } else {
+        videoEmbedWrap.innerHTML = "";
+        videoEmbedWrap.style.display = "none";
+      }
+
+      const parts = [];
+      if (fUrl) parts.push("Form");
+      if (dUrl) parts.push("Drive");
+      if (vUrl) parts.push(`Day ${activeDayNum} Video`);
+      linksNote.textContent = parts.length
+        ? `Saved links active: ${parts.join(", ")} (${LMS_CONFIG.ownerEmail})`
+        : `Paste your Form, Drive, or Day ${activeDayNum} Video URL above and click Save Links.`;
     }
     document.getElementById("lms-save-links-btn").addEventListener("click", () => {
       safeSetStr("telugu_lms_form_url", formUrlInput.value.trim());
       safeSetStr("telugu_lms_drive_url", driveUrlInput.value.trim());
+      safeSetStr(getDayVideoKey(activeDayNum), videoUrlInput.value.trim());
       applySavedLinks();
-      showToast("Google Form & Drive links saved!");
+      showToast(`Links & Day ${activeDayNum} video saved!`);
     });
     openFormBtn.addEventListener("click", (e) => {
       if (!safeGetStr("telugu_lms_form_url", LMS_CONFIG.googleFormUrl)) {
@@ -1603,6 +1652,26 @@
       if (!safeGetStr("telugu_lms_drive_url", LMS_CONFIG.driveFolderUrl)) {
         e.preventDefault();
         showToast("Please paste your Google Drive Folder URL above first.");
+      }
+    });
+    openVideoBtn.addEventListener("click", (e) => {
+      if (!safeGetStr(getDayVideoKey(activeDayNum), LMS_CONFIG.sessionVideoUrl || "")) {
+        e.preventDefault();
+        showToast(`Please paste a Video Link for Day ${activeDayNum} above first.`);
+      }
+    });
+    copyVideoBtn.addEventListener("click", () => {
+      const vUrl = safeGetStr(getDayVideoKey(activeDayNum), LMS_CONFIG.sessionVideoUrl || "");
+      if (!vUrl) {
+        showToast(`Please paste and save a Day ${activeDayNum} Video Link first.`);
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(vUrl).then(() => {
+          showToast(`Day ${activeDayNum} video link copied — ready to share!`);
+        }).catch(() => showToast(vUrl));
+      } else {
+        showToast(vUrl);
       }
     });
     applySavedLinks();
@@ -1742,6 +1811,7 @@
       activeSlideIdx = 0;
       renderLmsRoadmap();
       renderLmsSlides();
+      applySavedLinks();
     }
 
     // Event wiring

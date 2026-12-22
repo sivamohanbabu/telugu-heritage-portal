@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css?v=20261222" />
-  <link rel="stylesheet" href="css/extensions.css?v=20261222c" />
+  <link rel="stylesheet" href="css/extensions.css?v=20261222d" />
 </head>
 <body>
 
@@ -699,19 +699,23 @@
           </div>
 
           <div class="lms-submit-card">
-            <h4>Google Forms &amp; Drive Hub (sivamohanbabu@gmail.com)</h4>
+            <h4>Google Forms, Video &amp; Drive Hub (sivamohanbabu@gmail.com)</h4>
             <p style="font-size:0.84rem; color:var(--muted); margin:0 0 0.75rem;">
-              Link your daily Google Form and Drive folder below so teammates can submit activities and upload audio recordings directly to your account.
+              Link your daily Google Form, Drive folder, and <strong>session video</strong> (YouTube, Drive video, or Meet recording) so teammates can open or share everything during the live session.
             </p>
             <div class="lms-link-row">
               <input type="url" id="lms-form-url-input" class="lms-input" placeholder="Paste Google Form URL (https://forms.gle/...)" />
               <input type="url" id="lms-drive-url-input" class="lms-input" placeholder="Paste Google Drive Folder URL (https://drive.google.com/...)" />
+              <input type="url" id="lms-video-url-input" class="lms-input" placeholder="Paste Day Video Link (YouTube / Drive / Meet recording...)" />
               <button type="button" class="btn btn-subtle" id="lms-save-links-btn" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Save Links</button>
             </div>
-            <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.75rem;">
-              <a href="#" id="lms-open-form-btn" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:0.48rem 0.95rem; font-size:0.82rem;">Open Google Form</a>
-              <a href="#" id="lms-open-drive-btn" target="_blank" rel="noopener noreferrer" class="btn btn-subtle" style="padding:0.48rem 0.95rem; font-size:0.82rem;">Open Google Drive</a>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+              <a href="#" id="lms-open-form-btn" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:0.46rem 0.9rem; font-size:0.81rem;">Open Google Form</a>
+              <a href="#" id="lms-open-drive-btn" target="_blank" rel="noopener noreferrer" class="btn btn-subtle" style="padding:0.46rem 0.9rem; font-size:0.81rem;">Open Google Drive</a>
+              <a href="#" id="lms-open-video-btn" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="padding:0.46rem 0.9rem; font-size:0.81rem;">Open Video</a>
+              <button type="button" id="lms-copy-video-btn" class="btn btn-subtle" style="padding:0.46rem 0.9rem; font-size:0.81rem;">Copy Video Link</button>
             </div>
+            <div id="lms-video-embed-wrap" class="lms-video-embed" style="display:none;"></div>
             <div id="lms-links-note" style="font-size:0.78rem; color:var(--muted); margin-top:0.5rem;"></div>
           </div>
         </div>
@@ -809,6 +813,6 @@
   <script src="data/telugu-guide.js"></script>
   <script src="data/corporate-lms.js"></script>
   <script src="data/audio-map.js"></script>
-  <script src="js/app.js?v=20261222c"></script>
+  <script src="js/app.js?v=20261222d"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@ const LMS_CONFIG = {
   defaultTeammate: "Sumit",
   teammates: ["Sumit", "Siva Mohan Babu", "Team Member"],
   driveFolderUrl: "", // Updated automatically once Drive folder is created
-  googleFormUrl: ""   // Paste your Google Form URL in Admin Settings inside the LMS
+  googleFormUrl: "",  // Paste your Google Form URL in Admin Settings inside the LMS
+  sessionVideoUrl: "" // Optional default session video link (YouTube / Drive / Meet recording)
 };
 
 const CORPORATE_LMS = {
