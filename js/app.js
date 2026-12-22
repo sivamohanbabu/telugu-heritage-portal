@@ -1219,4 +1219,250 @@
       )
       .join("");
   }
+
+  // ==================== 7B. Mobile Finger Writing Studio (All 49 Telugu Letters) ====================
+  const wCanvas = document.getElementById("mobile-writer-canvas");
+  if (wCanvas && typeof TELUGU_DATA !== "undefined") {
+    const wCtx = wCanvas.getContext("2d");
+    const allLetters = [
+      ...TELUGU_DATA.vowels.map((v) => ({ ...v, group: "vowels" })),
+      ...TELUGU_DATA.consonants.map((c) => ({ ...c, group: "consonants" }))
+    ];
+    let wGroup = "all";
+    let wFiltered = allLetters;
+    let wActiveIdx = 0;
+    let wColor = "#6a1b1a";
+    let wSize = 14;
+    let wShowGuide = true;
+    let wStrokes = [];
+    let wCurrentStroke = null;
+    const practicedSet = new Set(JSON.parse(localStorage.getItem("telugu_practiced_letters") || "[]"));
+
+    const wGrid = document.getElementById("writer-letter-grid");
+    const wCharEl = document.getElementById("writer-active-char");
+    const wRomanEl = document.getElementById("writer-active-roman");
+    const wWordEl = document.getElementById("writer-active-word");
+    const wSpeakBtn = document.getElementById("writer-speak-btn");
+    const wCountLabel = document.getElementById("writer-count-label");
+    const wProgressPill = document.getElementById("writer-progress-pill");
+    const wProgressFill = document.getElementById("writer-progress-fill");
+    const wToggleGuideBtn = document.getElementById("writer-toggle-guide");
+
+    function resizeWriterCanvas() {
+      const rect = wCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      wCanvas.width = Math.round(rect.width * dpr);
+      wCanvas.height = Math.round(rect.height * dpr);
+      wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawWriter();
+    }
+
+    function redrawWriter() {
+      const rect = wCanvas.getBoundingClientRect();
+      const W = rect.width || wCanvas.width;
+      const H = rect.height || wCanvas.height;
+      const item = wFiltered[wActiveIdx] || allLetters[0];
+
+      wCtx.clearRect(0, 0, W, H);
+      wCtx.fillStyle = "#fffdf7";
+      wCtx.fillRect(0, 0, W, H);
+
+      // Subtle ruled handwriting guidelines
+      wCtx.save();
+      wCtx.strokeStyle = "rgba(106,27,26,0.12)";
+      wCtx.lineWidth = 1.2;
+      wCtx.setLineDash([7, 7]);
+      [0.24, 0.5, 0.76].forEach((frac) => {
+        wCtx.beginPath();
+        wCtx.moveTo(0, H * frac);
+        wCtx.lineTo(W, H * frac);
+        wCtx.stroke();
+      });
+      // Center vertical guide
+      wCtx.beginPath();
+      wCtx.moveTo(W * 0.5, 0);
+      wCtx.lineTo(W * 0.5, H);
+      wCtx.stroke();
+      wCtx.setLineDash([]);
+      wCtx.restore();
+
+      // Faint Telugu guide glyph
+      if (wShowGuide) {
+        wCtx.save();
+        wCtx.fillStyle = "rgba(106,27,26,0.14)";
+        const fontSize = Math.round(Math.min(W, H) * 0.62);
+        wCtx.font = `700 ${fontSize}px 'Noto Sans Telugu', 'Nirmala UI', sans-serif`;
+        wCtx.textAlign = "center";
+        wCtx.textBaseline = "middle";
+        wCtx.fillText(item.letter, W / 2, H / 2 + fontSize * 0.04);
+        wCtx.restore();
+      }
+
+      // Render smooth quadratic finger strokes
+      const drawStroke = (st) => {
+        if (!st || !st.pts.length) return;
+        wCtx.save();
+        wCtx.strokeStyle = st.color;
+        wCtx.fillStyle = st.color;
+        wCtx.lineWidth = st.size;
+        wCtx.lineCap = "round";
+        wCtx.lineJoin = "round";
+        if (st.pts.length === 1) {
+          wCtx.beginPath();
+          wCtx.arc(st.pts[0].x, st.pts[0].y, st.size / 2, 0, Math.PI * 2);
+          wCtx.fill();
+        } else {
+          wCtx.beginPath();
+          wCtx.moveTo(st.pts[0].x, st.pts[0].y);
+          for (let i = 1; i < st.pts.length - 1; i++) {
+            const mx = (st.pts[i].x + st.pts[i + 1].x) / 2;
+            const my = (st.pts[i].y + st.pts[i + 1].y) / 2;
+            wCtx.quadraticCurveTo(st.pts[i].x, st.pts[i].y, mx, my);
+          }
+          const last = st.pts[st.pts.length - 1];
+          wCtx.lineTo(last.x, last.y);
+          wCtx.stroke();
+        }
+        wCtx.restore();
+      };
+
+      wStrokes.forEach(drawStroke);
+      if (wCurrentStroke) drawStroke(wCurrentStroke);
+    }
+
+    function updateWriterProgress() {
+      const doneCount = practicedSet.size;
+      const total = allLetters.length;
+      wProgressPill.textContent = `Practiced: ${doneCount} / ${total}`;
+      wProgressFill.style.width = `${(doneCount / total) * 100}%`;
+    }
+
+    function renderWriterPicker() {
+      wFiltered =
+        wGroup === "all" ? allLetters : allLetters.filter((l) => l.group === wGroup);
+      if (wActiveIdx >= wFiltered.length) wActiveIdx = 0;
+      wCountLabel.textContent = `${wFiltered.length} letters`;
+      wGrid.innerHTML = wFiltered
+        .map((it, idx) => {
+          const isActive = idx === wActiveIdx ? "active" : "";
+          const isDone = practicedSet.has(it.letter) ? "practiced" : "";
+          return `<button type="button" class="w-letter-btn ${isActive} ${isDone}" data-w-idx="${idx}" title="${it.roman} — ${it.word}">${it.letter}<small>${it.roman}</small></button>`;
+        })
+        .join("");
+
+      const active = wFiltered[wActiveIdx];
+      wCharEl.textContent = active.letter;
+      wRomanEl.textContent = active.roman;
+      wWordEl.textContent = `${active.word} — ${active.meaning}`;
+      wSpeakBtn.setAttribute("data-speak", `${active.letter}, ${active.word}`);
+      updateWriterProgress();
+      redrawWriter();
+    }
+
+    function getPointerPos(e) {
+      const rect = wCanvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    // Unified Pointer Events for silky touch, stylus & mouse writing
+    wCanvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      wCanvas.setPointerCapture(e.pointerId);
+      wCurrentStroke = { color: wColor, size: wSize, pts: [getPointerPos(e)] };
+      redrawWriter();
+    });
+    wCanvas.addEventListener("pointermove", (e) => {
+      if (!wCurrentStroke) return;
+      e.preventDefault();
+      wCurrentStroke.pts.push(getPointerPos(e));
+      redrawWriter();
+    });
+    const endWriterStroke = () => {
+      if (!wCurrentStroke) return;
+      wStrokes.push(wCurrentStroke);
+      wCurrentStroke = null;
+      redrawWriter();
+    };
+    wCanvas.addEventListener("pointerup", endWriterStroke);
+    wCanvas.addEventListener("pointercancel", endWriterStroke);
+
+    // Group filter buttons
+    document.querySelectorAll("[data-writer-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-writer-group]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        wGroup = btn.getAttribute("data-writer-group");
+        wActiveIdx = 0;
+        wStrokes = [];
+        renderWriterPicker();
+      });
+    });
+
+    // Letter grid selection
+    wGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-w-idx]");
+      if (!btn) return;
+      wActiveIdx = Number(btn.getAttribute("data-w-idx"));
+      wStrokes = [];
+      renderWriterPicker();
+    });
+
+    // Color & stroke size controls
+    document.getElementById("writer-colors").addEventListener("click", (e) => {
+      const c = e.target.closest(".w-color");
+      if (!c) return;
+      document.querySelectorAll(".w-color").forEach((el) => el.classList.remove("active"));
+      c.classList.add("active");
+      wColor = c.getAttribute("data-wcolor");
+    });
+    document.getElementById("writer-stroke-size").addEventListener("input", (e) => {
+      wSize = Number(e.target.value);
+    });
+
+    wToggleGuideBtn.addEventListener("click", () => {
+      wShowGuide = !wShowGuide;
+      wToggleGuideBtn.textContent = wShowGuide ? "Hide Guide" : "Show Guide";
+      redrawWriter();
+    });
+    document.getElementById("writer-undo").addEventListener("click", () => {
+      wStrokes.pop();
+      redrawWriter();
+    });
+    document.getElementById("writer-clear").addEventListener("click", () => {
+      wStrokes = [];
+      redrawWriter();
+    });
+    document.getElementById("writer-prev").addEventListener("click", () => {
+      wActiveIdx = (wActiveIdx - 1 + wFiltered.length) % wFiltered.length;
+      wStrokes = [];
+      renderWriterPicker();
+    });
+    document.getElementById("writer-next").addEventListener("click", () => {
+      wActiveIdx = (wActiveIdx + 1) % wFiltered.length;
+      wStrokes = [];
+      renderWriterPicker();
+    });
+    document.getElementById("writer-mark-done").addEventListener("click", () => {
+      const item = wFiltered[wActiveIdx];
+      practicedSet.add(item.letter);
+      localStorage.setItem("telugu_practiced_letters", JSON.stringify([...practicedSet]));
+      showToast(`Marked "${item.letter}" practiced (${practicedSet.size}/49)`);
+      wActiveIdx = (wActiveIdx + 1) % wFiltered.length;
+      wStrokes = [];
+      renderWriterPicker();
+    });
+    document.getElementById("writer-save-png").addEventListener("click", () => {
+      const item = wFiltered[wActiveIdx];
+      const a = document.createElement("a");
+      a.download = `telugu-practice-${item.roman}.png`;
+      a.href = wCanvas.toDataURL("image/png");
+      a.click();
+      showToast(`Saved practice sheet for "${item.letter}"`);
+    });
+
+    window.addEventListener("resize", resizeWriterCanvas);
+    renderWriterPicker();
+    requestAnimationFrame(resizeWriterCanvas);
+  }
 })();

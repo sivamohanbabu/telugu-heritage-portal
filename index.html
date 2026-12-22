@@ -39,7 +39,8 @@
           <li><a href="#food">Food</a></li>
           <li><a href="#events">Events &amp; Arts</a></li>
           <li><a href="#muggus">Muggus</a></li>
-          <li><a href="#share">QR &amp; GitHub</a></li>
+          <li><a href="#write-practice">Write Telugu</a></li>
+          <li><a href="#share">Scan QR</a></li>
           <li><a href="#learn" class="nav-cta">Learn Telugu</a></li>
         </ul>
       </nav>
@@ -472,44 +473,108 @@
     </div>
   </section>
 
-  <!-- ==================== 8. Scan & Share (GitHub & Live Portal QR Codes) ==================== -->
+  <!-- ==================== 7B. Mobile Finger Writing Studio (All 49 Telugu Letters) ==================== -->
+  <section class="section" id="write-practice">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">వేలితో తెలుగు అక్షరాల అభ్యాసం &middot; Mobile Touch Practice</div>
+        <h2>Write All 49 Telugu Letters With Your Finger</h2>
+        <p>Designed for phones, tablets, and desktop. Choose any vowel (Achulu) or consonant (Hallulu), trace the guided curves smoothly with your finger or stylus, hear native Telugu pronunciation, and track every letter you master.</p>
+      </div>
+
+      <div class="writer-shell">
+        <div class="writer-top-bar">
+          <div class="pill-group" role="tablist" aria-label="Filter writing letters">
+            <button type="button" class="filter-pill active" data-writer-group="all">All 49 Letters</button>
+            <button type="button" class="filter-pill" data-writer-group="vowels">Vowels (అచ్చులు &middot; 15)</button>
+            <button type="button" class="filter-pill" data-writer-group="consonants">Consonants (హల్లులు &middot; 34)</button>
+          </div>
+          <div class="writer-progress-pill" id="writer-progress-pill">Practiced: 0 / 49</div>
+        </div>
+
+        <div class="writer-progress-bar"><div class="writer-progress-fill" id="writer-progress-fill"></div></div>
+
+        <div class="writer-layout">
+          <!-- Left / Top on mobile: Active Canvas -->
+          <div class="writer-stage">
+            <div class="writer-current-header">
+              <div>
+                <span class="writer-active-char telugu" id="writer-active-char">అ</span>
+                <span class="writer-active-meta">
+                  <strong id="writer-active-roman">a</strong>
+                  <span id="writer-active-word" class="telugu">అమ్మ — Mother</span>
+                </span>
+              </div>
+              <button type="button" class="audio-pill" id="writer-speak-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+                Hear Letter
+              </button>
+            </div>
+
+            <div class="writer-canvas-wrap">
+              <canvas id="mobile-writer-canvas" aria-label="Touch canvas for practicing Telugu letters"></canvas>
+            </div>
+
+            <div class="writer-toolbar">
+              <div class="writer-colors" id="writer-colors" aria-label="Ink color">
+                <button type="button" class="w-color active" data-wcolor="#6a1b1a" title="Temple Maroon" style="background:#6a1b1a;"></button>
+                <button type="button" class="w-color" data-wcolor="#241914" title="Ink Black" style="background:#241914;"></button>
+                <button type="button" class="w-color" data-wcolor="#0f5c5c" title="Peacock Teal" style="background:#0f5c5c;"></button>
+                <button type="button" class="w-color" data-wcolor="#b14328" title="Terracotta" style="background:#b14328;"></button>
+                <button type="button" class="w-color" data-wcolor="#d49b1a" title="Turmeric Gold" style="background:#d49b1a;"></button>
+              </div>
+              <label class="writer-size-label">
+                <span>Stroke</span>
+                <input type="range" id="writer-stroke-size" min="6" max="24" value="14" />
+              </label>
+              <button type="button" class="btn btn-subtle" id="writer-toggle-guide" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Hide Guide</button>
+              <button type="button" class="btn btn-subtle" id="writer-undo" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Undo</button>
+              <button type="button" class="btn btn-subtle" id="writer-clear" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Clear</button>
+              <button type="button" class="btn btn-gold" id="writer-save-png" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Save PNG</button>
+            </div>
+
+            <div class="writer-nav-row">
+              <button type="button" class="btn btn-subtle" id="writer-prev">Previous Letter</button>
+              <button type="button" class="btn btn-teal" id="writer-mark-done">Mark Practiced &amp; Next</button>
+              <button type="button" class="btn btn-maroon" id="writer-next">Next Letter</button>
+            </div>
+          </div>
+
+          <!-- Right / Bottom on mobile: Scrollable All 49 Letters Picker -->
+          <div class="writer-picker-panel">
+            <div class="writer-picker-head">
+              <strong>Choose Any Telugu Letter</strong>
+              <span id="writer-count-label">49 letters</span>
+            </div>
+            <div class="writer-letter-grid" id="writer-letter-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. Scan & Share (Live Website QR Code Only) ==================== -->
   <section class="section section-alt" id="share">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow">స్కాన్ చేసి భాగస్వామ్యం చేయండి &middot; Scan &amp; Access</div>
-        <h2>Scan to Open GitHub &amp; Live Portal</h2>
-        <p>Point any phone camera at the QR codes below to open the Telugu Vaibhavam GitHub repository or share the live website with friends, students, and families anywhere in the world.</p>
+        <div class="eyebrow">స్కాన్ చేసి వెబ్‌సైట్ తెరవండి &middot; Scan &amp; Share</div>
+        <h2>Scan to Open the Live Website</h2>
+        <p>Point any phone camera at the QR code below to open Telugu Vaibhavam directly on mobile and share it with friends, students, and families worldwide.</p>
       </div>
 
-      <div class="qr-grid">
-        <div class="qr-card">
-          <div class="qr-frame">
-            <img src="assets/images/qr-github-repo.png" alt="QR code for Telugu Vaibhavam GitHub repository" width="220" height="220" />
-          </div>
-          <div class="qr-body">
-            <span class="culture-cat">Source Code Repository</span>
-            <h3>GitHub Link</h3>
-            <p class="qr-url">github.com/sivamohanbabu/telugu-heritage-portal</p>
-            <div class="qr-actions">
-              <a href="https://github.com/sivamohanbabu/telugu-heritage-portal" target="_blank" rel="noopener noreferrer" class="btn btn-maroon" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Open GitHub</a>
-              <button type="button" class="btn btn-subtle" data-copy-url="https://github.com/sivamohanbabu/telugu-heritage-portal" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Copy Link</button>
-              <a href="assets/images/qr-github-repo.png" download="telugu-vaibhavam-github-qr.png" class="btn btn-gold" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Download QR</a>
-            </div>
-          </div>
-        </div>
-
+      <div class="qr-grid qr-grid-single">
         <div class="qr-card">
           <div class="qr-frame">
             <img src="assets/images/qr-live-site.png" alt="QR code for Telugu Vaibhavam live website" width="220" height="220" />
           </div>
           <div class="qr-body">
             <span class="culture-cat">Live Heritage &amp; Learning Portal</span>
-            <h3>Live Website</h3>
-            <p class="qr-url">sivamohanbabu.github.io/telugu-heritage-portal/</p>
+            <h3>Telugu Vaibhavam Website</h3>
+            <p class="qr-url">https://sivamohanbabu.github.io/telugu-heritage-portal/</p>
             <div class="qr-actions">
-              <a href="https://sivamohanbabu.github.io/telugu-heritage-portal/" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Open Live Site</a>
+              <a href="https://sivamohanbabu.github.io/telugu-heritage-portal/" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Open Website</a>
               <button type="button" class="btn btn-subtle" data-copy-url="https://sivamohanbabu.github.io/telugu-heritage-portal/" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Copy Link</button>
-              <a href="assets/images/qr-live-site.png" download="telugu-vaibhavam-live-site-qr.png" class="btn btn-gold" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Download QR</a>
+              <a href="assets/images/qr-live-site.png" download="telugu-vaibhavam-website-qr.png" class="btn btn-gold" style="padding:0.55rem 1.05rem; font-size:0.84rem;">Download QR</a>
             </div>
           </div>
         </div>
