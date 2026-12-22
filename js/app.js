@@ -111,12 +111,27 @@
     showToast("Speaking: " + text.slice(0, 34) + (text.length > 34 ? "…" : ""));
   }
 
-  // Safe global click delegation for data-speak buttons
+  // Safe global click delegation for data-speak & data-copy-url buttons
   document.addEventListener("click", (e) => {
     const speakBtn = e.target.closest("[data-speak]");
     if (speakBtn) {
       e.stopPropagation();
       speakTelugu(speakBtn.getAttribute("data-speak"), speakBtn);
+      return;
+    }
+    const copyBtn = e.target.closest("[data-copy-url]");
+    if (copyBtn) {
+      e.stopPropagation();
+      const url = copyBtn.getAttribute("data-copy-url");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast("Link copied to clipboard!");
+        }).catch(() => {
+          showToast("Copy failed — please copy manually: " + url);
+        });
+      } else {
+        showToast("Link: " + url);
+      }
     }
   });
 

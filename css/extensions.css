@@ -552,3 +552,74 @@ img[src*="region-visakhapatnam"] {
   color: var(--maroon-dark);
   margin-bottom: 0.25rem;
 }
+
+/* ==================== QR Code Scanner & Share Section ==================== */
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.6rem;
+}
+
+.qr-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qr-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.qr-frame {
+  flex-shrink: 0;
+  padding: 0.6rem;
+  background: var(--ivory);
+  border: 2px solid var(--gold-soft);
+  border-radius: 14px;
+}
+
+.qr-frame img {
+  width: 170px;
+  height: 170px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.qr-body h3 {
+  font-family: var(--font-display);
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.35rem;
+  color: var(--maroon-dark);
+}
+
+.qr-url {
+  font-size: 0.82rem;
+  color: var(--muted);
+  word-break: break-all;
+  margin: 0 0 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .qr-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .qr-actions {
+    justify-content: center;
+  }
+}
