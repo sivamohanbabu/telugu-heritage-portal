@@ -1582,6 +1582,145 @@
       return `telugu_lms_video_day_${dayNum}`;
     }
 
+    function escapeAttr(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function isDirectVideoUrl(rawUrl) {
+      if (!rawUrl) return false;
+      const clean = rawUrl.split("?")[0].split("#")[0].toLowerCase();
+      return /\.(mp4|m4v|webm|mov|ogg)$/.test(clean);
+    }
+
+    function getVideoMimeType(rawUrl) {
+      const clean = String(rawUrl || "").split("?")[0].split("#")[0].toLowerCase();
+      if (clean.endsWith(".webm")) return "video/webm";
+      if (clean.endsWith(".ogg")) return "video/ogg";
+      if (clean.endsWith(".mov")) return "video/quicktime";
+      return "video/mp4";
+    }
+
+    function resolveShareUrl(rawUrl) {
+      if (!rawUrl) return "";
+      try {
+        return new URL(rawUrl, window.location.href).href;
+      } catch (_) {
+        return rawUrl;
+      }
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ok ? successMsg : text);
+      } catch (_) {
+        showToast(text);
+      }
+    }
+
+    function buildVideoPlayerHtml(src, title) {
+      const safeSrc = escapeAttr(src);
+      const safeTitle = escapeAttr(title);
+      const mime = getVideoMimeType(src);
+      return `<video controls playsinline webkit-playsinline preload="metadata" aria-label="${safeTitle}">
+          <source src="${safeSrc}" type="${mime}" />
+          Your browser or WebView does not support inline MP4 playback. <a href="${safeSrc}" target="_blank" rel="noopener noreferrer">Open video directly</a>.
+        </video>`;
+    }
+
+    function pauseOtherVideos(activeVideo) {
+      document.querySelectorAll("#corporate-lms video").forEach((vid) => {
+        if (vid !== activeVideo && !vid.paused) {
+          vid.pause();
+        }
+      });
+    }
+
+    function getDayDefaultVideo(dayNum) {
+      const dayObj = CORPORATE_LMS.days.find((d) => d.day === dayNum);
+      return (dayObj && dayObj.summaryVideo) || LMS_CONFIG.sessionVideoUrl || "";
+    }
+
+    function renderSummaryVideos() {
+      const section = document.getElementById("lms-summary-videos-section");
+      const grid = document.getElementById("lms-summary-videos-grid");
+      if (!section || !grid) return;
+      const daysWithVideos = CORPORATE_LMS.days.filter((d) => Boolean(d.summaryVideo));
+      if (!daysWithVideos.length) {
+        section.style.display = "none";
+        return;
+      }
+      section.style.display = "block";
+      grid.innerHTML = daysWithVideos
+        .map((d) => {
+          const safeTitle = escapeAttr(`Day ${d.day} Summary Video — ${d.title}`);
+          const safeHref = escapeAttr(d.summaryVideo);
+          return `
+        <article class="lms-video-card">
+          <div class="lms-video-player-wrap">
+            ${buildVideoPlayerHtml(d.summaryVideo, safeTitle)}
+          </div>
+          <div class="lms-video-meta">
+            <div class="lms-video-meta-top">
+              <span class="culture-cat">Day ${d.day} Summary</span>
+              <span class="tag-chip">${escapeAttr(d.summaryVideoDuration || "0:10")} &middot; HD MP4</span>
+            </div>
+            <h4>Day ${d.day}: ${escapeAttr(d.title)}</h4>
+            <p>${escapeAttr(d.focus)}</p>
+            <div class="lms-video-actions">
+              <button type="button" class="btn btn-maroon" data-jump-day="${d.day}">Open Day ${d.day} Slides</button>
+              <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="btn btn-teal">Open Video</a>
+              <button type="button" class="btn btn-subtle" data-copy-video="${safeHref}" data-copy-day="${d.day}">Copy Link</button>
+            </div>
+          </div>
+        </article>`;
+        })
+        .join("");
+
+      grid.querySelectorAll("video").forEach((vid) => {
+        vid.addEventListener("play", () => pauseOtherVideos(vid));
+      });
+      grid.addEventListener("click", (e) => {
+        const jumpBtn = e.target.closest("[data-jump-day]");
+        if (jumpBtn) {
+          activeDayNum = Number(jumpBtn.getAttribute("data-jump-day"));
+          renderActiveDay();
+          const ws = document.getElementById("lms-workspace");
+          if (ws && ws.scrollIntoView) ws.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        const cpBtn = e.target.closest("[data-copy-video]");
+        if (cpBtn) {
+          const shareUrl = resolveShareUrl(cpBtn.getAttribute("data-copy-video"));
+          const dNum = cpBtn.getAttribute("data-copy-day");
+          copyTextSafe(shareUrl, `Day ${dNum} summary video link copied — ready to share!`);
+        }
+      });
+    }
+
     function toEmbedUrl(rawUrl) {
       if (!rawUrl) return "";
       try {
@@ -1606,7 +1745,7 @@
     function applySavedLinks() {
       const fUrl = safeGetStr("telugu_lms_form_url", LMS_CONFIG.googleFormUrl);
       const dUrl = safeGetStr("telugu_lms_drive_url", LMS_CONFIG.driveFolderUrl);
-      const vUrl = safeGetStr(getDayVideoKey(activeDayNum), LMS_CONFIG.sessionVideoUrl || "");
+      const vUrl = safeGetStr(getDayVideoKey(activeDayNum), getDayDefaultVideo(activeDayNum));
       formUrlInput.value = fUrl;
       driveUrlInput.value = dUrl;
       videoUrlInput.value = vUrl;
@@ -1619,8 +1758,15 @@
       copyVideoBtn.style.opacity = vUrl ? "1" : "0.65";
 
       const embedUrl = toEmbedUrl(vUrl);
-      if (embedUrl) {
-        videoEmbedWrap.innerHTML = `<iframe src="${embedUrl}" title="Day ${activeDayNum} Telugu session video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      if (isDirectVideoUrl(vUrl)) {
+        videoEmbedWrap.innerHTML = buildVideoPlayerHtml(vUrl, `Day ${activeDayNum} Telugu session summary video`);
+        videoEmbedWrap.style.display = "block";
+        const inlineVid = videoEmbedWrap.querySelector("video");
+        if (inlineVid) {
+          inlineVid.addEventListener("play", () => pauseOtherVideos(inlineVid));
+        }
+      } else if (embedUrl) {
+        videoEmbedWrap.innerHTML = `<iframe src="${escapeAttr(embedUrl)}" title="Day ${activeDayNum} Telugu session video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         videoEmbedWrap.style.display = "block";
       } else {
         videoEmbedWrap.innerHTML = "";
@@ -1655,25 +1801,20 @@
       }
     });
     openVideoBtn.addEventListener("click", (e) => {
-      if (!safeGetStr(getDayVideoKey(activeDayNum), LMS_CONFIG.sessionVideoUrl || "")) {
+      if (!safeGetStr(getDayVideoKey(activeDayNum), getDayDefaultVideo(activeDayNum))) {
         e.preventDefault();
         showToast(`Please paste a Video Link for Day ${activeDayNum} above first.`);
       }
     });
     copyVideoBtn.addEventListener("click", () => {
-      const vUrl = safeGetStr(getDayVideoKey(activeDayNum), LMS_CONFIG.sessionVideoUrl || "");
+      const vUrl = safeGetStr(getDayVideoKey(activeDayNum), getDayDefaultVideo(activeDayNum));
       if (!vUrl) {
         showToast(`Please paste and save a Day ${activeDayNum} Video Link first.`);
         return;
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(vUrl).then(() => {
-          showToast(`Day ${activeDayNum} video link copied — ready to share!`);
-        }).catch(() => showToast(vUrl));
-      } else {
-        showToast(vUrl);
-      }
+      copyTextSafe(resolveShareUrl(vUrl), `Day ${activeDayNum} video link copied — ready to share!`);
     });
+    renderSummaryVideos();
     applySavedLinks();
 
     function getActiveDay() {

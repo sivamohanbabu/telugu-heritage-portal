@@ -76,7 +76,9 @@ const CORPORATE_LMS = {
       ],
       roleplay: "You step into the Hyderabad regional office. Greet the branch head with folded hands: \"Namaskāraṁ aṇḍi! Mīru elā unnāru?\" Respond warmly and close with \"Chālā dhanyavādālu.\"",
       quiz: { q: "Which suffix adds respectful politeness (like Hindi 'Ji') across AP & Telangana?", opts: ["-gā", "-aṇḍi", "-lē", "-nu"], ans: 1, note: "Adding '-aṇḍi' makes greetings, verbs, and answers instantly polite." },
-      activity: "Record or practice greeting 3 teammates (e.g., Sumit & colleagues) using \"Namaskāraṁ aṇḍi\" and submit your reflection below."
+      activity: "Record or practice greeting 3 teammates (e.g., Sumit & colleagues) using \"Namaskāraṁ aṇḍi\" and submit your reflection below.",
+      summaryVideo: "assets/videos/day-1-summary.mp4",
+      summaryVideoDuration: "0:10"
     },
     {
       day: 2,
@@ -94,7 +96,9 @@ const CORPORATE_LMS = {
       ],
       roleplay: "Introduce yourself to a new Telugu client team in 20 seconds using your name, home city, and \"manaṁ\" to create team warmth.",
       quiz: { q: "Which Telugu word means 'we' INCLUDING the listener?", opts: ["Mēmu", "Manaṁ", "Mīru", "Nēnu"], ans: 1, note: "'Manaṁ' includes everyone listening — ideal for building client rapport!" },
-      activity: "Deliver a 20-second self-introduction aloud in Telugu using your name, city, and role."
+      activity: "Deliver a 20-second self-introduction aloud in Telugu using your name, city, and role.",
+      summaryVideo: "assets/videos/day-2-summary.mp4",
+      summaryVideoDuration: "0:10"
     },
     {
       day: 3,

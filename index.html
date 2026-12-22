@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Telugu Vaibhavam | తెలుగు వైభవం — Heritage Palaces, History, Regions, Food, Muggus & Learning Portal</title>
   <meta name="description" content="Explore iconic palaces and places across Telangana, Coastal Andhra, Rayalaseema & Uttarandhra, Telugu history & dynasties, regional cuisine, festivals, classical arts, traditional muggus with an interactive studio, and full Telugu language learning." />
 
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css?v=20261222" />
-  <link rel="stylesheet" href="css/extensions.css?v=20261222d" />
+  <link rel="stylesheet" href="css/extensions.css?v=20261222e" />
 </head>
 <body>
 
@@ -639,6 +639,19 @@
       <!-- 3-Module 15-Day Roadmap -->
       <div class="lms-roadmap" id="lms-roadmap"></div>
 
+      <!-- Summary of the Videos (Day 1 & Day 2) — Mobile & Hybrid-App Ready -->
+      <div class="lms-summary-videos" id="lms-summary-videos-section">
+        <div class="lms-summary-video-head">
+          <div>
+            <span class="culture-cat">Session Recaps &middot; HD MP4</span>
+            <h3>Summary of the Videos (Day 1 &amp; Day 2)</h3>
+            <p>Quick 10-second summary recaps built for instant inline playback across desktop, mobile browsers, and hybrid apps (iOS WKWebView &amp; Android WebView).</p>
+          </div>
+          <span class="tag-chip">H.264 &middot; AAC &middot; Faststart</span>
+        </div>
+        <div class="lms-video-grid" id="lms-summary-videos-grid"></div>
+      </div>
+
       <!-- Active Day Workspace -->
       <div class="lms-workspace" id="lms-workspace">
         <div class="lms-day-head">
@@ -706,7 +719,7 @@
             <div class="lms-link-row">
               <input type="url" id="lms-form-url-input" class="lms-input" placeholder="Paste Google Form URL (https://forms.gle/...)" />
               <input type="url" id="lms-drive-url-input" class="lms-input" placeholder="Paste Google Drive Folder URL (https://drive.google.com/...)" />
-              <input type="url" id="lms-video-url-input" class="lms-input" placeholder="Paste Day Video Link (YouTube / Drive / Meet recording...)" />
+              <input type="text" inputmode="url" id="lms-video-url-input" class="lms-input" placeholder="Paste Day Video Link (MP4 / YouTube / Drive / Meet recording...)" />
               <button type="button" class="btn btn-subtle" id="lms-save-links-btn" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Save Links</button>
             </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
@@ -811,9 +824,9 @@
   <script src="data/muggus.js"></script>
   <script src="data/telugu-lessons.js"></script>
   <script src="data/telugu-guide.js"></script>
-  <script src="data/corporate-lms.js"></script>
+  <script src="data/corporate-lms.js?v=20261222e"></script>
   <script src="data/audio-map.js"></script>
-  <script src="js/app.js?v=20261222d"></script>
+  <script src="js/app.js?v=20261222e"></script>
   <script src="js/indic-switcher.js?v=1"></script>
 </body>
 </html>
