@@ -331,6 +331,66 @@
 
   // Comprehensive Word-Level Multilingual → Telugu Dictionary
   const WORD_DICT = {
+    // Prepositions, conjunctions & adverbs (converted into proper Telugu postpositions/words)
+    from: "నుండి", to: "కు", in: "లో", into: "లోకి", on: "మీద", upon: "మీద", onto: "మీదికి",
+    at: "వద్ద", with: "తో", without: "లేకుండా", near: "దగ్గర", far: "దూరం",
+    before: "ముందు", after: "తర్వాత", between: "మధ్య", under: "కింద", below: "కింద",
+    over: "పైన", above: "పైన", inside: "లోపల", outside: "బయట", about: "గురించి",
+    for: "కోసం", of: "యొక్క", by: "ద్వారా", because: "ఎందుకంటే", but: "కానీ",
+    and: "మరియు", or: "లేదా", so: "కాబట్టి", if: "అయితే", only: "మాత్రమే",
+    also: "కూడా", very: "చాలా", too: "కూడా", now: "ఇప్పుడు", then: "అప్పుడు",
+    always: "ఎల్లప్పుడూ", never: "ఎప్పుడూ కాదు", sometimes: "కొన్నిసార్లు", again: "మళ్ళీ",
+    still: "ఇంకా", already: "ఇప్పటికే", every: "ప్రతి", many: "చాలా", more: "మరిన్ని",
+    most: "అత్యధికం", some: "కొన్ని", few: "కొద్ది", little: "కొంచెం", any: "ఏదైనా",
+    both: "రెండూ", together: "కలిసి", alone: "ఒంటరిగా", really: "నిజంగా",
+    just: "కేవలం", even: "కూడా", maybe: "బహుశా", almost: "దాదాపు", enough: "చాలు",
+    well: "బాగా", next: "తరువాతి", last: "గత", first: "మొదటి", second: "రెండవ",
+    // Indian & World Cities, States & Countries in proper Telugu script
+    delhi: "ఢిల్లీ", newdelhi: "న్యూఢిల్లీ", mumbai: "ముంబై", bombay: "ముంబై",
+    chennai: "చెన్నై", madras: "చెన్నై", bangalore: "బెంగళూరు", bengaluru: "బెంగళూరు",
+    kolkata: "కోల్‌కతా", calcutta: "కోల్‌కతా", pune: "పుణె", noida: "నోయిడా",
+    gurgaon: "గురుగ్రామ్", gurugram: "గురుగ్రామ్", jaipur: "జైపూర్",
+    ahmedabad: "అహ్మదాబాద్", surat: "సూరత్", kochi: "కొచ్చి", cochin: "కొచ్చి",
+    lucknow: "లక్నో", patna: "పాట్నా", bhopal: "భోపాల్", indore: "ఇండోర్",
+    nagpur: "నాగ్‌పూర్", chandigarh: "చండీగఢ్", vizag: "విశాఖపట్నం",
+    visakhapatnam: "విశాఖపట్నం", vijayawada: "విజయవాడ", tirupati: "తిరుపతి",
+    tirumala: "తిరుమల", warangal: "వరంగల్", hanamkonda: "హన్మకొండ",
+    guntur: "గుంటూరు", nellore: "నెల్లూరు", kurnool: "కర్నూలు", kadapa: "కడప",
+    anantapur: "అనంతపురం", rajahmundry: "రాజమండ్రి", kakinada: "కాకినాడ",
+    vizianagaram: "విజయనగరం", srikakulam: "శ్రీకాకుళం", amaravati: "అమరావతి",
+    khammam: "ఖమ్మం", karimnagar: "కరీంనగర్", nizamabad: "నిజామాబాద్",
+    kerala: "కేరళ", karnataka: "కర్ణాటక", tamilnadu: "తమిళనాడు",
+    maharashtra: "మహారాష్ట్ర", gujarat: "గుజరాత్", rajasthan: "రాజస్థాన్",
+    bihar: "బీహార్", punjab: "పంజాబ్", odisha: "ఒడిశా", orissa: "ఒడిశా",
+    assam: "అస్సాం", goa: "గోవా", haryana: "హర్యానా", bengal: "బెంగాల్",
+    usa: "అమెరికా", america: "అమెరికా", uk: "బ్రిటన్", london: "లండన్",
+    dubai: "దుబాయ్", singapore: "సింగపూర్", malaysia: "మలేషియా",
+    australia: "ఆస్ట్రేలియా", canada: "కెనడా", japan: "జపాన్",
+    germany: "జర్మనీ", france: "ఫ్రాన్స్", china: "చైనా", russia: "రష్యా",
+    charminar: "చార్మినార్", golconda: "గోల్కొండ", ramappa: "రామప్ప", lepakshi: "లేపాక్షి",
+    gandikota: "గండికోట", araku: "అరకు", chowmahalla: "చౌమహల్లా", falaknuma: "ఫలక్‌నుమా",
+    chandragiri: "చంద్రగిరి", google: "గూగుల్", microsoft: "మైక్రోసాఫ్ట్", amazon: "అమెజాన్",
+    apple: "ఆపిల్", seattle: "సియాటిల్", hyderabadi: "హైదరాబాదీ",
+    // Languages in Telugu script
+    english: "ఇంగ్లీష్", hindi: "హిందీ", tamil: "తమిళం", kannada: "కన్నడ",
+    malayalam: "మలయాళం", marathi: "మరాఠీ", bengali: "బెంగాలీ",
+    gujarati: "గుజరాతీ", punjabi: "పంజాబీ", odia: "ఒడియా", urdu: "ఉర్దూ",
+    sanskrit: "సంస్కృతం", spanish: "స్పానిష్", french: "ఫ్రెంచ్", german: "జర్మన్",
+    // Extra everyday verbs & nouns
+    live: "ఉంటాను", living: "ఉంటున్నాను", stay: "ఉంటాను", staying: "ఉంటున్నాను",
+    worked: "పని చేశాను", working: "పని చేస్తున్నాను", saw: "చూశాను", seen: "చూశాను",
+    met: "కలిశాను", meet: "కలుస్తాను", bought: "కొన్నాను", brought: "తెచ్చాను",
+    sent: "పంపాను", read: "చదివాను", wrote: "రాశాను", spoke: "మాట్లాడాను",
+    speaking: "మాట్లాడుతున్నాను", learning: "నేర్చుకుంటున్నాను", learned: "నేర్చుకున్నాను",
+    sleeping: "నిద్రపోతున్నాను", slept: "నిద్రపోయాను", eating: "తింటున్నాను",
+    drinking: "తాగుతున్నాను", driving: "నడుపుతున్నాను", walking: "నడుస్తున్నాను",
+    running: "పరుగెత్తుతున్నాను", waiting: "వేచి ఉన్నాను", playing: "ఆడుతున్నాను",
+    watching: "చూస్తున్నాను", listening: "వింటున్నాను", traveling: "ప్రయాణిస్తున్నాను",
+    travel: "ప్రయాణం", trip: "యాత్ర", flight: "విమానం", airport: "విమానాశ్రయం",
+    station: "స్టేషన్", hotel: "హోటల్", restaurant: "హోటల్", shop: "దుకాణం",
+    bank: "బ్యాంకు", park: "పార్కు", beach: "బీచ్",
+    job: "ఉద్యోగం", company: "సంస్థ", manager: "మేనేజర్", boss: "బాస్",
+    meeting: "సమావేశం", call: "ఫోన్ కాల్", message: "సందేశం", email: "ఈమెయిల్",
     // Auxiliary, past & everyday verbs
     had: "తిన్నారు / కలిగి ఉన్నారు", have: "ఉంది / తీసుకోండి", has: "ఉంది / కలిగి ఉంది",
     did: "చేశారు", do: "చేయండి", does: "చేస్తుంది", done: "అయిపోయింది", doing: "చేస్తున్నారు",
@@ -661,6 +721,351 @@
     return s || String(raw || "").trim();
   }
 
+  // ------------------------------------------------------------------------
+  // Phonetic English-Letters → Telugu-Script Transliterator (Zero English Leak!)
+  // ------------------------------------------------------------------------
+  const LETTER_NAMES_TE = {
+    a: "ఏ", b: "బీ", c: "సీ", d: "డీ", e: "ఈ", f: "ఎఫ్", g: "జీ", h: "హెచ్",
+    i: "ఐ", j: "జే", k: "కే", l: "ఎల్", m: "ఎమ్", n: "ఎన్", o: "ఓ", p: "పీ",
+    q: "క్యూ", r: "ఆర్", s: "ఎస్", t: "టీ", u: "యూ", v: "వీ", w: "డబ్ల్యూ",
+    x: "ఎక్స్", y: "వై", z: "జెడ్",
+  };
+
+  const ENG_CONS_TE = [
+    ["ksh", "క్ష"], ["tch", "చ్"], ["sh", "శ"], ["ch", "చ"], ["kh", "ఖ"], ["gh", "ఘ"],
+    ["jh", "ఝ"], ["th", "థ"], ["dh", "ధ"], ["ph", "ఫ"], ["bh", "భ"], ["ng", "ంగ్"],
+    ["b", "బ"], ["c", "క"], ["d", "డ"], ["f", "ఫ"], ["g", "గ"], ["h", "హ"],
+    ["j", "జ"], ["k", "క"], ["l", "ల"], ["m", "మ"], ["n", "న"], ["p", "ప"],
+    ["q", "క్వ"], ["r", "ర"], ["s", "స"], ["t", "ట"], ["v", "వ"], ["w", "వ"],
+    ["x", "క్స్"], ["y", "య"], ["z", "జ"],
+  ];
+
+  const ENG_VOWEL_INDEP = [
+    ["aa", "ఆ"], ["ee", "ఈ"], ["oo", "ఊ"], ["ai", "ఐ"], ["au", "ఔ"], ["ow", "ఔ"],
+    ["ou", "ఔ"], ["ea", "ఈ"], ["oa", "ఓ"], ["a", "అ"], ["e", "ఎ"], ["i", "ఇ"],
+    ["o", "ఒ"], ["u", "ఉ"],
+  ];
+
+  const ENG_VOWEL_SIGN = [
+    ["aa", "ా"], ["ee", "ీ"], ["oo", "ూ"], ["ai", "ై"], ["au", "ౌ"], ["ow", "ౌ"],
+    ["ou", "ౌ"], ["ea", "ీ"], ["oa", "ో"], ["a", "ా"], ["e", "ె"], ["i", "ి"],
+    ["o", "ొ"], ["u", "ు"],
+  ];
+
+  function englishToTeluguScript(rawWord) {
+    const w = String(rawWord || "").toLowerCase().replace(/[^a-z]/g, "");
+    if (!w) return rawWord;
+    if (w.length === 1 && LETTER_NAMES_TE[w]) return LETTER_NAMES_TE[w];
+
+    let i = 0;
+    let out = "";
+    let prevCons = false;
+
+    while (i < w.length) {
+      let matchedV = null;
+      const vTable = prevCons ? ENG_VOWEL_SIGN : ENG_VOWEL_INDEP;
+      for (const [pat, te] of vTable) {
+        if (w.startsWith(pat, i)) {
+          if (prevCons && pat === "a" && i + 1 < w.length) {
+            matchedV = { pat: "a", te: "" };
+          } else {
+            matchedV = { pat, te };
+          }
+          break;
+        }
+      }
+      if (matchedV) {
+        out += matchedV.te;
+        i += matchedV.pat.length;
+        prevCons = false;
+        continue;
+      }
+
+      let matchedC = null;
+      for (const [pat, te] of ENG_CONS_TE) {
+        if (w.startsWith(pat, i)) {
+          matchedC = { pat, te };
+          break;
+        }
+      }
+      if (matchedC) {
+        if (prevCons) out += "్";
+        if (w.startsWith(matchedC.pat + matchedC.pat, i) && matchedC.pat.length === 1) {
+          out += matchedC.te + "్" + matchedC.te;
+          i += 2;
+        } else {
+          out += matchedC.te;
+          i += matchedC.pat.length;
+        }
+        prevCons = true;
+        continue;
+      }
+      i += 1;
+    }
+
+    if (prevCons && w.length > 2 && !out.endsWith("్") && !out.endsWith("ం") && !out.endsWith("ి") && !out.endsWith("ు")) {
+      out += "్";
+    }
+    return out || rawWord;
+  }
+
+  function translateTokenToTelugu(rawWord) {
+    const clean = String(rawWord || "").trim();
+    const low = clean.toLowerCase().replace(/[.,!?;:'"]/g, "");
+    if (!low) return "";
+    if (WORD_DICT[low]) return WORD_DICT[low].split(" / ")[0];
+    if (/^[a-z]+$/.test(low)) return englishToTeluguScript(low);
+    return clean;
+  }
+
+  function translatePhraseToTeluguNoLeak(rawPhrase) {
+    const norm = normalizeText(rawPhrase).replace(/^(the|a|an)\s+/i, "");
+    if (!norm) return "";
+    const noSpace = norm.replace(/\s+/g, "");
+    if (WORD_DICT[norm]) return WORD_DICT[norm].split(" / ")[0];
+    if (WORD_DICT[noSpace]) return WORD_DICT[noSpace].split(" / ")[0];
+    return norm
+      .split(/\s+/)
+      .filter((t) => t && !["the", "a", "an"].includes(t))
+      .map((t) => translateTokenToTelugu(t))
+      .join(" ");
+  }
+
+  // True English → Telugu SOV Grammar Sentence Engine (Zero English Leakage!)
+  function translateEnglishSentenceSOV(rawInput, register) {
+    const cleaned = String(rawInput || "").trim().replace(/[.!?]+$/, "").trim();
+    if (!cleaned || /[\u0C00-\u0C7F\u0900-\u097F\u0B80-\u0BFF\u0C80-\u0CFF\u0D00-\u0D7F]/.test(cleaned)) {
+      return null;
+    }
+
+    const subjMap = {
+      i: { te: "నేను", suffixCame: "వచ్చాను", tsCame: "వచ్చిన", seemaCame: "వస్తిని", suffixWent: "వెళ్ళాను", suffixGoing: "వెళ్తున్నాను", suffixWillGo: "వెళ్తాను", suffixLive: "ఉంటాను", suffixAmIn: "ఉన్నాను", suffixWork: "పని చేస్తున్నాను", suffixAte: "తిన్నాను", suffixDrank: "తాగాను", suffixSpeak: "మాట్లాడతాను", suffixLearning: "నేర్చుకుంటున్నాను", dative: "నాకు" },
+      we: { te: "మేము", suffixCame: "వచ్చాము", tsCame: "వచ్చినం", seemaCame: "వస్తిమి", suffixWent: "వెళ్ళాము", suffixGoing: "వెళ్తున్నాము", suffixWillGo: "వెళ్తాము", suffixLive: "ఉంటాము", suffixAmIn: "ఉన్నాము", suffixWork: "పని చేస్తున్నాము", suffixAte: "తిన్నాము", suffixDrank: "తాగాము", suffixSpeak: "మాట్లాడతాము", suffixLearning: "నేర్చుకుంటున్నాము", dative: "మాకు" },
+      he: { te: "ఆయన", suffixCame: "వచ్చారు", tsCame: "వచ్చిండు", seemaCame: "వచ్చిండాడు", suffixWent: "వెళ్ళారు", suffixGoing: "వెళ్తున్నారు", suffixWillGo: "వెళ్తారు", suffixLive: "ఉంటారు", suffixAmIn: "ఉన్నారు", suffixWork: "పని చేస్తున్నారు", suffixAte: "తిన్నారు", suffixDrank: "తాగారు", suffixSpeak: "మాట్లాడతారు", suffixLearning: "నేర్చుకుంటున్నారు", dative: "ఆయనకు" },
+      she: { te: "ఆమె", suffixCame: "వచ్చారు", tsCame: "వచ్చింది", seemaCame: "వచ్చింది", suffixWent: "వెళ్ళారు", suffixGoing: "వెళ్తున్నారు", suffixWillGo: "వెళ్తారు", suffixLive: "ఉంటారు", suffixAmIn: "ఉన్నారు", suffixWork: "పని చేస్తున్నారు", suffixAte: "తిన్నారు", suffixDrank: "తాగారు", suffixSpeak: "మాట్లాడతారు", suffixLearning: "నేర్చుకుంటున్నారు", dative: "ఆమెకు" },
+      they: { te: "వారు", suffixCame: "వచ్చారు", tsCame: "వచ్చిండ్రు", seemaCame: "వచ్చినారు", suffixWent: "వెళ్ళారు", suffixGoing: "వెళ్తున్నారు", suffixWillGo: "వెళ్తారు", suffixLive: "ఉంటారు", suffixAmIn: "ఉన్నారు", suffixWork: "పని చేస్తున్నారు", suffixAte: "తిన్నారు", suffixDrank: "తాగారు", suffixSpeak: "మాట్లాడతారు", suffixLearning: "నేర్చుకుంటున్నారు", dative: "వారికి" },
+      you: { te: "మీరు", suffixCame: "వచ్చారు", tsCame: "వచ్చిండ్రు", seemaCame: "వచ్చినారు", suffixWent: "వెళ్ళారు", suffixGoing: "వెళ్తున్నారు", suffixWillGo: "వెళ్తారు", suffixLive: "ఉంటారు", suffixAmIn: "ఉన్నారు", suffixWork: "పని చేస్తున్నారు", suffixAte: "తిన్నారు", suffixDrank: "తాగారు", suffixSpeak: "మాట్లాడతారు", suffixLearning: "నేర్చుకుంటున్నారు", dative: "మీకు" },
+    };
+
+    const pick = (polite, spoken, formal) =>
+      register === "spoken" ? spoken : register === "formal" ? formal : polite;
+
+    const buildOut = (enMeaning, polite, spoken, formal, dialects, note, breakdown) => ({
+      source: cleaned,
+      lang: { code: "en", name: "English", native: "English", script: "en" },
+      matched: "grammar-sov",
+      telugu: pick(polite, spoken, formal),
+      englishMeaning: enMeaning,
+      polite,
+      spoken,
+      formal,
+      dialects: dialects || null,
+      roman: "",
+      note,
+      breakdown: breakdown || [],
+    });
+
+    const splitTime = (objStr) => {
+      const tm = objStr.match(/^(.+?)\s+(yesterday|today|tomorrow|now|last\s+week|this\s+morning|tonight)$/i);
+      if (!tm) return { place: objStr.trim(), timeTe: "" };
+      const tLow = tm[2].toLowerCase().replace(/\s+/g, " ");
+      const tMap = {
+        yesterday: "నిన్న", today: "ఈ రోజు", tomorrow: "రేపు", now: "ఇప్పుడు",
+        "last week": "గత వారం", "this morning": "ఈ ఉదయం", tonight: "ఈ రాత్రి",
+      };
+      return { place: tm[1].trim(), timeTe: tMap[tLow] || "" };
+    };
+
+    let m;
+
+    // 1. "<subj> came from <place> [time]" / "<subj> am/is/are from <place>"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+(?:came|have come|come|am|'m|is|are|hail)\s+from\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const { place, timeTe } = splitTime(m[2]);
+      const placeTe = translatePhraseToTeluguNoLeak(place);
+      const tPrefix = timeTe ? `${timeTe} ` : "";
+      return buildOut(
+        cleaned,
+        `${s.te} ${tPrefix}${placeTe} నుండి ${s.suffixCame} అండి.`,
+        `${s.te} ${tPrefix}${placeTe} నుండి వచ్చా.`,
+        `${s.te} ${tPrefix}${placeTe} నగరము నుండి విచ్చేసితిని.`,
+        {
+          telangana: `${s.te} ${tPrefix}${placeTe} నుండి ${s.tsCame}.`,
+          coastal: `${s.te} ${tPrefix}${placeTe} నుండే ${s.suffixCame} అండీ.`,
+          rayalaseema: `${s.te} ${tPrefix}${placeTe} నుండి ${s.seemaCame}.`,
+          uttarandhra: `${s.te} ${tPrefix}${placeTe} నుండే ${s.suffixCame}.`,
+        },
+        `Telugu SOV order: ${s.te} + ${placeTe} నుండి (from) + ${s.suffixCame} (verb last).`,
+        [{ source: m[1], telugu: s.te }, { source: place, telugu: placeTe }, { source: "from", telugu: "నుండి" }, { source: "came", telugu: s.suffixCame }]
+      );
+    }
+
+    // 2. "<subj> went to <place> [time]"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+went\s+to\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const { place, timeTe } = splitTime(m[2]);
+      const placeTe = translatePhraseToTeluguNoLeak(place);
+      const tPrefix = timeTe ? `${timeTe} ` : "";
+      return buildOut(
+        cleaned,
+        `${s.te} ${tPrefix}${placeTe} కు ${s.suffixWent} అండి.`,
+        `${s.te} ${tPrefix}${placeTe} కి వెళ్ళా.`,
+        `${s.te} ${tPrefix}${placeTe} కు వెళ్ళితిని.`,
+        {
+          telangana: `${s.te} ${tPrefix}${placeTe} కు పోయిన.`,
+          coastal: `${s.te} ${tPrefix}${placeTe} కు ${s.suffixWent} అండీ.`,
+          rayalaseema: `${s.te} ${tPrefix}${placeTe} కి పోతిని.`,
+          uttarandhra: `${s.te} ${tPrefix}${placeTe} కు ${s.suffixWent}.`,
+        },
+        "SOV order with '-కు/-కి' (to)."
+      );
+    }
+
+    // 3. "<subj> am/is/are going to <place> [time]"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+(?:am|'m|is|are)\s+going\s+to\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const { place, timeTe } = splitTime(m[2]);
+      const placeTe = translatePhraseToTeluguNoLeak(place);
+      const tPrefix = timeTe ? `${timeTe} ` : "";
+      return buildOut(
+        cleaned,
+        `${s.te} ${tPrefix}${placeTe} కు ${s.suffixGoing} అండి.`,
+        `${s.te} ${tPrefix}${placeTe} కి వెళ్తున్నా.`,
+        `${s.te} ${tPrefix}${placeTe} కు వెళ్ళుచున్నాను.`,
+        {
+          telangana: `${s.te} ${tPrefix}${placeTe} కు పోతున్నా.`,
+          coastal: `${s.te} ${tPrefix}${placeTe} కు ${s.suffixGoing} అండీ.`,
+          rayalaseema: `${s.te} ${tPrefix}${placeTe} కి పోతుండాను.`,
+          uttarandhra: `${s.te} ${tPrefix}${placeTe} కు ${s.suffixGoing}.`,
+        },
+        "Present continuous in Telugu SOV order."
+      );
+    }
+
+    // 4. "<subj> will go to <place> [time]"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+will\s+go\s+to\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const { place, timeTe } = splitTime(m[2]);
+      const placeTe = translatePhraseToTeluguNoLeak(place);
+      const tPrefix = timeTe ? `${timeTe} ` : "";
+      return buildOut(
+        cleaned,
+        `${s.te} ${tPrefix}${placeTe} కు ${s.suffixWillGo} అండి.`,
+        `${s.te} ${tPrefix}${placeTe} కి వెళ్తా.`,
+        `${s.te} ${tPrefix}${placeTe} కు వెళ్ళెదను.`,
+        {
+          telangana: `${s.te} ${tPrefix}${placeTe} కు పోతా.`,
+          coastal: `${s.te} ${tPrefix}${placeTe} కు ${s.suffixWillGo} అండీ.`,
+          rayalaseema: `${s.te} ${tPrefix}${placeTe} కి పోతాను.`,
+          uttarandhra: `${s.te} ${tPrefix}${placeTe} కు ${s.suffixWillGo}.`,
+        },
+        "Future tense in Telugu SOV order."
+      );
+    }
+
+    // 5. "<subj> live/stay/am/is/are in/at <place>"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+(live|stay|am|'m|is|are)\s+(?:in|at)\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const isAm = /am|'m|is|are/i.test(m[2]);
+      const placeTe = translatePhraseToTeluguNoLeak(m[3]);
+      const v = isAm ? s.suffixAmIn : s.suffixLive;
+      return buildOut(
+        cleaned,
+        `${s.te} ${placeTe} లో ${v} అండి.`,
+        `${s.te} ${placeTe} లో ${v}.`,
+        `${s.te} ${placeTe} నగరమునందు నివసిస్తున్నాను.`,
+        {
+          telangana: `${s.te} ${placeTe} లనే ${v}.`,
+          coastal: `${s.te} ${placeTe} లో ${v} అండీ.`,
+          rayalaseema: `${s.te} ${placeTe} లోనే ${v}.`,
+          uttarandhra: `${s.te} ${placeTe} లో ${v}.`,
+        },
+        "Location postposition '-లో' (in)."
+      );
+    }
+
+    // 6. "<subj> work in/at <place>"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+(?:work|am working|are working|is working)\s+(?:in|at|for)\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const placeTe = translatePhraseToTeluguNoLeak(m[2]);
+      return buildOut(
+        cleaned,
+        `${s.te} ${placeTe} లో ${s.suffixWork} అండి.`,
+        `${s.te} ${placeTe} లో పని చేస్తున్నా.`,
+        `${s.te} ${placeTe} సంస్థయందు ఉద్యోగము చేయుచున్నాను.`,
+        null,
+        "Work location using '-లో' (in/at) + 'పని చేస్తున్నాను'."
+      );
+    }
+
+    // 7. "<subj> ate/had <food>"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+(?:ate|had|have eaten)\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const { place: food, timeTe } = splitTime(m[2]);
+      const foodTe = translatePhraseToTeluguNoLeak(food);
+      const tPrefix = timeTe ? `${timeTe} ` : "";
+      return buildOut(
+        cleaned,
+        `${s.te} ${tPrefix}${foodTe} ${s.suffixAte} అండి.`,
+        `${s.te} ${tPrefix}${foodTe} తిన్నా.`,
+        `${s.te} ${tPrefix}${foodTe} భుజించితిని.`,
+        {
+          telangana: `${s.te} ${tPrefix}${foodTe} తిన్న.`,
+          coastal: `${s.te} ${tPrefix}${foodTe} ${s.suffixAte} అండీ.`,
+          rayalaseema: `${s.te} ${tPrefix}${foodTe} తింటిని.`,
+          uttarandhra: `${s.te} ${tPrefix}${foodTe} ${s.suffixAte}.`,
+        },
+        "Past tense eat/had in Telugu SOV order."
+      );
+    }
+
+    // 8. "<subj> drank <item>"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+drank\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const itemTe = translatePhraseToTeluguNoLeak(m[2]);
+      return buildOut(cleaned, `${s.te} ${itemTe} ${s.suffixDrank} అండి.`, `${s.te} ${itemTe} తాగా.`, `${s.te} ${itemTe} సేవించితిని.`, null, "Past tense drink in Telugu SOV order.");
+    }
+
+    // 9. "<subj> want/need/like/love/know <obj>"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+(want|need|like|love|know)\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const verbLow = m[2].toLowerCase();
+      const objTe = translatePhraseToTeluguNoLeak(m[3]);
+      const vTe =
+        verbLow === "want" ? "కావాలి" :
+        verbLow === "need" ? "అవసరం" :
+        verbLow === "like" ? "ఇష్టం" :
+        verbLow === "love" ? "చాలా ఇష్టం / ప్రేమ" : "తెలుసు";
+      return buildOut(cleaned, `${s.dative} ${objTe} ${vTe} అండి.`, `${s.dative} ${objTe} ${vTe}.`, `${s.dative} ${objTe} ${vTe}.`, null, "Dative experiencer construction in Telugu.");
+    }
+
+    // 10. "<subj> speak / am learning <lang>"
+    if ((m = cleaned.match(/^(i|we|he|she|they|you)\s+(speak|am learning|are learning|is learning|learn)\s+(.+)$/i))) {
+      const s = subjMap[m[1].toLowerCase()];
+      const isLearn = /learn/i.test(m[2]);
+      const objTe = translatePhraseToTeluguNoLeak(m[3]);
+      const v = isLearn ? s.suffixLearning : s.suffixSpeak;
+      return buildOut(cleaned, `${s.te} ${objTe} ${v} అండి.`, `${s.te} ${objTe} ${v}.`, `${s.te} ${objTe} భాషను ${isLearn ? "అభ్యసించుచున్నాను" : "మాట్లాడెదను"}.`, null, "SOV language sentence.");
+    }
+
+    // 11. "Give me <item>" / "Where is <place>" / "This/That/It is <X>"
+    if ((m = cleaned.match(/^(?:please\s+)?give\s+me\s+(.+)$/i))) {
+      const objTe = translatePhraseToTeluguNoLeak(m[1]);
+      return buildOut(cleaned, `దయచేసి నాకు ${objTe} ఇవ్వండి అండి.`, `నాకు ${objTe} ఇవ్వు.`, `దయతో నాకు ${objTe} ప్రసాదించగలరు.`, null, "Polite request.");
+    }
+    if ((m = cleaned.match(/^where\s+(?:is|are)\s+(.+)$/i))) {
+      const placeTe = translatePhraseToTeluguNoLeak(m[1]);
+      return buildOut(cleaned, `${placeTe} ఎక్కడ ఉంది అండి?`, `${placeTe} ఎక్కడ ఉంది?`, `${placeTe} ఎచట కలదు?`, null, "Location question.");
+    }
+    if ((m = cleaned.match(/^(this|that|it)\s+is\s+(.+)$/i))) {
+      const dem = m[1].toLowerCase() === "that" ? "అది" : "ఇది";
+      const restTe = translatePhraseToTeluguNoLeak(m[2]);
+      return buildOut(cleaned, `${dem} ${restTe} అండి.`, `${dem} ${restTe}.`, `${dem} ${restTe} అయి ఉన్నది.`, null, "Telugu omits 'is'.");
+    }
+
+    return null;
+  }
+
   function getTeluguMeaning(rawInput, opts = {}) {
     const cleaned = cleanQuestionWrapper(rawInput);
     const register = opts.register || memory.preferredRegister || "polite";
@@ -691,8 +1096,8 @@
       }
     }
 
-    // 1. Phrasebook exact or strong match (generic single words only match exactly)
-    const EXACT_ONLY = new Set(["hi", "hey", "yes", "no", "please", "ok", "okay", "eat", "cost", "love", "coming", "nothing", "lunch", "dinner", "breakfast", "water", "food", "help"]);
+    // 1. Phrasebook exact or strong match (generic single/short filler words only match exactly)
+    const EXACT_ONLY = new Set(["hi", "hey", "yes", "no", "please", "ok", "okay", "eat", "cost", "love", "coming", "nothing", "lunch", "dinner", "breakfast", "water", "food", "help", "where is"]);
     let bestPhrase = null;
     let bestLen = 0;
     for (const p of PHRASES) {
@@ -726,6 +1131,12 @@
         note: bestPhrase.note,
         breakdown: [],
       };
+    }
+
+    // 1b. True English → Telugu SOV Grammar Sentence Engine (Zero English Leakage!)
+    const sovHit = translateEnglishSentenceSOV(cleaned, register);
+    if (sovHit) {
+      return sovHit;
     }
 
     // 2. Portal vocabulary lookup
@@ -762,8 +1173,8 @@
       };
     }
 
-    // 4. Word-by-word dictionary + Indic script bridge
-    const stopWords = new Set(["the", "is", "are", "was", "were", "a", "an", "of", "to", "in", "on", "at", "for", "and", "or", "tell", "me", "about", "meaning", "please", "what", "does", "mean", "telugu"]);
+    // 4. Word-by-word dictionary + Indic script bridge + English→Telugu phonetic transliteration (ZERO raw English leak!)
+    const stopWords = new Set(["the", "is", "are", "was", "were", "a", "an", "of", "meaning", "please", "what", "does", "mean", "telugu"]);
     const words = norm.split(" ").filter(Boolean);
     const meaningful = words.filter((w) => !stopWords.has(w));
     const targetWords = meaningful.length ? meaningful : words;
@@ -783,6 +1194,11 @@
         breakdown.push({ source: w, telugu: bridged, found: false });
         mappedParts.push(bridged);
         dictHits += 1;
+      } else if (/^[a-z]+$/.test(w)) {
+        const translit = englishToTeluguScript(w);
+        breakdown.push({ source: w, telugu: translit, found: true });
+        mappedParts.push(translit);
+        dictHits += 1;
       } else {
         breakdown.push({ source: w, telugu: w, found: false });
         mappedParts.push(w);
@@ -800,11 +1216,12 @@
         lang,
         matched: "dictionary",
         telugu: primary,
+        englishMeaning: lang.code === "en" ? cleaned : "",
         polite,
         spoken,
         formal,
         roman: "",
-        note: "Word-by-word Telugu meaning.",
+        note: "100% Telugu-script conversion (dictionary + phonetic transliteration).",
         breakdown,
       };
     }
