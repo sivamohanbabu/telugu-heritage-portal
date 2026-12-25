@@ -202,7 +202,7 @@
 /* Tabs */
 .tv-chat-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-bottom: 1px solid #cbd5e1;
   background: #fff;
   flex-shrink: 0;
@@ -730,17 +730,225 @@
   display: flex;
 }
 
-@media (max-width: 520px) {
+/* Mobile Compatibility & Safe-Area Fixes (iOS Safari, Android Chrome, Narrow Screens) */
+.tv-chat-launcher {
+  z-index: 1200;
+  bottom: max(16px, calc(12px + env(safe-area-inset-bottom, 0px)));
+  right: max(14px, calc(10px + env(safe-area-inset-right, 0px)));
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tv-chat-panel {
+  z-index: 1250;
+  overscroll-behavior: contain;
+}
+
+.tv-chat-messages,
+.tv-form-scroll,
+.tv-quick-chips,
+.tv-voice-strip {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.tv-quick-chips,
+.tv-voice-strip {
+  scrollbar-width: none;
+}
+
+.tv-quick-chips::-webkit-scrollbar,
+.tv-voice-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  body.tv-chat-mobile-open {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  body.tv-chat-mobile-open .tv-chat-launcher {
+    display: none;
+  }
+
   .tv-chat-launcher {
-    right: 12px;
-    bottom: 12px;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px)));
     padding: 8px 13px 8px 9px;
+    font-size: 0.84rem;
+    max-width: calc(100vw - 24px);
+    white-space: nowrap;
+  }
+
+  .tv-chat-launcher-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.98rem;
+  }
+
+  .tv-chat-panel {
+    position: fixed;
+    inset: 0;
+    right: 0;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 100vw;
+    width: 100dvw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tv-chat-panel.expanded {
+    width: 100dvw;
+    height: 100dvh;
+  }
+
+  .tv-chat-header {
+    padding: max(10px, env(safe-area-inset-top, 0px)) 12px 10px;
+  }
+
+  .tv-chat-header-title strong {
+    font-size: 0.95rem;
+  }
+
+  .tv-chat-header-title span {
+    font-size: 0.72rem;
+  }
+
+  #tv-expand-btn {
+    display: none;
+  }
+
+  .tv-icon-btn {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px 10px;
     font-size: 0.82rem;
   }
-  .tv-chat-panel {
-    right: 8px;
-    bottom: 66px;
-    width: calc(100vw - 16px);
-    height: calc(100vh - 82px);
+
+  #tv-close-btn {
+    min-width: 38px;
+    min-height: 38px;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .tv-voice-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 7px 10px;
+    gap: 6px;
+  }
+
+  .tv-voice-strip select,
+  .tv-voice-strip label,
+  .tv-tts-badge {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .tv-voice-strip select {
+    min-height: 34px;
+    font-size: 0.8rem;
+    padding: 4px 7px;
+  }
+
+  .tv-chat-tab {
+    min-height: 42px;
+    font-size: 0.84rem;
+    padding: 10px 6px;
+  }
+
+  .tv-msg {
+    max-width: 96%;
+    width: auto;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+
+  .tv-msg.bot {
+    width: 96%;
+  }
+
+  .tv-msg-telugu {
+    font-size: 1.02rem;
+  }
+
+  .tv-mini-btn {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .tv-dialect-play {
+    min-width: 34px;
+    min-height: 32px;
+    font-size: 0.82rem;
+  }
+
+  .tv-chip {
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .tv-chat-input-bar {
+    padding: 8px 9px max(10px, env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus (>= 16px) */
+  .tv-chat-input-bar input[type="text"],
+  .tv-field input[type="text"],
+  .tv-field textarea {
+    font-size: 16px;
+    min-height: 42px;
+    padding: 8px 10px;
+  }
+
+  .tv-chat-input-bar select {
+    width: 52px;
+    min-height: 42px;
+    font-size: 0.76rem;
+    flex-shrink: 0;
+  }
+
+  .tv-mic-btn {
+    min-width: 40px;
+    min-height: 42px;
+    flex-shrink: 0;
+  }
+
+  .tv-send-btn {
+    min-height: 42px;
+    padding: 8px 13px;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+  }
+
+  .tv-form-scroll {
+    padding: 12px 12px max(18px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 390px) {
+  .tv-chat-input-bar select {
+    width: 46px;
+    padding: 6px 1px;
+  }
+  .tv-send-btn {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+  .tv-chat-header-title span {
+    display: none;
   }
 }

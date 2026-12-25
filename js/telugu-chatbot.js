@@ -921,7 +921,6 @@
         <div class="tv-chat-tabs" role="tablist">
           <button type="button" class="tv-chat-tab active" data-tab="chat" id="tv-tab-btn-chat"></button>
           <button type="button" class="tv-chat-tab" data-tab="memory" id="tv-tab-btn-memory"></button>
-          <button type="button" class="tv-chat-tab" data-tab="tts" id="tv-tab-btn-tts"></button>
         </div>
 
         <!-- TAB 1: ASSISTANT -->
@@ -952,33 +951,6 @@
         <div class="tv-tab-body" id="tv-tab-memory">
           <div class="tv-form-scroll">
             <div class="tv-section-box">
-              <h4 id="tv-mem-profile-hdr"></h4>
-              <div class="tv-row-2">
-                <div class="tv-field">
-                  <label for="tv-mem-name" id="tv-mem-name-lbl"></label>
-                  <input type="text" id="tv-mem-name" />
-                </div>
-                <div class="tv-field">
-                  <label for="tv-mem-register" id="tv-mem-reg-lbl"></label>
-                  <select id="tv-mem-register">
-                    <option value="polite" id="tv-reg-opt-polite"></option>
-                    <option value="spoken" id="tv-reg-opt-spoken"></option>
-                    <option value="formal" id="tv-reg-opt-formal"></option>
-                  </select>
-                </div>
-              </div>
-              <div class="tv-field">
-                <label for="tv-mem-goal" id="tv-mem-goal-lbl"></label>
-                <input type="text" id="tv-mem-goal" />
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="tv-mini-btn primary" id="tv-mem-save-profile"></button>
-                <button type="button" class="tv-mini-btn" id="tv-mem-export"></button>
-                <button type="button" class="tv-mini-btn danger" id="tv-mem-clear-all"></button>
-              </div>
-            </div>
-
-            <div class="tv-section-box">
               <h4 id="tv-mem-words-hdr"></h4>
               <div class="tv-field">
                 <input type="text" id="tv-mem-search" />
@@ -994,57 +966,6 @@
               </form>
               <div id="tv-mem-notes-list" style="display:flex;flex-direction:column;gap:5px;"></div>
             </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: EDGE-TTS -->
-        <div class="tv-tab-body" id="tv-tab-tts">
-          <div class="tv-form-scroll">
-            <div class="tv-stat-grid">
-              <div class="tv-stat-card"><strong id="tv-stat-server">…</strong><span id="tv-stat-server-lbl"></span></div>
-              <div class="tv-stat-card"><strong id="tv-stat-words">0</strong><span id="tv-stat-words-lbl"></span></div>
-              <div class="tv-stat-card"><strong id="tv-stat-bundled">—</strong><span id="tv-stat-bundled-lbl"></span></div>
-              <div class="tv-stat-card"><strong id="tv-stat-cached">—</strong><span id="tv-stat-cached-lbl"></span></div>
-            </div>
-
-            <div class="tv-field">
-              <label for="tv-studio-voice" id="tv-studio-voice-lbl"></label>
-              <select id="tv-studio-voice">
-                <option value="te-IN-ShrutiNeural">te-IN-ShrutiNeural — శ్రుతి (Female)</option>
-                <option value="te-IN-MohanNeural">te-IN-MohanNeural — మోహన్ (Male)</option>
-              </select>
-            </div>
-
-            <div class="tv-row-2">
-              <div class="tv-field">
-                <label for="tv-studio-rate"><span id="tv-rate-lbl"></span>: <span id="tv-rate-val">+0%</span></label>
-                <input type="range" id="tv-studio-rate" min="-40" max="40" step="5" value="0" />
-              </div>
-              <div class="tv-field">
-                <label for="tv-studio-pitch"><span id="tv-pitch-lbl"></span>: <span id="tv-pitch-val">+0Hz</span></label>
-                <input type="range" id="tv-studio-pitch" min="-20" max="20" step="2" value="0" />
-              </div>
-            </div>
-
-            <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.77rem;font-weight:600;color:#334155;">
-              <label><input type="checkbox" id="tv-chunk-toggle" /> <span id="tv-chunk-lbl"></span></label>
-              <label><input type="checkbox" id="tv-strip-latin-toggle" /> <span id="tv-strip-lbl"></span></label>
-            </div>
-
-            <div class="tv-field">
-              <label for="tv-studio-text" id="tv-studio-text-lbl"></label>
-              <textarea id="tv-studio-text" rows="3">దేశ భాషలందు తెలుగు లెస్స. నమస్కారం అండి!</textarea>
-            </div>
-
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="tv-mini-btn primary" id="tv-studio-play" style="padding:7px 11px;font-size:0.8rem;"></button>
-              <button type="button" class="tv-mini-btn" id="tv-studio-stop" style="padding:7px 10px;font-size:0.8rem;"></button>
-              <button type="button" class="tv-mini-btn" id="tv-studio-dl" style="padding:7px 10px;font-size:0.8rem;"></button>
-              <button type="button" class="tv-mini-btn" id="tv-studio-preview" style="padding:7px 10px;font-size:0.8rem;"></button>
-              <button type="button" class="tv-mini-btn" id="tv-studio-recheck" style="padding:7px 10px;font-size:0.8rem;"></button>
-            </div>
-
-            <div class="tv-output-box" id="tv-studio-chunks" style="display:none;"></div>
           </div>
         </div>
       </aside>
@@ -1080,7 +1001,6 @@
 
     document.getElementById("tv-tab-btn-chat").textContent = `💬 ${t("tabChat")}`;
     document.getElementById("tv-tab-btn-memory").textContent = `🧠 ${t("tabMemory")} (${mem.savedWords.length + mem.facts.length})`;
-    document.getElementById("tv-tab-btn-tts").textContent = `🔊 ${t("tabTts")}`;
 
     document.getElementById("tv-chat-input").placeholder = t("placeholder");
     document.getElementById("tv-send-btn").textContent = t("send");
@@ -1092,42 +1012,11 @@
       .join("");
 
     // Memory labels
-    document.getElementById("tv-mem-profile-hdr").textContent = t("memProfile");
-    document.getElementById("tv-mem-name-lbl").textContent = t("memName");
-    document.getElementById("tv-mem-goal-lbl").textContent = t("memGoal");
-    document.getElementById("tv-mem-reg-lbl").textContent = t("memRegister");
-    document.getElementById("tv-reg-opt-polite").textContent = t("polite");
-    document.getElementById("tv-reg-opt-spoken").textContent = t("spoken");
-    document.getElementById("tv-reg-opt-formal").textContent = t("formal");
-    document.getElementById("tv-mem-save-profile").textContent = t("memSaveProfile");
-    document.getElementById("tv-mem-export").textContent = t("memExport");
-    document.getElementById("tv-mem-clear-all").textContent = t("memClearAll");
     document.getElementById("tv-mem-words-hdr").textContent = `${t("memSavedWords")} (${mem.savedWords.length})`;
     document.getElementById("tv-mem-search").placeholder = t("memSearch");
     document.getElementById("tv-mem-notes-hdr").textContent = `${t("memNotes")} (${mem.facts.length})`;
     document.getElementById("tv-mem-note-input").placeholder = t("memAddNote");
     document.getElementById("tv-mem-note-btn").textContent = t("memAddBtn");
-
-    document.getElementById("tv-mem-name").value = mem.userName || "";
-    document.getElementById("tv-mem-goal").value = mem.learningGoal || "";
-    document.getElementById("tv-mem-register").value = mem.preferredRegister || "polite";
-
-    // Edge-TTS labels
-    document.getElementById("tv-stat-server-lbl").textContent = t("ttsServer");
-    document.getElementById("tv-stat-words-lbl").textContent = t("ttsSavedWords");
-    document.getElementById("tv-stat-bundled-lbl").textContent = t("ttsBundled");
-    document.getElementById("tv-stat-cached-lbl").textContent = t("ttsCached");
-    document.getElementById("tv-studio-voice-lbl").textContent = t("ttsVoice");
-    document.getElementById("tv-rate-lbl").textContent = t("ttsRate");
-    document.getElementById("tv-pitch-lbl").textContent = t("ttsPitch");
-    document.getElementById("tv-chunk-lbl").textContent = t("ttsChunk");
-    document.getElementById("tv-strip-lbl").textContent = t("ttsStripLatin");
-    document.getElementById("tv-studio-text-lbl").textContent = t("ttsReader");
-    document.getElementById("tv-studio-play").textContent = `▶ ${t("ttsPlayReader")}`;
-    document.getElementById("tv-studio-stop").textContent = `⏹ ${t("stop")}`;
-    document.getElementById("tv-studio-dl").textContent = `⬇ ${t("ttsDownload")}`;
-    document.getElementById("tv-studio-preview").textContent = t("ttsInspect");
-    document.getElementById("tv-studio-recheck").textContent = `↻ ${t("ttsRecheck")}`;
 
     updateStatsPanel();
     renderMessages();
@@ -1135,34 +1024,20 @@
   }
 
   function updateStatsPanel() {
-    const mem = window.TeluguAssistant.getMemory();
-    const wEl = document.getElementById("tv-stat-words");
-    if (wEl) wEl.textContent = String(mem.savedWords.length);
-
     if (!window.EdgeTTSPlayer) return;
     const status = window.EdgeTTSPlayer.getServerStatus();
     const badge = document.getElementById("tv-tts-badge");
     const dot = document.getElementById("tv-launcher-dot");
-    const sEl = document.getElementById("tv-stat-server");
-    const bEl = document.getElementById("tv-stat-bundled");
-    const cEl = document.getElementById("tv-stat-cached");
+    if (!badge || !dot) return;
 
     if (status.online === true) {
       badge.textContent = t("ttsLive");
       badge.className = "tv-tts-badge online";
       dot.className = "tv-chat-status-dot online";
-      if (sEl) sEl.textContent = t("ttsNoteStatusLive");
     } else if (status.online === false) {
       badge.textContent = t("ttsOffline");
       badge.className = "tv-tts-badge fallback";
       dot.className = "tv-chat-status-dot fallback";
-      if (sEl) sEl.textContent = t("ttsNoteStatusOff");
-    }
-    if (status.info) {
-      if (bEl) bEl.textContent = String(status.info.bundled_audio_count ?? "—");
-      if (cEl) cEl.textContent = String(status.info.cached_audio_count ?? "0");
-    } else if (typeof AUDIO_MAP !== "undefined" && bEl) {
-      bEl.textContent = String(Object.keys(AUDIO_MAP).length);
     }
   }
 
@@ -1170,16 +1045,9 @@
     if (!window.EdgeTTSPlayer) return;
     const p = window.EdgeTTSPlayer.getPrefs();
     document.getElementById("tv-quick-voice").value = p.voice;
-    document.getElementById("tv-studio-voice").value = p.voice;
     const qr = document.getElementById("tv-quick-rate");
     if ([...qr.options].some((o) => o.value === p.rate)) qr.value = p.rate;
     document.getElementById("tv-autospeak-toggle").checked = Boolean(p.autoSpeak);
-    document.getElementById("tv-studio-rate").value = String(parseInt(p.rate, 10) || 0);
-    document.getElementById("tv-studio-pitch").value = String(parseInt(p.pitch, 10) || 0);
-    document.getElementById("tv-rate-val").textContent = p.rate;
-    document.getElementById("tv-pitch-val").textContent = p.pitch;
-    document.getElementById("tv-chunk-toggle").checked = Boolean(p.chunkPlayback);
-    document.getElementById("tv-strip-latin-toggle").checked = Boolean(p.stripLatinParens);
   }
 
   const UI_LANG_EXTRA = {
@@ -1422,13 +1290,16 @@
     isOpen = typeof forceOpen === "boolean" ? forceOpen : !isOpen;
     document.getElementById("tv-chat-panel").classList.toggle("open", isOpen);
     document.getElementById("tv-chat-launcher").setAttribute("aria-expanded", String(isOpen));
+    document.body.classList.toggle("tv-chat-mobile-open", isOpen && window.innerWidth <= 640);
     if (isOpen) {
       syncPrefControls();
       applyLocalization();
-      setTimeout(() => {
-        const inp = document.getElementById("tv-chat-input");
-        if (inp && activeTab === "chat") inp.focus();
-      }, 60);
+      if (window.innerWidth > 640) {
+        setTimeout(() => {
+          const inp = document.getElementById("tv-chat-input");
+          if (inp && activeTab === "chat") inp.focus();
+        }, 60);
+      }
     }
   }
 
@@ -1523,15 +1394,7 @@
       window.EdgeTTSPlayer && window.EdgeTTSPlayer.stop();
     });
 
-    // Memory Profile & Notes
-    document.getElementById("tv-mem-save-profile").addEventListener("click", () => {
-      window.TeluguAssistant.updateMemory({
-        userName: document.getElementById("tv-mem-name").value.trim(),
-        learningGoal: document.getElementById("tv-mem-goal").value.trim(),
-        preferredRegister: document.getElementById("tv-mem-register").value,
-      });
-      applyLocalization();
-    });
+    // Memory search & notes
     document.getElementById("tv-mem-search").addEventListener("input", (e) => {
       memSearchQuery = e.target.value;
       renderMemoryPanel();
@@ -1543,22 +1406,6 @@
       window.TeluguAssistant.addFact(inp.value.trim());
       inp.value = "";
       renderMemoryPanel();
-    });
-    document.getElementById("tv-mem-export").addEventListener("click", () => {
-      const blob = new Blob([window.TeluguAssistant.exportMemoryJson()], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "telugu-assistant-memory.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-    document.getElementById("tv-mem-clear-all").addEventListener("click", () => {
-      if (!confirm(t("memConfirmClear"))) return;
-      window.TeluguAssistant.clearAllMemory();
-      applyLocalization();
     });
 
     // Delegated panel clicks
@@ -1664,60 +1511,6 @@
         window.TeluguAssistant.deleteFact(mdf.getAttribute("data-mem-del-fact"));
         renderMemoryPanel();
       }
-    });
-
-    // Edge-TTS Studio
-    document.getElementById("tv-studio-voice").addEventListener("change", (e) => {
-      window.EdgeTTSPlayer && window.EdgeTTSPlayer.setPrefs({ voice: e.target.value });
-      syncPrefControls();
-    });
-    document.getElementById("tv-studio-rate").addEventListener("input", (e) => {
-      const v = parseInt(e.target.value, 10) || 0;
-      const str = `${v >= 0 ? "+" : ""}${v}%`;
-      document.getElementById("tv-rate-val").textContent = str;
-      window.EdgeTTSPlayer && window.EdgeTTSPlayer.setPrefs({ rate: str });
-      syncPrefControls();
-    });
-    document.getElementById("tv-studio-pitch").addEventListener("input", (e) => {
-      const v = parseInt(e.target.value, 10) || 0;
-      const str = `${v >= 0 ? "+" : ""}${v}Hz`;
-      document.getElementById("tv-pitch-val").textContent = str;
-      window.EdgeTTSPlayer && window.EdgeTTSPlayer.setPrefs({ pitch: str });
-    });
-    document.getElementById("tv-chunk-toggle").addEventListener("change", (e) => {
-      window.EdgeTTSPlayer && window.EdgeTTSPlayer.setPrefs({ chunkPlayback: e.target.checked });
-    });
-    document.getElementById("tv-strip-latin-toggle").addEventListener("change", (e) => {
-      window.EdgeTTSPlayer && window.EdgeTTSPlayer.setPrefs({ stripLatinParens: e.target.checked });
-    });
-    document.getElementById("tv-studio-play").addEventListener("click", () => {
-      window.EdgeTTSPlayer && window.EdgeTTSPlayer.speak(document.getElementById("tv-studio-text").value);
-    });
-    document.getElementById("tv-studio-stop").addEventListener("click", () => {
-      window.EdgeTTSPlayer && window.EdgeTTSPlayer.stop();
-    });
-    document.getElementById("tv-studio-dl").addEventListener("click", async () => {
-      if (!window.EdgeTTSPlayer) return;
-      const r = await window.EdgeTTSPlayer.downloadMp3(document.getElementById("tv-studio-text").value);
-      if (!r.ok) alert(r.error);
-    });
-    document.getElementById("tv-studio-preview").addEventListener("click", () => {
-      if (!window.EdgeTTSPlayer) return;
-      const raw = document.getElementById("tv-studio-text").value;
-      const clean = window.EdgeTTSPlayer.sanitizeForEdgeTTS(raw);
-      const chunks = window.EdgeTTSPlayer.chunkText(raw, 180);
-      const box = document.getElementById("tv-studio-chunks");
-      box.style.display = "block";
-      box.innerHTML = `
-        <div><strong>${escHtml(t("ttsSanitized"))}</strong> (${clean.length} chars → ${chunks.length}):</div>
-        <div style="margin-top:4px;font-family:'Noto Sans Telugu',sans-serif;direction:ltr;">${escHtml(clean)}</div>
-        ${chunks.map((c, i) => `<div class="tv-chunk-item"><strong>#${i + 1}:</strong> ${escHtml(c)}</div>`).join("")}
-      `;
-    });
-    document.getElementById("tv-studio-recheck").addEventListener("click", async () => {
-      if (!window.EdgeTTSPlayer) return;
-      await window.EdgeTTSPlayer.checkServerHealth(true);
-      updateStatsPanel();
     });
 
     if (window.EdgeTTSPlayer) {
