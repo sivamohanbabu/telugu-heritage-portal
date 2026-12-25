@@ -63,6 +63,26 @@
     const cleanText = (text || "").trim();
     if (!cleanText) return;
 
+    // Delegate to the Edge-TTS Friendly Audio Engine when available
+    // (Supports bundled MP3s -> live /api/tts Shruti/Mohan + rate/pitch -> Edge Web Speech API)
+    if (window.EdgeTTSPlayer && typeof window.EdgeTTSPlayer.speak === "function") {
+      clearSpeakingState();
+      if (triggerBtn) {
+        activeSpeakBtn = triggerBtn;
+        triggerBtn.classList.add("speaking");
+      }
+      const p = window.EdgeTTSPlayer.getPrefs();
+      const shortLabel = p.voice && p.voice.includes("Mohan") ? "Mohan" : "Shruti";
+      showToast(`Edge-TTS (${shortLabel}): ` + cleanText.slice(0, 30) + (cleanText.length > 30 ? "…" : ""));
+      window.EdgeTTSPlayer.speak(cleanText, { triggerBtn }).then((res) => {
+        if (activeSpeakBtn === triggerBtn) clearSpeakingState();
+        if (res && !res.ok && res.reason === "no-voice") {
+          showToast("Start server.py for live Edge-TTS or install Telugu voice pack.");
+        }
+      });
+      return;
+    }
+
     // Stop any currently playing audio or speech
     if (currentAudio) {
       currentAudio.pause();
